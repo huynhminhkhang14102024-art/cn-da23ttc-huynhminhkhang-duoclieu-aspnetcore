@@ -1,0 +1,75 @@
+﻿@model FavoritePlantsVm
+@{
+    ViewData["Title"] = "Mục yêu thích";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/favorites.css" asp-append-version="true" />
+}
+
+<section class="saved-hero">
+    <div class="container">
+        <nav class="saved-breadcrumb" aria-label="Đường dẫn">
+            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Yêu thích</span>
+        </nav>
+        <h1>Cây dược liệu yêu thích</h1>
+        <p>Ghé lại những loài cây bạn đã lưu trong phiên này.</p>
+        <span class="saved-count"><span aria-hidden="true">♥</span> @Model.Items.Count cây đã lưu</span>
+    </div>
+</section>
+
+<section class="saved-content">
+    <div class="container">
+        @if (Model.Items.Count == 0)
+        {
+            <div class="saved-empty">
+                <span aria-hidden="true">♡</span>
+                <h2>Bạn chưa lưu cây yêu thích</h2>
+                <p>Nhấn trái tim bên cạnh một cây dược liệu để lưu vào danh sách.</p>
+                <a class="btn btn-green" asp-controller="CayDuocLieu" asp-action="Index">Khám phá dược liệu <span aria-hidden="true">→</span></a>
+            </div>
+        }
+        else
+        {
+            <div class="saved-toolbar">
+                <h2>Danh sách đã lưu</h2>
+                <div class="saved-actions">
+                    <a class="btn btn-outline" asp-controller="CayDuocLieu" asp-action="Index">Khám phá thêm</a>
+                    <form asp-action="Clear" method="post" data-confirm="Xóa tất cả cây khỏi mục yêu thích?">
+                        <button class="saved-clear" type="submit">Xóa tất cả</button>
+                    </form>
+                </div>
+            </div>
+            <div class="saved-grid">
+                @foreach (var plant in Model.Items)
+                {
+                    var image = plant.AnhCays.OrderByDescending(anh => anh.LaAnhDaiDien)
+                        .FirstOrDefault(anh => !string.IsNullOrWhiteSpace(anh.DuongDan));
+                    <article class="saved-card">
+                        <a class="saved-photo" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@plant.MaCay" aria-label="Xem chi tiết @plant.TenCay">
+                            <img src="@(image?.DuongDan ?? Url.Content("~/images/plants/default.svg"))" alt="" loading="lazy" data-fallback-src="@Url.Content("~/images/plants/default.svg")" />
+                        </a>
+                        <form class="saved-remove" asp-action="Remove" asp-route-id="@plant.MaCay" method="post">
+                            <button type="submit" aria-label="Bỏ yêu thích @plant.TenCay" title="Bỏ yêu thích"><span aria-hidden="true">♥</span></button>
+                        </form>
+                        <div class="saved-card-copy">
+                            <span class="saved-group">@plant.MaNhomNavigation.TenNhom</span>
+                            <h3><a asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@plant.MaCay">@plant.TenCay</a></h3>
+                            @if (!string.IsNullOrWhiteSpace(plant.TenKhoaHoc))
+                            {
+                                <p class="saved-scientific"><i>@plant.TenKhoaHoc</i></p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(plant.BoPhanDung))
+                            {
+                                <p><strong>Bộ phận dùng:</strong> @plant.BoPhanDung</p>
+                            }
+                            <a class="saved-details" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@plant.MaCay">Xem chi tiết <span aria-hidden="true">→</span></a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

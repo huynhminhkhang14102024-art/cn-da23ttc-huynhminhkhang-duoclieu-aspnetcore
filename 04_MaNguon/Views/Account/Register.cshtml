@@ -1,0 +1,87 @@
+@* Trang Đăng ký tài khoản người dùng mới *@
+@model RegisterVm
+@{
+    // Thiết lập tiêu đề trang và lớp CSS riêng cho trang xác thực
+    ViewData["Title"] = "Đăng ký";
+    ViewData["BodyClass"] = "auth-page";
+}
+
+@* Thanh tiêu đề chứa logo trang chủ và liên kết nhanh tới trang Đăng nhập *@
+<header class="auth-login-header">
+    <a class="brand auth-login-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Dược Liệu Việt - Trang chủ">
+        <img class="brand-logo" src="~/images/logo-duoc-lieu.svg" alt="Logo Dược Liệu Việt" />
+        <span>Dược Liệu Việt</span>
+    </a>
+    <a class="auth-login-home" asp-area="" asp-controller="Account" asp-action="Login">
+        <span aria-hidden="true">→</span>
+        <span>Đăng nhập</span>
+    </a>
+</header>
+
+@* Khung thẻ đôi: hình ảnh giới thiệu bên trái và biểu mẫu tạo tài khoản bên phải *@
+<section class="auth-section auth-login-section auth-register-section">
+    <div class="auth-login-card auth-register-card">
+        @* Cột trái hiển thị hình ảnh nền và lời chào *@
+        <aside class="auth-login-visual auth-register-visual" aria-label="Thư viện Dược liệu">
+            <div class="auth-login-visual-copy">
+                <span class="auth-login-rule" aria-hidden="true"></span>
+                <h2>Thư viện<br /><em>Dược liệu</em></h2>
+                <p>Tạo tài khoản và bắt đầu khám phá cây dược liệu Việt Nam.</p>
+            </div>
+        </aside>
+
+        @* Cột phải chứa biểu mẫu đăng ký tài khoản *@
+        <div class="auth-login-panel auth-register-panel">
+            <div class="auth-login-content auth-register-content">
+                @* Hiển thị thông báo đăng ký thành công nếu có *@
+                @if (TempData["Success"] is string successMessage)
+                {
+                    <div class="auth-register-success" role="status" aria-live="polite">
+                        <span aria-hidden="true">✓</span>
+                        @successMessage
+                    </div>
+                }
+
+                <h1>Tạo tài khoản</h1>
+                <p class="auth-login-intro">Đã có tài khoản? <a asp-area="" asp-controller="Account" asp-action="Login">Đăng nhập</a></p>
+
+                <form asp-area="" asp-controller="Account" asp-action="Register" method="post">
+                    <div asp-validation-summary="ModelOnly" class="validation-errors" role="alert"></div>
+
+                    @* Trường Họ và tên *@
+                    <div class="field auth-login-field">
+                        <label asp-for="FullName"></label>
+                        <input asp-for="FullName" placeholder="Nguyễn Văn A" autocomplete="name" />
+                        <span asp-validation-for="FullName"></span>
+                    </div>
+
+                    @* Trường Địa chỉ Email *@
+                    <div class="field auth-login-field">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email" type="email" placeholder="email@example.com" autocomplete="email" />
+                        <span asp-validation-for="Email"></span>
+                    </div>
+
+                    @* Trường Mật khẩu *@
+                    <div class="field auth-login-field">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password" type="password" placeholder="Nhập mật khẩu" autocomplete="new-password" />
+                        <span asp-validation-for="Password"></span>
+                    </div>
+
+                    @* Trường Xác nhận mật khẩu *@
+                    <div class="field auth-login-field">
+                        <label asp-for="ConfirmPassword"></label>
+                        <input asp-for="ConfirmPassword" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+                        <span asp-validation-for="ConfirmPassword"></span>
+                    </div>
+
+                    <button class="btn btn-green btn-wide auth-login-submit" type="submit">Tạo tài khoản</button>
+                </form>
+
+                @* Ghi chú phân quyền mặc định của tài khoản đăng ký mới *@
+                <p class="auth-register-helper"><span aria-hidden="true">✓</span> Tài khoản mới chỉ được cấp quyền Người sử dụng.</p>
+            </div>
+        </div>
+    </div>
+</section>

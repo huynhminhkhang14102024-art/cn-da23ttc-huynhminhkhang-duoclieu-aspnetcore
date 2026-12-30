@@ -1,0 +1,247 @@
+@* Trang Chi tiết Bài thuốc - hiển thị đầy đủ thành phần cây dược liệu (bộ phận dùng, liều lượng, đơn vị tính), bệnh hỗ trợ, cách bào chế/sử dụng và tác dụng phụ từ CSDL *@
+@model DuocLieuMVC.ViewModels.BaiThuocItemVm
+@{
+    // Thiết lập tiêu đề trang chi tiết bài thuốc
+    ViewData["Title"] = Model.Name;
+}
+
+@section Styles {
+    @* Nạp tệp CSS giao diện tra cứu dùng chung và bổ sung kiểu cho bảng thành phần bài thuốc *@
+    <link rel="stylesheet" href="~/css/uses-lookup.css" asp-append-version="true" />
+    <style>
+        .remedy-detail-shell { display: grid; gap: 24px; }
+        .remedy-panel { background: #fff; border: 1px solid #e2ece5; border-radius: 18px; padding: 24px; box-shadow: 0 8px 24px rgba(17, 54, 33, .05); }
+        .remedy-panel h2 { margin: 0 0 14px; font-size: 20px; color: #153e27; }
+        .remedy-table-wrap { overflow-x: auto; border: 1px solid #e4ede6; border-radius: 12px; }
+        .remedy-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+        .remedy-table th { background: #f2f8f3; color: #1a472d; text-align: left; padding: 12px 14px; font-weight: 700; border-bottom: 1px solid #dbe7de; white-space: nowrap; }
+        .remedy-table td { padding: 12px 14px; border-bottom: 1px solid #edf3ee; vertical-align: middle; color: #22352a; }
+        .remedy-table tr:last-child td { border-bottom: none; }
+        .remedy-plant-cell { display: flex; align-items: center; gap: 12px; }
+        .remedy-plant-cell img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; border: 1px solid #dce8df; flex-shrink: 0; }
+        .remedy-plant-cell a { font-weight: 700; color: #165b33; text-decoration: none; }
+        .remedy-plant-cell a:hover { text-decoration: underline; }
+        .remedy-plant-cell small { display: block; color: #5b7264; font-style: italic; font-size: 12.5px; }
+        .remedy-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .remedy-info-box { background: #f8fbf9; border: 1px solid #e3eee6; border-radius: 14px; padding: 16px 18px; }
+        .remedy-info-box h3 { margin: 0 0 8px; font-size: 15px; color: #175230; text-transform: uppercase; letter-spacing: .03em; }
+        .remedy-info-box p { margin: 0; line-height: 1.65; color: #23382b; }
+        .remedy-disease-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .remedy-disease-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: #eef7f1; border: 1px solid #cfe4d5; color: #15532f; font-weight: 600; font-size: 14px; text-decoration: none; }
+        .remedy-disease-pill:hover { background: #dff1e5; }
+        .remedy-disease-pill small { color: #476855; font-weight: 400; }
+        .remedy-back-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    </style>
+}
+
+@* Khu vực Hero hiển thị tên bài thuốc và thông số tổng hợp từ CSDL *@
+<section class="uses-hero remedies-hero">
+    <div class="uses-hero-backdrop" aria-hidden="true">
+        <img class="uses-hero-photo" src="~/images/tra_cuu_theo_bai_thuoc.jpg" alt="" />
+    </div>
+
+    <div class="uses-container uses-hero-inner">
+        <div class="uses-hero-copy">
+            <nav class="uses-breadcrumbs" aria-label="Đường dẫn">
+                <a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <span aria-hidden="true">/</span>
+                <a asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">Bài thuốc</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">@Model.Name</span>
+            </nav>
+
+            <h1>@Model.Name</h1>
+
+            @if (Model.DiseaseLinks.Count > 0)
+            {
+                <p class="uses-hero-lead">
+                    Công dụng hỗ trợ điều trị: @string.Join(", ", Model.DiseaseLinks.Select(d => string.IsNullOrWhiteSpace(d.Note) ? d.DiseaseName : $"{d.DiseaseName} ({d.Note})"))
+                </p>
+            }
+        </div>
+
+        @* Thống kê thực tế của bài thuốc từ các bảng liên kết *@
+        <div class="uses-hero-stats">
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon" aria-hidden="true">♧</span>
+                <div>
+                    <strong>@Model.Ingredients.Count</strong>
+                    <small>Vị thuốc thành phần</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-teal" aria-hidden="true">♥</span>
+                <div>
+                    <strong>@Model.DiseaseLinks.Count</strong>
+                    <small>Bệnh hỗ trợ điều trị</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-gold" aria-hidden="true">⚠</span>
+                <div>
+                    <strong>@Model.SideEffects.Count</strong>
+                    <small>Tác dụng phụ ghi nhận</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Nội dung chi tiết bài thuốc theo đúng các cột CSDL *@
+<section class="uses-workspace">
+    <div class="uses-container remedy-detail-shell">
+        <div class="remedy-back-row">
+            <a class="uses-btn-detail" asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">← Quay lại danh mục bài thuốc</a>
+            @if (!string.IsNullOrWhiteSpace(Model.ReferenceSource))
+            {
+                <span class="uses-source-pill">Nguồn tham khảo: @Model.ReferenceSource</span>
+            }
+        </div>
+
+        @* Khối 1: Bệnh liên quan & Công dụng chính (JOIN BaiThuocBenh -> Benh) *@
+        @if (Model.DiseaseLinks.Count > 0)
+        {
+            <section class="remedy-panel">
+                <h2>Công dụng &amp; Bệnh hỗ trợ điều trị</h2>
+                <div class="remedy-disease-list">
+                    @foreach (var disease in Model.DiseaseLinks)
+                    {
+                        <a class="remedy-disease-pill" asp-area="" asp-controller="TraCuu" asp-action="Benh" asp-route-maBenh="@disease.DiseaseId">
+                            <span>@disease.DiseaseName</span>
+                            @if (!string.IsNullOrWhiteSpace(disease.Note))
+                            {
+                                <small>— @disease.Note</small>
+                            }
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+
+        @if (Model.DiseaseLinks.Count == 0)
+        {
+            <p>Chưa có bệnh liên kết với bài thuốc.</p>
+        }
+        @* Khối 2: Bảng chi tiết Thành phần bài thuốc (JOIN ThanhPhanBaiThuoc -> CayDuocLieu) *@
+        <section class="remedy-panel">
+            <h2>Thành phần cây dược liệu cấu thành bài thuốc</h2>
+            @if (Model.Ingredients.Count == 0)
+            {
+                <p>Bài thuốc hiện chưa có bản ghi thành phần cây dược liệu trong cơ sở dữ liệu.</p>
+            }
+            else
+            {
+                <div class="remedy-table-wrap">
+                    <table class="remedy-table">
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Cây dược liệu</th>
+                                <th>Bộ phận dùng</th>
+                                <th>Trọng lượng / Liều lượng</th>
+                                <th>Đơn vị tính</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ var stt = 1; }
+                            @foreach (var ing in Model.Ingredients)
+                            {
+                                <tr>
+                                    <td>@(stt++)</td>
+                                    <td>
+                                        <div class="remedy-plant-cell">
+                                            <img src="@ing.ImageUrl" alt="Ảnh @ing.PlantName" loading="lazy" onerror="this.onerror=null;this.src='/images/plants/default.svg';" />
+                                            <div>
+                                                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@ing.PlantId">@ing.PlantName</a>
+                                                @if (!string.IsNullOrWhiteSpace(ing.ScientificName))
+                                                {
+                                                    <small>@ing.ScientificName</small>
+                                                }
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>@(string.IsNullOrWhiteSpace(ing.UsedPart) ? "Chưa cập nhật" : ing.UsedPart)</td>
+                                    <td>@(ing.DosageValue.HasValue ? ing.DosageValue.Value.ToString("0.###") : "—")</td>
+                                    <td>@(string.IsNullOrWhiteSpace(ing.Unit) ? "—" : ing.Unit)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(ing.Note) ? "—" : ing.Note)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
+        @* Khối 3: Cách bào chế, Cách dùng / Cách uống, Liều lượng dùng và Lưu ý từ bảng BaiThuoc *@
+        <section class="remedy-panel">
+            <h2>Hướng dẫn bào chế &amp; sử dụng</h2>
+            <div class="remedy-info-grid">
+                <div class="remedy-info-box">
+                    <h3>Cách bào chế</h3>
+                    <p>@(string.IsNullOrWhiteSpace(Model.Preparation) ? "Chưa cập nhật" : Model.Preparation)</p>
+                </div>
+                <div class="remedy-info-box">
+                    <h3>Cách dùng / Cách uống</h3>
+                    <p>@(string.IsNullOrWhiteSpace(Model.Usage) ? "Chưa cập nhật" : Model.Usage)</p>
+                </div>
+                <div class="remedy-info-box">
+                    <h3>Liều lượng dùng</h3>
+                    <p>@(string.IsNullOrWhiteSpace(Model.Dosage) ? "Chưa cập nhật" : Model.Dosage)</p>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Caution))
+            {
+                <div class="uses-caution-block" style="margin-top:16px">
+                    <span class="uses-caution-icon" aria-hidden="true">ⓘ</span>
+                    <p style="-webkit-line-clamp:unset"><strong>Lưu ý khi sử dụng bài thuốc:</strong> @Model.Caution</p>
+                </div>
+            }
+        </section>
+
+        @* Khối 4: Cảnh báo tác dụng phụ (JOIN BaiThuocTacDungPhu -> TacDungPhu) *@
+        @if (Model.SideEffects.Count == 0)
+        {
+            <p>Chưa có dữ liệu liên kết tác dụng phụ.</p>
+        }
+        @if (Model.SideEffects.Count > 0)
+        {
+            <section class="remedy-panel">
+                <h2 style="color:#a52f29">Cảnh báo tác dụng phụ</h2>
+                <div class="uses-sideeffect-list">
+                    @foreach (var effect in Model.SideEffects)
+                    {
+                        <div class="uses-sideeffect-item">
+                            <div class="uses-sideeffect-head">
+                                <strong>@effect.Name</strong>
+                                @if (!string.IsNullOrWhiteSpace(effect.Severity))
+                                {
+                                    <span class="uses-severity-badge">Mức độ: @effect.Severity</span>
+                                }
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(effect.Description))
+                            {
+                                <p><strong>Mô tả:</strong> @effect.Description</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(effect.HandlingMethod))
+                            {
+                                <p><strong>Cách xử lý:</strong> @effect.HandlingMethod</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(effect.Caution))
+                            {
+                                <p><strong>Lưu ý:</strong> @effect.Caution</p>
+                            }
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+
+        @* Khuyến cáo an toàn sức khỏe *@
+        <aside class="uses-disclaimer">
+            <span class="uses-disclaimer-icon" aria-hidden="true">ⓘ</span>
+            <p><strong>Lưu ý sức khỏe:</strong> Thông tin bài thuốc và tác dụng phụ chỉ phục vụ học tập, tra cứu; không tự ý áp dụng hoặc thay thế tư vấn, kê đơn của bác sĩ chuyên khoa.</p>
+        </aside>
+    </div>
+</section>

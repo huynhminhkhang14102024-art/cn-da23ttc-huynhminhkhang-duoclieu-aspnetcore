@@ -1,0 +1,75 @@
+@model InventoryPageVm
+@{
+    ViewData["Title"] = "Kho dược liệu";
+}
+<div class="admin-page-heading">
+    <div><h1>Kho dược liệu</h1><p>Ghi phiếu nhập, xuất và theo dõi số tồn theo kg.</p></div>
+</div>
+@if (!Model.Installed)
+{
+    <div class="admin-panel"><p>Kho chưa được khởi tạo. Liên hệ quản trị viên để cài đặt.</p></div>
+}
+else
+{
+    <section class="admin-panel form-panel">
+        <h2>Lập phiếu kho</h2>
+        <form asp-action="Record" method="post" class="admin-form">
+            <div asp-validation-summary="All" class="validation-errors"></div>
+            <input asp-for="Entry.RequestId" type="hidden" />
+            <div class="form-two">
+                <div class="field">
+                    <label asp-for="Entry.PlantId">Cây dược liệu</label>
+                    <select asp-for="Entry.PlantId" asp-items="Model.Plants"><option value="">Chọn cây</option></select>
+                </div>
+                <div class="field">
+                    <label asp-for="Entry.Direction">Loại phiếu</label>
+                    <select asp-for="Entry.Direction"><option value="in">Nhập kho</option><option value="out">Xuất kho</option></select>
+                </div>
+                <div class="field">
+                    <label asp-for="Entry.Quantity">Số lượng (kg)</label>
+                    <input asp-for="Entry.Quantity" type="number" min="0.001" max="999999999.999" step="0.001" required />
+                </div>
+                <div class="field">
+                    <label asp-for="Entry.Note">Ghi chú</label>
+                    <input asp-for="Entry.Note" maxlength="250" />
+                </div>
+            </div>
+            <button class="btn btn-green" type="submit">Ghi phiếu</button>
+        </form>
+    </section>
+    <section class="admin-panel">
+        <div class="list-toolbar"><h2>Tồn kho hiện tại</h2></div>
+        <div class="admin-table-scroll">
+            <table class="admin-table">
+                <thead><tr><th scope="col">Cây dược liệu</th><th scope="col">Tồn (kg)</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.Balances)
+                    {
+                        <tr><td>@item.PlantName</td><td>@item.Balance.ToString("0.###")</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="admin-panel">
+        <div class="list-toolbar"><h2>50 giao dịch gần nhất</h2></div>
+        @if (Model.Movements.Count == 0)
+        {
+            <p class="table-empty">Chưa có giao dịch kho.</p>
+        }
+        else
+        {
+            <div class="admin-table-scroll">
+                <table class="admin-table">
+                    <thead><tr><th scope="col">Phiếu</th><th scope="col">Cây</th><th scope="col">Loại</th><th scope="col">Khối lượng (kg)</th><th scope="col">Thời gian (UTC)</th><th scope="col">Người lập</th><th scope="col">Ghi chú</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in Model.Movements)
+                        {
+                            <tr><td>#@item.Id</td><td>@item.PlantName</td><td>@(item.Quantity > 0 ? "Nhập" : "Xuất")</td><td>@Math.Abs(item.Quantity).ToString("0.###")</td><td>@item.CreatedAtUtc.ToString("dd/MM/yyyy HH:mm")</td><td>@item.Operator</td><td>@item.Note</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}

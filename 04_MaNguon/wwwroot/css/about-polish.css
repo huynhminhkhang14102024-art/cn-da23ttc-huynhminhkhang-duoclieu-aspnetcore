@@ -1,0 +1,575 @@
+/* ==========================================================================
+   Tinh chỉnh thẩm mỹ & chữ trang Giới thiệu (About Page Polish)
+   Mục đích: Nâng cấp màu sắc, chữ, thẻ thông tin bên lề, căn đều văn bản,
+             và đồng bộ banner ảnh nền phong cảnh ở đầu trang Giới thiệu.
+   ========================================================================== */
+
+/* === Nâng cấp phần đầu trang & Nội dung chính === */
+
+/* Tinh chỉnh phông chữ và giao diện trang Giới thiệu */
+.about-page-heading {
+    background: linear-gradient(110deg, #f3f6ef, #e9efe5);
+    border-bottom: 1px solid #e1e9dd;
+    padding: 18px 0 16px;
+}
+
+.about-page-heading h1 {
+    color: #244b35;
+    font-family: Manrope, Arial, sans-serif;
+    font-size: clamp(27px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    margin-bottom: 8px;
+}
+
+.about-breadcrumbs {
+    font-size: 12px;
+    gap: 10px;
+}
+
+/* Tinh chỉnh phông chữ và khoảng cách dòng cho vùng nội dung giới thiệu */
+.about-content {
+    color: #34443a;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-top: 30px;
+    padding-bottom: 48px;
+}
+
+.about-layout {
+    grid-template-columns: minmax(0, 1.9fr) minmax(270px, .9fr);
+    gap: 30px;
+}
+
+.about-copy p {
+    margin-bottom: 17px;
+}
+
+/* Hộp đoạn mở đầu nổi bật có đường viền xanh lá bên trái */
+.about-copy .about-lead {
+    background: #f5f8f1;
+    border-left: 3px solid #74a76b;
+    border-radius: 0 10px 10px 0;
+    color: #31543b;
+    margin-bottom: 20px;
+    padding: 15px 18px;
+}
+
+.about-copy .about-lead strong {
+    font-weight: 500;
+}
+
+.about-copy .about-lead em {
+    font-style: normal;
+}
+
+/* === Tinh chỉnh khối nhà sáng lập & Hạng mục chuyên môn === */
+
+/* Mở rộng khung thẻ nhà sáng lập với đổ bóng sâu hơn */
+.about-founder {
+    grid-template-columns: 135px minmax(0, 1fr);
+    gap: 20px;
+    margin: 22px 0;
+    padding: 12px 18px;
+    border-color: #dbe8d4;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #fff, #f3f8ed);
+    box-shadow: 0 7px 22px rgba(34, 77, 43, .08);
+}
+
+.about-founder img {
+    width: 135px;
+    height: 140px;
+}
+
+.about-founder figcaption {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.about-founder figcaption strong {
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+/* Khối danh sách chuyên mục nền trắng ngà có viền và dấu chấm xanh lá */
+.about-categories {
+    background: #fbfcf9;
+    border: 1px solid #e8eee4;
+    border-radius: 14px;
+    margin-top: 27px;
+    padding: 22px 25px;
+    color: #46564a;
+    line-height: 1.8;
+}
+
+.about-categories > p:first-child {
+    color: #254c35;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.about-categories ul {
+    list-style: none;
+    margin: 0 0 17px;
+    padding: 0;
+}
+
+.about-categories li {
+    position: relative;
+    border-bottom: 1px solid #edf1ea;
+    margin: 0;
+    padding: 10px 0 10px 25px;
+}
+
+.about-categories li:last-child {
+    border-bottom: 0;
+}
+
+/* Dấu chấm tròn xanh lục đầu mỗi mục chuyên đề */
+.about-categories li::before {
+    position: absolute;
+    left: 2px;
+    top: 15px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #79a968;
+    content: "";
+}
+
+.about-categories li strong,
+.about-categories > p strong {
+    color: #23623b;
+}
+
+/* Đoạn kết luận trong hộp chuyên mục có nền nhấn nhẹ */
+.about-categories > p:last-child {
+    background: #f0f6eb;
+    border-radius: 9px;
+    margin: 0;
+    padding: 13px 15px;
+}
+
+/* === Thẻ liên kết nhanh & Thanh thống kê === */
+
+.about-quick-links {
+    gap: 14px;
+}
+
+.about-quick-links a {
+    height: auto;
+    aspect-ratio: 3.55/1;
+    border-radius: 10px;
+    box-shadow: 0 4px 13px rgba(24, 56, 35, .12);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.about-quick-links a::after {
+    background: linear-gradient(90deg, rgba(13, 40, 25, .12), rgba(13, 40, 25, .48));
+}
+
+.about-quick-links span {
+    border-radius: 7px;
+    background: rgba(31, 91, 49, .78);
+    font-family: Manrope, Arial, sans-serif;
+    font-size: 15px;
+    padding: 7px 13px;
+    text-shadow: none;
+}
+
+.about-quick-links a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(24, 56, 35, .18);
+}
+
+.about-quick-links a:hover img {
+    transform: scale(1.035);
+}
+
+.about-stats {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border-radius: 16px;
+    background: linear-gradient(100deg, #eff8e8, #f8fbf3 50%, #edf7e5);
+    box-shadow: 0 6px 18px rgba(54, 99, 43, .09);
+}
+
+.about-stat {
+    gap: 12px;
+    padding: 0 15px;
+}
+
+.about-stat strong {
+    font-family: Manrope, Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.about-stat small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.about-stat-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+}
+
+.about-stat-icon svg {
+    height: 34px;
+    width: 34px;
+}
+
+/* === Giao diện đáp ứng (Responsive) === */
+
+@media (max-width: 900px) {
+    .about-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(230px, .9fr);
+        gap: 22px;
+    }
+
+    .about-content {
+        font-size: 13px;
+    }
+
+    .about-stat {
+        gap: 8px;
+        padding: 0 8px;
+    }
+}
+
+@media (max-width: 760px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-quick-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-quick-links a {
+        height: auto;
+        aspect-ratio: 3.4/1;
+    }
+
+    .about-quick-links span {
+        font-size: 14px;
+    }
+
+    .about-categories {
+        padding: 18px;
+    }
+
+    .about-stats {
+        padding: 14px 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-content {
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .about-founder {
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 13px;
+        padding: 10px;
+    }
+
+    .about-founder img {
+        width: 95px;
+        height: 120px;
+    }
+
+    .about-founder figcaption strong {
+        font-size: 15px;
+    }
+
+    .about-categories {
+        padding: 16px 14px;
+    }
+
+    .about-quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .about-quick-links a {
+        height: 78px;
+        aspect-ratio: auto;
+    }
+
+    .about-quick-links span {
+        font-size: 14px;
+    }
+
+    .about-stats {
+        padding: 12px 8px;
+    }
+
+    .about-stat {
+        gap: 6px;
+        padding: 0 5px;
+    }
+
+    .about-stat-icon {
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+    }
+
+    .about-stat-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .about-stat strong {
+        font-size: 16px;
+    }
+
+    .about-stat small {
+        font-size: 9px;
+    }
+}
+
+/* Tắt hiệu ứng chuyển động khi người dùng ưu tiên giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    .about-quick-links a,
+    .about-quick-links img {
+        transition: none;
+    }
+}
+
+/* === Chuẩn hóa hiển thị chữ căn đều & Thẻ thông tin phụ (Side Cards) === */
+
+/* Đồng bộ phông chữ tiếng Việt, màu chữ rõ nét và căn đều hai lề cho toàn bộ văn bản */
+.about-content,
+.about-copy p,
+.about-copy .about-lead,
+.about-copy .about-lead strong,
+.about-copy .about-lead em,
+.about-founder figcaption,
+.about-founder figcaption p,
+.about-categories,
+.about-categories p,
+.about-categories li,
+.about-side-card p,
+.about-side-card li {
+    font-family: var(--font) !important;
+    font-style: normal !important;
+    color: #222 !important;
+    font-size: 14.5px;
+    line-height: 1.8;
+    letter-spacing: normal;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.about-copy .about-lead strong {
+    font-weight: 400;
+}
+
+.about-founder figcaption strong {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #15452e;
+    text-align: left;
+}
+
+.about-categories > p:first-child {
+    color: #15452e !important;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.about-categories li strong,
+.about-categories > p strong {
+    color: #185b34;
+    font-weight: 700;
+}
+
+/* Thẻ thông tin sứ mệnh / giá trị cốt lõi ở khu vực nổi bật */
+.about-side-card {
+    padding: 18px 20px;
+    border: 1px solid #e0eae0;
+    border-radius: 12px;
+    background: #fbfdf9;
+    box-shadow: 0 4px 14px rgba(24, 62, 50, 0.05);
+}
+
+.about-side-card h3 {
+    margin: 0 0 10px;
+    color: #15452e;
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.about-side-card p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    line-height: 1.72;
+}
+
+.about-side-card p:last-child {
+    margin-bottom: 0;
+}
+
+.about-side-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.about-side-card li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Dấu chấm tròn xanh đậm trước mỗi gạch đầu dòng trong thẻ phụ */
+.about-side-card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2b7a48;
+}
+
+.about-side-card li strong {
+    color: #175431;
+    font-weight: 700;
+}
+
+/* Nền xanh nhạt riêng cho thẻ Sứ mệnh */
+.about-side-mission {
+    background: linear-gradient(135deg, #f1f8ee 0%, #fafcf8 100%);
+    border-color: #d4e5cf;
+}
+
+/* Lưới 2 cột cho các thẻ điểm nổi bật */
+.about-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+    align-items: stretch;
+}
+
+@media (max-width: 760px) {
+    .about-highlights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === Đồng bộ Banner đầu trang với ảnh nền phong cảnh === */
+
+/* Đồng bộ kiểu chữ tiêu đề với trang Tra cứu theo bệnh */
+.about-page-heading h1,
+.about-page-heading h1 em {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: clamp(30px, 3.8vw, 42px);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.16;
+    letter-spacing: -.03em;
+    color: #19452b;
+}
+
+/* Clear scenic background for Giới thiệu header */
+.about-page-heading {
+    position: relative;
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    padding: 32px 0;
+    background: url('/images/about-hero-bg.jpg') center 52%/cover no-repeat;
+    border-bottom: 1px solid #d7e4cf;
+}
+
+/* Chữ trắng kèm đổ bóng để nổi bật rõ ràng trên nền ảnh phong cảnh */
+.about-page-heading h1,
+.about-page-heading h1 em {
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(10, 36, 18, .78), 0 1px 3px rgba(0, 0, 0, .55);
+}
+
+.about-breadcrumbs {
+    color: #f3faf4;
+    font-weight: 600;
+    text-shadow: 0 1px 8px rgba(10, 36, 18, .82);
+}
+
+.about-breadcrumbs a {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Introduction and expert gallery */
+.about-section-kicker { display: block; margin-bottom: 12px; font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #70854f; }
+.about-copy h2 { margin: 0 0 22px; font-size: clamp(28px, 3.3vw, 40px); line-height: 1.3; letter-spacing: -.03em; color: #244d32; }
+.about-copy p { font-size: 15px; line-height: 1.9; color: #66715f; }
+.about-purpose { padding: 20px 24px; margin: 24px 0; border-left: 3px solid #82a65d; border-radius: 0 12px 12px 0; background: #f1f6eb; }
+.about-purpose strong { color: #355a39; font-size: 16px; }
+.about-purpose p { margin: 8px 0 0; font-size: 14px; }
+.about-intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin: 24px 0; }
+.about-text-link { font-size: 14px; font-weight: 600; color: #3c673c; text-decoration: none; }
+.about-text-link:hover { text-decoration: underline; }
+.about-values-section, .about-experts-section { padding-top: 30px; padding-bottom: 40px; }
+.about-section-heading { max-width: 620px; margin-bottom: 28px; }
+.about-section-heading h2 { margin: 0 0 12px; font-size: clamp(25px, 3vw, 34px); color: #294d31; letter-spacing: -.025em; }
+.about-section-heading > p { color: #74816b; font-size: 15px; line-height: 1.8; margin: 0; }
+.about-values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.about-value-card { border: 1px solid #e0e8d8; border-radius: 18px; padding: 28px; background: #fafcf6; transition: translate .2s, box-shadow .2s; }
+.about-value-card > span { font-size: 10px; color: #7a8d60; letter-spacing: .12em; font-weight: 700; }
+.about-value-card h3 { font-size: 18px; color: #345335; margin: 20px 0 12px; }
+.about-value-card p { font-size: 14px; color: #6c7865; line-height: 1.8; margin: 0; }
+.about-experts-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.about-expert-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #e0e7db; border-radius: 18px; overflow: hidden; background: #fff; transition: translate .2s, box-shadow .2s; }
+.about-expert-portrait { overflow: hidden; aspect-ratio: 6 / 7; background: linear-gradient(135deg, #eaf0e2, #f8faf3); }
+.about-expert-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .35s ease; }
+.about-expert-copy { display: flex; flex: 1; flex-direction: column; gap: 9px; padding: 18px 15px; }
+.about-expert-copy h3 { font-size: 16px; color: #315637; line-height: 1.5; margin: 0; }
+.about-expert-field { margin: 0; color: #466844; font-size: 13px; font-weight: 600; }
+.about-expert-bio { margin: 0 0 6px; color: #52624f; font-size: 14px; line-height: 1.65; }
+.about-expert-source { align-self: flex-start; margin-top: auto; color: #315637; font-size: 12px; line-height: 1.5; text-underline-offset: 3px; }
+.about-expert-source:focus-visible { outline-offset: 2px; }
+.about-reading-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; margin-top: 16px; margin-bottom: 50px; padding: 30px; border-radius: 20px; background: #eef4e7; border: 1px solid #dce7d0; }
+.about-reading-note > div { flex: 1 1 400px; }
+.about-reading-note h2 { color: #345b38; font-size: 23px; line-height: 1.5; margin: 0 0 12px; }
+.about-reading-note p { color: #69785e; font-size: 13px; line-height: 1.8; margin: 0; }
+#chuyen-gia { scroll-margin-top: 100px; }
+@media (hover: hover) and (pointer: fine) {
+    .about-expert-card:hover, .about-value-card:hover { translate: 0 -5px; box-shadow: 0 12px 28px #29452c12; }
+    .about-expert-card:hover img { transform: scale(1.04); }
+}
+@media (max-width: 960px) { .about-experts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+    .about-values-grid { grid-template-columns: 1fr; }
+    .about-experts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .about-expert-copy { padding: 16px 12px; }
+    .about-expert-copy h3 { font-size: 14px; }
+    .about-reading-note { padding: 24px 18px; }
+}
+@media (max-width: 440px) {
+    .about-experts-grid { grid-template-columns: 1fr; }
+    .about-expert-portrait { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .about-expert-card, .about-value-card, .about-expert-portrait img { transition: none; transform: none !important; translate: none !important; }
+}

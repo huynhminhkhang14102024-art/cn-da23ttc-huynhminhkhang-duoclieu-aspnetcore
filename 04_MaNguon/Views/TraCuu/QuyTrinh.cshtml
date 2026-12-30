@@ -1,0 +1,266 @@
+@* Trang Tra cứu Quy trình canh tác - trình bày đầy đủ quy trình gắn với từng loài cây (mục đích sử dụng, công nghệ/tiêu chuẩn GACP và 3 giai đoạn trồng, chăm sóc, thu hái/sơ chế) *@
+@model DuocLieuMVC.ViewModels.QuyTrinhIndexVm
+@{
+    // Thiết lập tiêu đề trang
+    ViewData["Title"] = Model.Title;
+}
+
+@section Styles {
+    @* Nạp tệp CSS giao diện tra cứu dùng chung *@
+    <link rel="stylesheet" href="~/css/uses-lookup.css" asp-append-version="true" />
+}
+
+@* Khu vực Hero giới thiệu chuyên mục Quy trình canh tác và thống kê tổng quan từ CSDL *@
+<section class="uses-hero">
+    <div class="uses-hero-backdrop" aria-hidden="true">
+        <img class="uses-hero-photo" src="~/images/anh_duoc_lieu.jpg" alt="" />
+    </div>
+
+    <div class="uses-container uses-hero-inner">
+        <div class="uses-hero-copy">
+            <nav class="uses-breadcrumbs uses-anim-in" style="--delay:0ms" aria-label="Đường dẫn">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5 12 3l9 7.5" />
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                    </svg>
+                    Trang chủ
+                </a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Quy trình canh tác</span>
+            </nav>
+
+            <h1 class="uses-anim-in" style="--delay:90ms">
+                Quy trình <em>canh tác</em>
+            </h1>
+
+            <p class="uses-hero-lead uses-anim-in" style="--delay:190ms">@Model.Description</p>
+        </div>
+
+        @* Hai thẻ thống kê tổng số quy trình kỹ thuật và số loài cây áp dụng truy vấn từ CSDL *@
+        <div class="uses-hero-stats uses-anim-in" style="--delay:240ms">
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon" aria-hidden="true">⚘</span>
+                <div>
+                    <strong data-count-target="@Model.TotalProcesses">@Model.TotalProcesses</strong>
+                    <small>Quy trình kỹ thuật</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-emerald" aria-hidden="true">♧</span>
+                <div>
+                    <strong data-count-target="@Model.TotalPlants">@Model.TotalPlants</strong>
+                    <small>Cây dược liệu áp dụng</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Vùng làm việc chính: lọc theo loài cây, tìm kiếm từ khóa, sắp xếp và lưới thẻ quy trình canh tác *@
+<section class="uses-workspace">
+    <div class="uses-container">
+        @* Dải hiển thị điều kiện đang lọc (nếu có từ khóa hoặc đang chọn riêng 1 cây) *@
+        @if (!string.IsNullOrWhiteSpace(Model.Query) || Model.SelectedPlantId.HasValue)
+        {
+            var selectedPlantName = Model.PlantOptions.FirstOrDefault(p => p.PlantId == Model.SelectedPlantId)?.PlantName;
+            <div class="uses-query-banner uses-anim-in" style="--delay:80ms">
+                <div class="uses-query-banner-text">
+                    @if (!string.IsNullOrWhiteSpace(selectedPlantName))
+                    {
+                        <span>Đang xem quy trình cây: <strong>@selectedPlantName</strong></span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Query))
+                    {
+                        <span> · Từ khóa: <strong>“@Model.Query”</strong></span>
+                    }
+                </div>
+                <a class="uses-query-reset" asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh">Xem tất cả quy trình ✕</a>
+            </div>
+        }
+
+        @* Thanh tìm kiếm, hộp chọn lọc theo từng loài cây từ CSDL và sắp xếp *@
+        <div class="uses-control-panel uses-anim-in" style="--delay:120ms">
+            <div class="uses-control-top">
+                <form class="uses-search-box" asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh" method="get" role="search">
+                    @if (Model.SelectedPlantId.HasValue)
+                    {
+                        <input type="hidden" name="maCay" value="@Model.SelectedPlantId" />
+                    }
+                    <span class="uses-search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="10.8" cy="10.8" r="6.8" />
+                            <path d="m16 16 4.5 4.5" />
+                        </svg>
+                    </span>
+                    <input type="search" name="q" value="@Model.Query" placeholder="Tìm theo tên cây, mục đích, cách trồng, chăm sóc, thu hái..." aria-label="Tìm quy trình canh tác" data-uses-search />
+                    <button type="button" class="uses-search-clear" data-uses-clear aria-label="Xóa từ khóa" @(string.IsNullOrWhiteSpace(Model.Query) ? "hidden" : null)>✕</button>
+                    <button type="submit" class="uses-search-submit">Tìm kiếm</button>
+                </form>
+
+                <div class="uses-control-right">
+                    @* Hộp chọn trực tiếp loài cây từ CSDL (ví dụ: Actiso, Cà gai leo...) *@
+                    <form asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh" method="get" style="display:inline-flex">
+                        @if (!string.IsNullOrWhiteSpace(Model.Query))
+                        {
+                            <input type="hidden" name="q" value="@Model.Query" />
+                        }
+                        <label class="uses-sort-box">
+                            <select name="maCay" aria-label="Lọc theo cây dược liệu" onchange="this.form.submit()">
+                                <option value="">Tất cả cây (@Model.PlantOptions.Count)</option>
+                                @foreach (var opt in Model.PlantOptions)
+                                {
+                                    <option value="@opt.PlantId" selected="@(Model.SelectedPlantId == opt.PlantId)">@opt.PlantName</option>
+                                }
+                            </select>
+                        </label>
+                    </form>
+
+                    <label class="uses-sort-box">
+                        <select aria-label="Sắp xếp quy trình" data-uses-sort>
+                            <option value="plant-az">Tên cây: A → Z</option>
+                            <option value="plant-za">Tên cây: Z → A</option>
+                        </select>
+                    </label>
+                    <div class="uses-live-counter" aria-live="polite">
+                        <span class="uses-counter-dot" aria-hidden="true"></span>
+                        <span>Hiển thị <strong data-uses-count>@Model.Items.Count</strong> / @Model.Items.Count quy trình</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Hiển thị trạng thái trống hoặc lưới thẻ quy trình canh tác đầy đủ *@
+        @if (Model.Items.Count == 0)
+        {
+            <section class="uses-empty-state">
+                <div class="uses-empty-icon" aria-hidden="true">⚘</div>
+                <h2>Chưa có quy trình canh tác phù hợp</h2>
+                <p>Thử chọn cây khác hoặc xem toàn bộ danh sách quy trình trong cơ sở dữ liệu.</p>
+                <a class="uses-btn-primary" asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh">Xem tất cả quy trình</a>
+            </section>
+        }
+        else
+        {
+            <section class="uses-grid" data-uses-grid aria-label="Danh sách quy trình canh tác">
+                @foreach (var item in Model.Items)
+                {
+                    var searchBlob = $"{item.PlantName} {item.ScientificName} {item.UsedPart} {item.Name} {item.Purpose} {item.Planting} {item.Care} {item.Harvest} {item.Notes} {item.ReferenceSource}";
+                    <article class="uses-card uses-cat-digestive"
+                             data-uses-card
+                             data-category="all"
+                             data-plant="@item.PlantName"
+                             data-disease="@item.Name"
+                             data-search-text="@searchBlob">
+                        <div class="uses-card-spotlight" aria-hidden="true"></div>
+
+                        @* Phần đầu thẻ: ảnh cây, tên cây, tên khoa học, bộ phận dùng, tên quy trình và mục đích sử dụng *@
+                        <div class="uses-card-header">
+                            <a class="uses-card-thumb" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@item.PlantId">
+                                <img src="@item.ImageUrl" alt="Hình ảnh @item.PlantName" loading="lazy" onerror="this.onerror=null;this.src='/images/plants/default.svg';" />
+                            </a>
+                            <div class="uses-card-identity">
+                                <div class="uses-card-badges">
+                                    <span class="uses-badge-cat">@item.PlantName</span>
+                                    @if (!string.IsNullOrWhiteSpace(item.GroupName))
+                                    {
+                                        <span class="uses-badge-group">@item.GroupName</span>
+                                    }
+                                </div>
+                                <h2>@item.Name</h2>
+                                @if (!string.IsNullOrWhiteSpace(item.ScientificName))
+                                {
+                                    <p class="uses-scientific">@item.ScientificName</p>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.Purpose))
+                                {
+                                    <p class="uses-part">
+                                        <span><strong>Mục đích sử dụng:</strong> @item.Purpose</span>
+                                    </p>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.UsedPart))
+                                {
+                                    <p class="uses-part" style="margin-top:2px">
+                                        <span><strong>Bộ phận dùng của cây:</strong> @item.UsedPart</span>
+                                    </p>
+                                }
+                            </div>
+                        </div>
+
+                        @* Phần thân thẻ: 3 giai đoạn chi tiết (Trồng -> Chăm sóc -> Thu hái & sơ chế) và tiêu chuẩn/ghi chú GACP *@
+                        <div class="uses-card-body">
+                            <div class="uses-steps-list">
+                                @if (!string.IsNullOrWhiteSpace(item.Planting))
+                                {
+                                    <div class="uses-step-item">
+                                        <span class="uses-step-num">1</span>
+                                        <div>
+                                            <strong>Giai đoạn trồng (Quy trình trồng)</strong>
+                                            <p>@item.Planting</p>
+                                        </div>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.Care))
+                                {
+                                    <div class="uses-step-item">
+                                        <span class="uses-step-num">2</span>
+                                        <div>
+                                            <strong>Giai đoạn chăm sóc</strong>
+                                            <p>@item.Care</p>
+                                        </div>
+                                    </div>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.Harvest))
+                                {
+                                    <div class="uses-step-item">
+                                        <span class="uses-step-num">3</span>
+                                        <div>
+                                            <strong>Giai đoạn thu hái</strong>
+                                            <p>@item.Harvest</p>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(item.Notes))
+                            {
+                                <div class="uses-caution-block">
+                                    <span class="uses-caution-icon" aria-hidden="true">ⓘ</span>
+                                    <p style="-webkit-line-clamp:unset"><strong>Ghi chú:</strong> @item.Notes</p>
+                                </div>
+                            }
+                        </div>
+
+                        @* Chân thẻ: nguồn tài liệu tham khảo và liên kết xem hồ sơ chi tiết cây *@
+                        <div class="uses-card-footer">
+                            <div class="uses-source-meta">
+                                @if (!string.IsNullOrWhiteSpace(item.ReferenceSource))
+                                {
+                                    <span class="uses-source-pill">
+                                        <span>Nguồn: @item.ReferenceSource</span>
+                                    </span>
+                                }
+                            </div>
+                            <a class="uses-btn-detail" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@item.PlantId">
+                                Hồ sơ cây <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                }
+            </section>
+
+            @* Thông báo khi tìm kiếm tức thời không ra quy trình phù hợp *@
+            <div class="uses-no-results" data-uses-no-results hidden>
+                <span aria-hidden="true">🍃</span>
+                <h3>Không tìm thấy quy trình phù hợp</h3>
+                <p>Thử từ khóa khác hoặc đặt lại bộ lọc.</p>
+                <button type="button" class="uses-btn-primary" data-uses-reset-all>Đặt lại bộ lọc</button>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    @* Script hỗ trợ lọc và sắp xếp quy trình canh tác phía trình duyệt *@
+    <script src="~/js/uses-lookup.js" asp-append-version="true"></script>
+}

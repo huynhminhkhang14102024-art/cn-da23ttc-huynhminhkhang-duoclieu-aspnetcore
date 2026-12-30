@@ -1,0 +1,14 @@
+@* Trang thông báo lỗi hệ thống chung khi không thể tải trang *@
+@{
+    // Thiết lập tiêu đề trang lỗi
+    ViewData["Title"] = "Có lỗi xảy ra";
+}
+
+<section class="simple-message">
+    <div class="container">
+        <div class="message-icon">⚠</div>
+        <h1>Không thể tải trang</h1>
+        <p>Đã xảy ra lỗi. Vui lòng thử lại sau hoặc liên hệ quản trị viên.</p>
+        <a class="btn btn-dark" asp-area="" asp-controller="Home" asp-action="Index">Trở về trang chủ</a>
+    </div>
+</section>

@@ -1,0 +1,14 @@
+@* Trang thông báo Từ chối truy cập (403) khi người dùng chưa có quyền Quản trị viên *@
+@{
+    // Thiết lập tiêu đề trang
+    ViewData["Title"] = "Không có quyền truy cập";
+}
+
+<section class="simple-message">
+    <div class="container">
+        <div class="message-icon">🔒</div>
+        <h1>Bạn không có quyền truy cập</h1>
+        <p>Chỉ quản trị viên mới có thể mở trang này. Hãy đăng nhập bằng tài khoản có quyền phù hợp.</p>
+        <a class="btn btn-dark" asp-area="" asp-controller="Home" asp-action="Index">Trở về trang chủ</a>
+    </div>
+</section>

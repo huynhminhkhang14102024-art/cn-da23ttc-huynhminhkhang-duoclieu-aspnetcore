@@ -1,0 +1,266 @@
+@* Trang Danh mục cây dược liệu - hỗ trợ lọc theo nhóm cây, tìm kiếm từ khóa, sắp xếp A-Z/Z-A, đánh dấu yêu thích và phân trang *@
+@model List<DuocLieuMVC.Models.DatabaseFirst.CayDuocLieu>
+@{
+    // Thiết lập tiêu đề trang và đọc các tham số lọc, sắp xếp, phân trang từ ViewBag
+    ViewData["Title"] = "Danh mục dược liệu SQL Server";
+    var groups = (List<DuocLieuMVC.Models.DatabaseFirst.NhomCay>)ViewBag.Groups;
+    var groupCounts = ViewBag.GroupCounts as Dictionary<int, int> ?? new Dictionary<int, int>();
+    int allPlantCount = ViewBag.AllPlantCount is int c ? c : 0;
+    string q = ViewBag.Query as string ?? "";
+    int? selectedGroup = ViewBag.MaNhom as int?;
+    string sort = ViewBag.Sort as string ?? "az";
+
+    // Tính toán dải số trang hiển thị (tối đa 5 nút số trang liên tiếp)
+    int currentPage = (int)ViewBag.Page;
+    int totalPages = (int)ViewBag.TotalPages;
+    int firstPage = Math.Max(1, currentPage - 2);
+    int lastPage = Math.Min(totalPages, firstPage + 4);
+    firstPage = Math.Max(1, lastPage - 4);
+
+    // Tập hợp mã cây đã được người dùng lưu vào mục yêu thích
+    var favoritePlantIds = (HashSet<int>)ViewBag.FavoritePlantIds;
+}
+
+@section Styles {
+    @* Nạp CSS tinh chỉnh giao diện trang danh mục cây dược liệu *@
+    <link rel="stylesheet" href="~/css/catalog-polish.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/catalog-reference.css" asp-append-version="true" />
+}
+
+@* Tiêu đề mở đầu trang Danh mục cây dược liệu *@
+<section class="page-intro plant-catalog-intro">
+    <div class="container">
+        <h1>Danh mục <em>cây dược liệu</em></h1>
+    </div>
+</section>
+
+@* Bố cục 2 cột: thanh lọc nhóm cây bên trái và danh sách thẻ cây dược liệu bên phải *@
+<section class="section catalog-section plant-catalog-section">
+    <div class="container catalog-layout">
+        @* Cột trái: Bộ lọc phân loại theo nhóm cây dược liệu *@
+        <aside class="filter-panel" aria-label="Lọc theo nhóm cây">
+            <div class="filter-head">
+                <div class="filter-head-title">
+                    <span class="filter-title-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21V8" />
+                            <path d="M12 13c-4.5 0-7-2.2-7-6 4.8 0 7 2.2 7 6Z" />
+                            <path d="M12 17c0-4 2.3-6.5 7-6.5 0 4.2-2.3 6.5-7 6.5Z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Nhóm cây</h3>
+                        <small>Phân loại dược liệu</small>
+                    </div>
+                </div>
+            </div>
+
+            @* Danh sách các liên kết lọc theo nhóm cây kèm tổng số lượng *@
+            <div class="filter-list">
+                <a class="filter-link @(selectedGroup == null ? "active" : "")" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@q" asp-route-sort="@sort">
+                    <span class="filter-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="6" height="6" rx="1.2" />
+                            <rect x="14" y="4" width="6" height="6" rx="1.2" />
+                            <rect x="4" y="14" width="6" height="6" rx="1.2" />
+                            <rect x="14" y="14" width="6" height="6" rx="1.2" />
+                        </svg>
+                    </span>
+                    <span class="filter-name">Tất cả nhóm</span>
+                    <span class="filter-count">@allPlantCount</span>
+                </a>
+
+                @foreach (var group in groups)
+                {
+                    var count = groupCounts.TryGetValue(group.MaNhom, out var n) ? n : 0;
+                    <a class="filter-link @(selectedGroup == group.MaNhom ? "active" : "")" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-maNhom="@group.MaNhom" asp-route-q="@q" asp-route-sort="@sort">
+                        @* Chọn biểu tượng minh họa phù hợp theo tên nhóm cây (bụi, leo, gỗ, thảo hoặc mặc định) *@
+                        <span class="filter-icon" aria-hidden="true">
+                            @if (group.TenNhom.Contains("bụi", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21v-6" />
+                                    <path d="M12 16c-4.5 0-7-2-7-5.5 4.5 0 7 2 7 5.5Z" />
+                                    <path d="M12 16c0-3.5 2.5-5.5 7-5.5 0 3.5-2.5 5.5-7 5.5Z" />
+                                    <path d="M12 12c-3.5 0-5.5-1.7-5.5-4.5 3.5 0 5.5 1.7 5.5 4.5Z" />
+                                    <path d="M12 12c0-2.8 2-4.5 5.5-4.5 0 2.8-2 4.5-5.5 4.5Z" />
+                                </svg>
+                            }
+                            else if (group.TenNhom.Contains("leo", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 21c1-5 8-5 6-10-1.5-3.5 1-6.5 6-8" />
+                                    <path d="M8 16c-3.5 0-5-2-5-5 3.5 0 5 2 5 5Z" />
+                                    <path d="M13 11c0-3.5 2-5 5-5 0 3.5-2 5-5 5Z" />
+                                    <path d="M11 18c0-3 2-4.5 5-4.5 0 3-2 4.5-5 4.5Z" />
+                                </svg>
+                            }
+                            else if (group.TenNhom.Contains("gỗ", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21v-8" />
+                                    <path d="M12 14 6 9l2-5 4 2 4-2 2 5-6 5Z" />
+                                    <path d="M5 21h14" />
+                                </svg>
+                            }
+                            else if (group.TenNhom.Contains("thảo", StringComparison.OrdinalIgnoreCase))
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21V8" />
+                                    <path d="M12 21 6 9" />
+                                    <path d="M12 21 18 9" />
+                                    <path d="M12 21 3 14" />
+                                    <path d="M12 21 21 14" />
+                                    <path d="M12 8V4" />
+                                </svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21V8" />
+                                    <path d="M12 13c-4.5 0-7-2.2-7-6 4.8 0 7 2.2 7 6Z" />
+                                    <path d="M12 17c0-4 2.3-6.5 7-6.5 0 4.2-2.3 6.5-7 6.5Z" />
+                                </svg>
+                            }
+                        </span>
+                        <span class="filter-name">@group.TenNhom</span>
+                        <span class="filter-count">@count</span>
+                    </a>
+                }
+            </div>
+
+            @* Nút đặt lại bộ lọc khi đang có nhóm cây hoặc từ khóa tìm kiếm *@
+            @if (selectedGroup != null || !string.IsNullOrWhiteSpace(q))
+            {
+                <a class="filter-reset" asp-area="" asp-controller="CayDuocLieu" asp-action="Index">↺ Đặt lại bộ lọc</a>
+            }
+        </aside>
+
+        @* Cột phải: Thanh công cụ tìm kiếm/sắp xếp, lưới thẻ cây và phân trang *@
+        <div class="catalog-content">
+            @* Thanh công cụ hiển thị tổng số kết quả, ô tìm kiếm nhanh và hộp chọn sắp xếp *@
+            <div class="catalog-toolbar">
+                <div class="catalog-title">
+                    <h2>
+                        <span class="catalog-title-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                                <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                            </svg>
+                        </span> Cây dược liệu
+                    </h2>
+                    <p>Tìm thấy <strong>@ViewBag.Total</strong> loài cây</p>
+                </div>
+
+                <form class="catalog-controls" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" method="get">
+                    <input type="hidden" name="maNhom" value="@selectedGroup" />
+                    <div class="compact-search">
+                        <span class="search-glass" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <circle cx="10.8" cy="10.8" r="6.8" />
+                                <path d="m16 16 4.5 4.5" />
+                            </svg>
+                        </span>
+                        <input type="search" name="q" value="@q" placeholder="Tên cây, tên khoa học..." aria-label="Tìm dược liệu" />
+                        <button type="submit" aria-label="Tìm kiếm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <circle cx="10.8" cy="10.8" r="6.8" />
+                                <path d="m16 16 4.5 4.5" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="catalog-sort">
+                        <span aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 4v15m0 0 3-3m-3 3-3-3M17 20V5m0 0 3 3m-3-3-3 3" />
+                            </svg>
+                        </span>
+                        <select name="sort" aria-label="Sắp xếp dược liệu" data-catalog-sort>
+                            <option value="az" selected="@(sort == "az")">Sắp xếp: Tên A → Z</option>
+                            <option value="za" selected="@(sort == "za")">Sắp xếp: Tên Z → A</option>
+                        </select>
+                        <button type="submit" aria-label="Áp dụng sắp xếp">⌄</button>
+                    </div>
+                </form>
+            </div>
+
+            @* Hiển thị trạng thái rỗng hoặc lưới danh sách thẻ cây dược liệu *@
+            @if (Model.Count == 0)
+            {
+                <div class="empty-state">
+                    <div>🍃</div>
+                    <h3>Chưa tìm thấy cây dược liệu phù hợp</h3>
+                    <p>Thử từ khóa khác hoặc chọn tất cả nhóm cây.</p>
+                    <a class="btn btn-dark" asp-area="" asp-controller="CayDuocLieu" asp-action="Index">Xóa bộ lọc</a>
+                </div>
+            }
+            else
+            {
+                <div class="plant-grid catalog-cards">
+                    @foreach (var cay in Model)
+                    {
+                        <article class="plant-card">
+                            @* Hình ảnh minh họa dẫn tới trang chi tiết cây dược liệu *@
+                            <a class="plant-card-image" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@cay.MaCay">
+                                <img src="@(cay.AnhCays.OrderByDescending(anh => anh.LaAnhDaiDien).FirstOrDefault()?.DuongDan ?? "/images/plants/default.svg")" alt="Hình minh họa @cay.TenCay" loading="lazy" data-fallback-src="@Url.Content("~/images/plants/default.svg")" />
+                                <span class="plant-card-arrow">↗</span>
+                            </a>
+
+                            @* Nội dung thẻ: nhãn nhóm, tên cây, tên khoa học, bộ phận dùng và nút yêu thích *@
+                            <div class="plant-card-body">
+                                <span class="pill-tag">@cay.MaNhomNavigation.TenNhom</span>
+                                <h3>
+                                    <a asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@cay.MaCay">@cay.TenCay</a>
+                                </h3>
+                                <p class="scientific">@(cay.TenKhoaHoc ?? "Chưa cập nhật tên khoa học")</p>
+                                <div class="card-footer">
+                                    <span>
+                                        <svg class="card-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                                            <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                                        </svg> @(cay.BoPhanDung ?? "Xem đặc điểm")
+                                    </span>
+                                    <a asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@cay.MaCay">Xem chi tiết <b>→</b></a>
+                                </div>
+
+                                <partial name="_FavoriteControl" model="@(new FavoriteControlVm(cay.MaCay, cay.TenCay, favoritePlantIds.Contains(cay.MaCay)))" />
+                            </div>
+                        </article>
+                    }
+                </div>
+
+                @* Thanh điều hướng phân trang (hiển thị khi có nhiều hơn 1 trang) *@
+                <div class="catalog-bottom-row">
+                    @if (totalPages > 1)
+                    {
+                        <nav class="pagination catalog-pagination" aria-label="Phân trang dược liệu">
+                            @if (currentPage > 1)
+                            {
+                                <a class="page-step" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@q" asp-route-maNhom="@selectedGroup" asp-route-sort="@sort" asp-route-page="@(currentPage - 1)" aria-label="Trang trước">‹</a>
+                            }
+                            @if (firstPage > 1)
+                            {
+                                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@q" asp-route-maNhom="@selectedGroup" asp-route-sort="@sort" asp-route-page="1">1</a>
+                                <span class="page-ellipsis">…</span>
+                            }
+                            @for (var pageNumber = firstPage; pageNumber <= lastPage; pageNumber++)
+                            {
+                                <a class="@(pageNumber == currentPage ? "active" : "")" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@q" asp-route-maNhom="@selectedGroup" asp-route-sort="@sort" asp-route-page="@pageNumber" aria-current="@(pageNumber == currentPage ? "page" : null)">@pageNumber</a>
+                            }
+                            @if (lastPage < totalPages)
+                            {
+                                <span class="page-ellipsis">…</span>
+                                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@q" asp-route-maNhom="@selectedGroup" asp-route-sort="@sort" asp-route-page="@totalPages">@totalPages</a>
+                            }
+                            @if (currentPage < totalPages)
+                            {
+                                <a class="page-step" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@q" asp-route-maNhom="@selectedGroup" asp-route-sort="@sort" asp-route-page="@(currentPage + 1)" aria-label="Trang sau">›</a>
+                            }
+                        </nav>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>

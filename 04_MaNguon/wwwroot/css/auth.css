@@ -1,0 +1,739 @@
+/* ==========================================================================
+   Trang Đăng nhập & Đăng ký tài khoản (Authentication Pages)
+   Mục đích: Định dạng toàn bộ giao diện xác thực gồm thanh đầu trang riêng,
+             thẻ chia 2 cột (ảnh nền thảo mộc + biểu mẫu), ô nhập mật khẩu
+             kèm nút ẩn/hiện, thông báo lỗi/thành công và bố cục responsive.
+   ========================================================================== */
+
+/* === Ẩn thành phần chung & Khung biểu mẫu Đăng nhập cơ bản === */
+
+/* Ẩn header, footer và banner cookie mặc định trên trang xác thực */
+body.auth-page .site-header,
+body.auth-page .site-footer,
+body.auth-page .cookie-banner {
+    display: none;
+}
+
+.auth-login-content h1 {
+    margin-bottom: 36px;
+}
+
+/* Vùng bao toàn màn hình căn giữa thẻ đăng nhập */
+.auth-login-section {
+    display: flex;
+    min-height: calc(100vh - 0px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 34px 24px 60px;
+    background: #fff;
+}
+
+/* Thẻ chứa nội dung đăng nhập cơ bản */
+.auth-login-card {
+    width: min(100%, 520px);
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+}
+
+.auth-login-content {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* Tiêu đề lớn của biểu mẫu đăng nhập */
+.auth-login-content h1 {
+    margin: 0 0 12px;
+    color: #233c31;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1.12;
+}
+
+/* Dòng mô tả hướng dẫn bên dưới tiêu đề */
+.auth-login-intro {
+    margin: 0 0 38px;
+    color: #637368;
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.auth-login-content form {
+    margin: 0;
+}
+
+/* Ẩn khung thông báo lỗi khi không có nội dung lỗi */
+.auth-login-content .validation-errors:empty {
+    display: none;
+}
+
+/* Hộp thông báo lỗi xác thực tông đỏ nhạt */
+.auth-login-content .validation-errors:not(:empty) {
+    margin: 0 0 16px;
+    padding: 10px 13px;
+    border: 1px solid #edc8c3;
+    border-radius: 8px;
+    background: #fff6f5;
+    color: #a33d32;
+    font-size: 13px;
+}
+
+/* === Trường nhập liệu & Nút ẩn/hiện mật khẩu === */
+
+.auth-login-field {
+    margin: 0 0 20px;
+}
+
+.auth-login-field label {
+    display: block;
+    margin: 0 0 8px;
+    color: #243b30;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* Ô nhập văn bản/email/mật khẩu kích thước lớn, dễ chạm */
+.auth-login-field > input,
+.auth-password-wrap input {
+    width: 100%;
+    height: 54px;
+    padding: 0 16px;
+    border: 1px solid #d5e0d5;
+    border-radius: 9px;
+    outline: none;
+    background: #f7f9f6;
+    color: #253b30;
+    font: inherit;
+    font-size: 16px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+/* Hiệu ứng nổi viền khi focus vào ô nhập liệu */
+.auth-login-field > input:focus,
+.auth-password-wrap input:focus {
+    border-color: #6e907b;
+    box-shadow: 0 0 0 3px #2851401c;
+}
+
+.auth-login-field input::placeholder {
+    color: #8a9890;
+}
+
+/* Khung bọc ô mật khẩu để đặt nút mắt ẩn/hiện ở bên phải */
+.auth-password-wrap {
+    position: relative;
+}
+
+.auth-password-wrap input {
+    padding-right: 52px;
+}
+
+/* Nút bật/tắt hiển thị mật khẩu */
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #285140;
+    cursor: pointer;
+}
+
+.auth-password-toggle:hover,
+.auth-password-toggle:focus-visible {
+    background: #e8eee8;
+}
+
+.auth-password-toggle:focus-visible {
+    outline: 2px solid #285140;
+    outline-offset: 2px;
+}
+
+.auth-password-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Thông báo lỗi chi tiết dưới từng trường dữ liệu */
+.auth-login-field > span[data-valmsg-for] {
+    display: block;
+    margin-top: 5px;
+    color: #a33d32;
+    font-size: 12px;
+}
+
+/* === Ghi nhớ đăng nhập, Nút gửi & Liên kết chuyển trang === */
+
+.auth-login-remember {
+    margin: 2px 0 22px;
+}
+
+.auth-login-remember label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #394b40;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-login-remember input {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: #285140;
+}
+
+/* Nút chính gửi biểu mẫu đăng nhập / đăng ký */
+.auth-login-submit {
+    display: flex;
+    width: 100%;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9px;
+    background: #285140;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .16s ease;
+}
+
+.auth-login-submit:hover {
+    background: #1e4032;
+}
+
+/* Liên kết chuyển qua trang đăng ký / đăng nhập */
+.auth-login-register {
+    margin: 18px 0 0;
+    padding: 0;
+    color: #59685e;
+    font-size: 16px;
+}
+
+.auth-login-register a {
+    color: #285140;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-login-register a:hover {
+    color: #173b2b;
+}
+
+/* === Responsive cho biểu mẫu cơ bản === */
+
+@media (max-width: 540px) {
+    .auth-login-section {
+        min-height: 100vh;
+        padding: 24px 40px 40px;
+    }
+
+    .auth-login-content h1 {
+        font-size: 48px;
+    }
+
+    .auth-login-intro {
+        margin-bottom: 31px;
+        font-size: 16px;
+    }
+
+    .auth-login-field label {
+        font-size: 16px;
+    }
+
+    .auth-login-field > input,
+    .auth-password-wrap input {
+        height: 54px;
+    }
+
+    .auth-login-register {
+        padding-top: 16px;
+        border-top: 1px solid #e2e8e1;
+    }
+}
+
+@media (max-width: 430px) {
+    .auth-login-section {
+        padding: 10px 40px 30px;
+    }
+
+    .auth-login-content h1 {
+        font-size: 46px;
+    }
+
+    .auth-login-intro {
+        margin-bottom: 28px;
+        font-size: 15px;
+    }
+
+    .auth-login-field {
+        margin-bottom: 20px;
+    }
+
+    .auth-login-field label {
+        font-size: 15px;
+    }
+
+    .auth-login-field > input,
+    .auth-password-wrap input {
+        height: 54px;
+        font-size: 15px;
+    }
+
+    .auth-login-remember {
+        margin-bottom: 21px;
+    }
+
+    .auth-login-submit {
+        min-height: 54px;
+    }
+
+    .auth-login-register {
+        font-size: 14px;
+    }
+}
+
+/* Tắt hiệu ứng chuyển động cho người dùng bật giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    .auth-login-field > input,
+    .auth-password-wrap input,
+    .auth-login-submit {
+        transition: none;
+    }
+}
+
+/* === Thanh đầu trang riêng & Bố cục thẻ 2 cột (Ảnh nền + Biểu mẫu) === */
+
+/* Thanh điều hướng tối giản ở trên cùng trang Đăng nhập/Đăng ký */
+.auth-login-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    width: 100%;
+    height: 74px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    border-bottom: 1px solid #e8ede7;
+    background: #fff;
+}
+
+/* Thương hiệu góc trái trên thanh đầu trang xác thực */
+.auth-login-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #173a2b;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.auth-login-brand-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #eaf2ea;
+    color: #4d775f;
+}
+
+.auth-login-brand-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* Liên kết quay về trang chủ ở góc phải */
+.auth-login-home {
+    color: #5b6d62;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.auth-login-home:hover {
+    color: #285140;
+}
+
+/* Vùng nền xám xanh nhẹ căn giữa thẻ xác thực 2 cột */
+.auth-login-section {
+    align-items: center;
+    min-height: 100vh;
+    padding: 126px 24px 38px;
+    background: #f1f3f0;
+}
+
+/* Thẻ xác thực 2 cột bo tròn góc kèm đổ bóng lớn */
+.auth-login-card {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    width: min(1140px, calc(100vw - 48px));
+    min-height: 640px;
+    border: 1px solid #dfe5dc;
+    border-radius: 20px;
+    box-shadow: 0 22px 60px #1833261f;
+}
+
+/* Cột trái hiển thị ảnh nền thảo mộc kèm lớp phủ gradient tối nhẹ */
+.auth-login-visual {
+    position: relative;
+    display: flex;
+    min-height: 640px;
+    align-items: flex-start;
+    padding: 66px 65px;
+    background: linear-gradient(90deg, rgba(7, 31, 27, .58) 0%, rgba(7, 31, 27, .25) 55%, rgba(7, 31, 27, .08) 100%), url('/images/auth/nen_dang_nhap.webp') center center/cover no-repeat;
+    color: #fff;
+}
+
+.auth-login-visual-copy {
+    max-width: 360px;
+}
+
+/* Đường gạch ngang trang trí phía trên khẩu hiệu */
+.auth-login-rule {
+    display: block;
+    width: 52px;
+    height: 2px;
+    margin: 0 0 25px;
+    background: #dbe5d0;
+}
+
+/* Tiêu đề khẩu hiệu trên ảnh nền bên trái */
+.auth-login-visual h2 {
+    margin: 0;
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 64px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .28);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: .98;
+}
+
+.auth-login-visual h2 em {
+    color: #fff;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+}
+
+.auth-login-visual p {
+    max-width: 310px;
+    margin: 22px 0 0;
+    color: #fff;
+    font-size: 16px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    line-height: 1.65;
+}
+
+/* Cột phải chứa biểu mẫu nhập thông tin */
+.auth-login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 68px;
+    background: #fff;
+}
+
+.auth-login-panel .auth-login-content {
+    max-width: 460px;
+}
+
+.auth-login-panel .auth-login-content h1 {
+    margin-bottom: 12px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 58px;
+}
+
+.auth-login-panel .auth-login-intro {
+    margin-bottom: 36px;
+}
+
+.auth-login-register {
+    padding: 17px 0 0;
+    border-top: 1px solid #e2e8e1;
+}
+
+.auth-login-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.auth-login-links .auth-login-register {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+}
+
+.auth-login-links > a {
+    color: #285140;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-login-links > a:hover {
+    color: #173b2b;
+}
+
+.auth-login-links a {
+    text-decoration: none;
+}
+
+/* === Responsive cho bố cục thẻ 2 cột === */
+
+@media (max-width: 900px) {
+    .auth-login-section {
+        padding: 30px 18px;
+    }
+
+    .auth-login-card {
+        grid-template-columns: 42% 58%;
+        min-height: 620px;
+    }
+
+    .auth-login-visual {
+        min-height: 620px;
+        padding: 48px 38px;
+    }
+
+    .auth-login-visual h2 {
+        font-size: 50px;
+    }
+
+    .auth-login-panel {
+        padding: 40px;
+    }
+
+    .auth-login-panel .auth-login-content h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 680px) {
+    .auth-login-card {
+        grid-template-columns: 1fr;
+        width: min(560px, 100%);
+    }
+
+    .auth-login-visual {
+        min-height: 220px;
+        padding: 35px 32px;
+    }
+
+    .auth-login-visual h2 {
+        font-size: 42px;
+    }
+
+    .auth-login-visual p {
+        margin-top: 14px;
+        font-size: 14px;
+    }
+
+    .auth-login-panel {
+        padding: 38px 32px;
+    }
+}
+
+@media (max-width: 430px) {
+    .auth-login-links {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 350px) {
+    .auth-login-links {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+/* === Đồng bộ Logo, Trang Đăng ký & Nút Về trang chủ === */
+
+/* Đồng bộ kiểu chữ thương hiệu với header chính toàn trang */
+.auth-login-brand {
+    gap: 10px !important;
+    font-family: var(--display) !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -.075em !important;
+    color: #166232 !important;
+}
+
+.auth-login-brand .brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex: 0 0 48px;
+    border-radius: 50%;
+}
+
+/* Thông báo đăng ký tài khoản thành công */
+.auth-register-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 16px;
+    padding: 11px 13px;
+    border: 1px solid #bad6bd;
+    border-radius: 8px;
+    background: #eff7ef;
+    color: #25633a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Biểu tượng dấu tích tròn màu xanh lá */
+.auth-register-success span {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #39764b;
+    color: #fff;
+}
+
+.auth-register-section {
+    align-items: center !important;
+}
+
+.auth-register-card {
+    min-height: 640px;
+}
+
+/* Ảnh nền đồng bộ cho cột trái trang Đăng ký */
+.auth-register-visual {
+    background: linear-gradient(90deg, rgba(7, 31, 27, .58) 0%, rgba(7, 31, 27, .25) 55%, rgba(7, 31, 27, .08) 100%), url('/images/auth/nen_dang_nhap.webp') center center/cover no-repeat !important;
+}
+
+.auth-register-panel {
+    padding: 44px 68px;
+}
+
+.auth-register-content h1 {
+    margin: 8px 0 12px !important;
+}
+
+/* Nhãn phụ nhỏ phía trên tiêu đề trang Đăng ký */
+.auth-register-eyebrow {
+    color: #285140;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+/* Thu gọn khoảng cách giữa các trường trong trang Đăng ký (nhiều ô nhập hơn) */
+.auth-register-content .auth-login-intro {
+    margin-bottom: 24px;
+}
+
+.auth-register-content .auth-login-field {
+    margin-bottom: 14px;
+}
+
+.auth-register-content .auth-login-field > input {
+    height: 50px;
+}
+
+/* Dòng ghi chú bảo mật phía dưới biểu mẫu đăng ký */
+.auth-register-helper {
+    margin: 16px 0 0;
+    color: #7a887e;
+    font-size: 12px;
+}
+
+.auth-register-helper span {
+    color: #285140;
+    margin-right: 5px;
+}
+
+/* Nút quay về trang chủ dạng nút viền sáng nổi bật */
+.auth-login-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #dfe7df;
+    border-radius: 8px;
+    background: #f8faf7;
+    color: #285140;
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .16s ease, border-color .16s ease;
+}
+
+.auth-login-home span:first-child {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.auth-login-home:hover {
+    border-color: #bfd0c2;
+    background: #eef4ec;
+    color: #173d2c;
+}
+
+.auth-login-panel .auth-login-content h1 {
+    margin-bottom: 36px;
+}
+
+/* Thu gọn cỡ chữ logo và nút về trang chủ trên màn hình nhỏ */
+@media (max-width: 680px) {
+    .auth-login-brand {
+        font-size: 20px;
+    }
+
+    .auth-login-home {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 20px;
+    }
+}
+
+.account-email-card {
+    max-width: 540px;
+    margin-inline: auto;
+    padding: clamp(22px, 5vw, 40px);
+    border: 1px solid #dbe6d7;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 32px rgba(34, 74, 42, .08);
+}
+.account-email-card form { display: grid; gap: 16px; }
+.account-email-card .field { display: grid; gap: 6px; }
+.account-email-card .field input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #b9ccbb;
+    border-radius: 8px;
+}
+.account-email-card .validation-summary-errors { color: #9b2925; }

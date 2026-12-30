@@ -1,0 +1,215 @@
+@* Trang Tra cứu theo Bệnh - hiển thị từng bệnh lý tách biệt (Tên bệnh, Triệu chứng, Mô tả bệnh) cùng danh sách Cây dược liệu và Bài thuốc điều trị từ CSDL *@
+@model DuocLieuMVC.ViewModels.BenhIndexVm
+@{
+    // Thiết lập tiêu đề trang
+    ViewData["Title"] = Model.Title;
+}
+
+@section Styles {
+    @* Nạp tệp CSS giao diện tra cứu theo bệnh và bổ sung kiểu hiển thị liên kết cây/bài thuốc *@
+    <link rel="stylesheet" href="~/css/disease-lookup.css" asp-append-version="true" />
+}
+
+@* Banner mở đầu trang kèm đường dẫn điều hướng *@
+<section class="disease-hero">
+    <div class="disease-hero-leaves disease-hero-leaves-left" aria-hidden="true"></div>
+    <div class="disease-hero-inner">
+        <nav class="disease-breadcrumbs" aria-label="Đường dẫn">
+            <a asp-area="" asp-controller="Home" asp-action="Index"><span aria-hidden="true">⌂</span> Trang chủ</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Tra cứu theo bệnh</span>
+        </nav>
+        <span class="disease-eyebrow">THƯ VIỆN DƯỢC LIỆU</span>
+        <h1>Tra cứu theo bệnh</h1>
+        <p>Tìm hiểu triệu chứng và khám phá cây dược liệu, bài thuốc liên quan.</p>
+    </div>
+    <img class="disease-hero-art" src="~/images/tra_cuu_theo_benh.jpg" alt="" aria-hidden="true" />
+</section>
+
+@* Khu vực làm việc chính: thống kê từ CSDL, thanh tìm kiếm/sắp xếp và lưới thẻ bệnh *@
+<main class="disease-lookup">
+    @* Thống kê tổng quan thực tế từ SQL Server *@
+    <div class="disease-stats-bar" aria-label="Thống kê bệnh và liên kết điều trị">
+        <div class="disease-stat-pill">
+            <strong>@Model.TotalDiseases</strong>
+            <span>Bệnh lý trong danh mục</span>
+        </div>
+        <div class="disease-stat-pill">
+            <strong>@Model.TotalLinkedPlants</strong>
+            <span>Cây dược liệu hỗ trợ</span>
+        </div>
+        <div class="disease-stat-pill">
+            <strong>@Model.TotalLinkedRemedies</strong>
+            <span>Bài thuốc liên quan</span>
+        </div>
+    </div>
+
+    @* Thanh công cụ gồm bộ đếm kết quả, ô tìm kiếm theo bệnh/triệu chứng/cây/bài thuốc và hộp chọn sắp xếp *@
+    <div class="disease-toolbar">
+        <div class="disease-total">
+            <span class="disease-total-icon" aria-hidden="true">
+                <img src="~/images/leaf-sprig.svg" alt="" />
+            </span>
+            <span>
+                <strong><span data-disease-count>@Model.Items.Count</span> bệnh lý</strong>
+                <small>Tìm theo tên bệnh, triệu chứng hoặc dược liệu bạn quan tâm</small>
+            </span>
+        </div>
+
+        <form class="disease-search" asp-area="" asp-controller="TraCuu" asp-action="Benh" method="get" role="search">
+                @if (Model.SelectedDiseaseId.HasValue)
+                {
+                    <input type="hidden" name="maBenh" value="@Model.SelectedDiseaseId" />
+                    
+                }
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.8" />
+                <path d="m16 16 4.5 4.5" />
+            </svg>
+            <input type="search" name="q" value="@Model.Query" placeholder="Nhập tên bệnh, triệu chứng, cây thuốc hoặc bài thuốc..." aria-label="Tìm bệnh hoặc triệu chứng" data-disease-search />
+            <button type="submit" aria-label="Tìm kiếm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.8" />
+                    <path d="m16 16 4.5 4.5" />
+                </svg>
+            </button>
+        </form>
+
+        <label class="disease-sort">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 4v15m0 0 3-3m-3 3-3-3M17 20V5m0 0 3 3m-3-3-3 3" />
+            </svg>
+            <select aria-label="Sắp xếp danh sách bệnh" data-disease-sort>
+                <option value="az">Sắp xếp: Tên A → Z</option>
+                <option value="za">Sắp xếp: Tên Z → A</option>
+            </select>
+        </label>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Query) || Model.SelectedDiseaseId.HasValue)
+    {
+        <p class="disease-active-query">
+            @(string.IsNullOrWhiteSpace(Model.Query) ? "Đang xem bệnh đã chọn" : "Kết quả cho:") <strong>@Model.Query</strong>
+            <a asp-area="" asp-controller="TraCuu" asp-action="Benh">Xem tất cả bệnh ✕</a>
+        </p>
+    }
+
+    @* Hiển thị trạng thái trống hoặc lưới danh sách các thẻ bệnh *@
+    @if (Model.Items.Count == 0)
+    {
+        <section class="disease-empty">
+            <span aria-hidden="true">🍃</span>
+            <h2>Chưa có bệnh lý phù hợp</h2>
+            <p>Thử từ khóa khác hoặc quay lại danh mục bệnh đầy đủ.</p>
+        </section>
+    }
+    else
+    {
+        <section class="disease-grid" aria-label="Danh sách bệnh">
+            @foreach (var item in Model.Items)
+            {
+                var searchText = $"{item.Name} {item.Symptoms} {item.Description} {string.Join(' ', item.Plants.Select(p => p.PlantName))} {string.Join(' ', item.Remedies.Select(r => r.RemedyName))}";
+                <article class="disease-card" data-disease-card data-category="all" data-title="@item.Name" data-search-text="@searchText">
+                    <div class="disease-card-main">
+                        <div class="disease-card-copy">
+                            @* Tên bệnh (Benh.TenBenh) *@
+                            <div class="disease-card-heading"><span class="disease-card-marker" aria-hidden="true">✚</span><h2>@item.Name</h2></div>
+
+                            @* Triệu chứng (Benh.TrieuChung) *@
+                            @if (!string.IsNullOrWhiteSpace(item.Symptoms))
+                            {
+                                <p class="disease-symptom">
+                                    <span class="disease-field-label">Triệu chứng:</span>@item.Symptoms
+                                </p>
+                            }
+
+                            @* Mô tả bệnh (Benh.MoTaBenh) *@
+                            @if (!string.IsNullOrWhiteSpace(item.Description))
+                            {
+                                <p class="disease-description">
+                                    <span class="disease-field-label">Mô tả bệnh:</span>@item.Description
+                                </p>
+                            }
+
+                            @* Liên kết Bệnh <-> Cây dược liệu (CongDungCay) và Bệnh <-> Bài thuốc (BaiThuocBenh) *@
+                            <div class="disease-relations">
+                                @if (item.Plants.Count > 0)
+                                {
+                                    <div class="disease-rel-group">
+                                        <span class="disease-rel-label">Cây dược liệu hỗ trợ (@item.Plants.Count)</span>
+                                        <div class="disease-rel-pills">
+                                            @foreach (var plant in item.Plants)
+                                            {
+                                                <a class="disease-rel-link disease-rel-plant"
+                                                   asp-area=""
+                                                   asp-controller="CayDuocLieu"
+                                                   asp-action="Details"
+                                                   asp-route-id="@plant.PlantId"
+                                                   title="@plant.UseSummary">
+                                                    🌿 @plant.PlantName
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+
+                                @if (item.Remedies.Count > 0)
+                                {
+                                    <div class="disease-rel-group">
+                                        <span class="disease-rel-label">Bài thuốc liên quan (@item.Remedies.Count)</span>
+                                        <div class="disease-rel-pills">
+                                            @foreach (var remedy in item.Remedies)
+                                            {
+                                                <a class="disease-rel-link disease-rel-remedy"
+                                                   asp-area=""
+                                                   asp-controller="TraCuu"
+                                                   asp-action="ChiTietBaiThuoc"
+                                                   asp-route-id="@remedy.RemedyId"
+                                                   title="@remedy.Note">
+                                                    ♨ @remedy.RemedyName
+                                                </a>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+
+                                @if (item.Plants.Count == 0 && item.Remedies.Count == 0)
+                                {
+                                    <p class="disease-unlinked">Chưa có cây dược liệu hoặc bài thuốc liên kết cho bệnh này.</p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    @* Chân thẻ: nút xem danh mục công dụng liên quan *@
+                    <div class="disease-card-action">
+                        <a asp-area="" asp-controller="TraCuu" asp-action="CongDung" asp-route-maBenh="@item.Id">Xem chi tiết công dụng <span aria-hidden="true">→</span></a>
+                        <p>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 11v5m0-8h.01" />
+                            </svg>Dữ liệu tham khảo, không thay thế chẩn đoán.
+                        </p>
+                    </div>
+                </article>
+            }
+        </section>
+
+        @* Thông báo hiển thị qua JS khi lọc client-side không ra kết quả *@
+        <p class="disease-no-results" data-disease-no-results hidden>Không tìm thấy bệnh phù hợp với từ khóa hiện tại.</p>
+    }
+
+    @* Khối lưu ý quan trọng về mục đích tham khảo y khoa *@
+    <aside class="disease-disclaimer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5m0-8h.01" />
+        </svg>
+        <p><strong>Lưu ý quan trọng:</strong> Thông tin trên website chỉ nhằm mục đích học tập, tìm hiểu và tham khảo về dược liệu, không thay thế cho tư vấn, chẩn đoán hay điều trị y tế của bác sĩ hoặc cơ sở y tế chuyên môn.</p>
+    </aside>
+</main>
+
+@section Scripts {
+    @* Script xử lý tìm kiếm tức thời và sắp xếp danh sách bệnh *@
+    <script src="~/js/disease-lookup.js" asp-append-version="true"></script>
+}

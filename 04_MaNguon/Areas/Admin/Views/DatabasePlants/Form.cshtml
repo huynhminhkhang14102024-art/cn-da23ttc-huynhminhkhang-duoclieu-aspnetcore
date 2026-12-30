@@ -1,0 +1,119 @@
+@* Biểu mẫu thêm mới / chỉnh sửa thông tin chi tiết Cây dược liệu *@
+@model DuocLieuMVC.ViewModels.CayDuocLieuFormVm
+@{
+    // Xác định trạng thái đang chỉnh sửa (MaCay > 0) hay thêm mới và đặt tiêu đề phù hợp
+    var editing = Model.MaCay > 0;
+    ViewData["Title"] = editing ? "Sửa cây dược liệu" : "Thêm cây dược liệu";
+}
+
+@* Tiêu đề trang biểu mẫu và nhóm nút hành động (Xóa cây / Quay lại danh sách) *@
+<div class="admin-page-heading">
+    <div>
+        <span class="admin-kicker">CÂY DƯỢC LIỆU</span>
+        <h1>@ViewData["Title"]</h1>
+        <p>Cập nhật thông tin định danh, ảnh đại diện và 6 đặc điểm hình thái của cây dược liệu.</p>
+    </div>
+    <div class="table-actions">
+        @* Chỉ hiển thị nút xóa nhanh khi đang ở chế độ chỉnh sửa *@
+        @if (editing)
+        {
+            <form asp-area="Admin" asp-controller="DatabasePlants" asp-action="Delete" asp-route-id="@Model.MaCay" method="post" data-confirm="Bạn có chắc muốn xóa cây @Model.TenCay cùng toàn bộ ảnh và dữ liệu liên quan?">
+                <button type="submit" class="btn btn-outline" style="color:#bb6060;border-color:#e5baba;">Xóa cây</button>
+            </form>
+        }
+        <a class="btn btn-outline" asp-area="Admin" asp-controller="DatabasePlants" asp-action="Index">← Danh sách</a>
+    </div>
+</div>
+
+@* Khung biểu mẫu nhập thông tin và tải ảnh đại diện cho cây dược liệu *@
+<section class="admin-panel form-panel">
+    <form asp-area="Admin" asp-controller="DatabasePlants" asp-action="@(editing ? "Edit" : "Create")" asp-route-id="@Model.MaCay" method="post" enctype="multipart/form-data" class="admin-form">
+        @* Tổng hợp lỗi xác thực ở cấp Model và trường ẩn lưu mã cây *@
+        <div asp-validation-summary="ModelOnly" class="validation-errors"></div>
+        <input asp-for="MaCay" type="hidden" />
+
+        @* Khu vực tải lên và xem trước ảnh đại diện cây dược liệu *@
+        <div class="field image-upload-field">
+            <label asp-for="ImageFile"></label>
+            <input asp-for="ImageFile" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+            <span asp-validation-for="ImageFile"></span>
+            <small>Chỉ nhận ảnh JPG, PNG hoặc WebP. Ảnh tải lên mới sẽ hiển thị cho người xem.</small>
+            @if (!string.IsNullOrWhiteSpace(Model.CurrentImageUrl))
+            {
+                <img class="plant-image-preview" src="@Model.CurrentImageUrl" alt="Ảnh hiện tại của @Model.TenCay" />
+            }
+        </div>
+
+        @* Lưới nhập thông tin định danh, đặc điểm hình thái (Thân, Lá, Hoa, Quả, Rễ, Cành), mô tả và nguồn tham khảo *@
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="TenCay"></label>
+                <input asp-for="TenCay" />
+                <span asp-validation-for="TenCay"></span>
+            </div>
+            <div class="field">
+                <label asp-for="TenKhoaHoc"></label>
+                <input asp-for="TenKhoaHoc" />
+                <span asp-validation-for="TenKhoaHoc"></span>
+            </div>
+            <div class="field">
+                <label asp-for="MaNhom"></label>
+                <select asp-for="MaNhom" asp-items="ViewBag.Groups">
+                    <option value="">-- Chọn nhóm cây --</option>
+                </select>
+                <span asp-validation-for="MaNhom"></span>
+            </div>
+            <div class="field">
+                <label asp-for="BoPhanDung"></label>
+                <input asp-for="BoPhanDung" />
+                <span asp-validation-for="BoPhanDung"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Than"></label>
+                <textarea asp-for="Than" rows="3"></textarea>
+                <span asp-validation-for="Than"></span>
+            </div>
+            <div class="field">
+                <label asp-for="La"></label>
+                <textarea asp-for="La" rows="3"></textarea>
+                <span asp-validation-for="La"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Hoa"></label>
+                <textarea asp-for="Hoa" rows="3"></textarea>
+                <span asp-validation-for="Hoa"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Qua"></label>
+                <textarea asp-for="Qua" rows="3"></textarea>
+                <span asp-validation-for="Qua"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Re"></label>
+                <textarea asp-for="Re" rows="3"></textarea>
+                <span asp-validation-for="Re"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Canh"></label>
+                <textarea asp-for="Canh" rows="3"></textarea>
+                <span asp-validation-for="Canh"></span>
+            </div>
+            <div class="field">
+                <label asp-for="MoTa"></label>
+                <textarea asp-for="MoTa" rows="4"></textarea>
+                <span asp-validation-for="MoTa"></span>
+            </div>
+            <div class="field">
+                <label asp-for="NguonThamKhao"></label>
+                <input asp-for="NguonThamKhao" />
+                <span asp-validation-for="NguonThamKhao"></span>
+            </div>
+        </div>
+
+        @* Nút lưu thông tin và nút hủy thao tác *@
+        <div class="form-actions">
+            <button class="btn btn-green" type="submit">@(editing ? "Lưu thay đổi" : "Thêm cây")</button>
+            <a class="btn btn-outline" asp-area="Admin" asp-controller="DatabasePlants" asp-action="Index">Hủy</a>
+        </div>
+    </form>
+</section>

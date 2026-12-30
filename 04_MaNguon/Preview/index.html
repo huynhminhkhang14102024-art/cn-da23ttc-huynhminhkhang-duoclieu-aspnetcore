@@ -1,0 +1,230 @@
+<!-- =========================================================================
+     TRANG XEM TRƯỚC GIAO DIỆN NGƯỜI DÙNG TĨNH (PREVIEW INDEX)
+     Dùng để xem nhanh bố cục trang chủ mà không cần chạy máy chủ ASP.NET MVC
+     ========================================================================= -->
+<!doctype html>
+<html lang="vi">
+<head>
+    <!-- Thiết lập bảng mã UTF-8 hỗ trợ đầy đủ tiếng Việt -->
+    <meta charset="utf-8" />
+    <!-- Thiết lập khung nhìn đáp ứng theo kích thước màn hình -->
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Tiêu đề hiển thị trên thẻ trình duyệt -->
+    <title>Xem trước trang chủ Dược Mộc (giao diện tĩnh)</title>
+    <!-- Nạp tệp CSS giao diện chính -->
+    <link rel="stylesheet" href="../wwwroot/css/site.css" />
+</head>
+<body>
+    <!-- =======================================================================
+         PHẦN ĐẦU TRANG VÀ THANH ĐIỀU HƯỚNG (HEADER)
+         ======================================================================= -->
+    <header class="site-header">
+        <div class="container nav-inner">
+            <!-- Logo và tên thương hiệu -->
+            <a class="brand">
+                <span class="brand-icon">✤</span>
+                <span>
+                    Dược<span class="brand-accent">Mộc</span>
+                    <small>THƯ VIỆN DƯỢC LIỆU</small>
+                </span>
+            </a>
+
+            <!-- Menu điều hướng chính -->
+            <nav class="main-nav">
+                <a>Trang chủ</a>
+                <a>Danh mục cây thuốc</a>
+                <a>Giới thiệu</a>
+            </nav>
+
+            <!-- Nhóm nút đăng nhập và đăng ký -->
+            <div class="nav-actions">
+                <a class="link-login">Đăng nhập</a>
+                <a class="btn btn-dark btn-small">Đăng ký ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =======================================================================
+         KHỐI GIỚI THIỆU ĐẦU TRANG VÀ TÌM KIẾM NHANH (HERO)
+         ======================================================================= -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <!-- Cột nội dung giới thiệu và ô tìm kiếm -->
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span> THƯ VIỆN THỰC VẬT &amp; DƯỢC LIỆU VIỆT NAM
+                </div>
+                <h1>Gìn giữ tri thức.<br /><em>Khám phá</em> thiên nhiên.</h1>
+                <p class="hero-lead">
+                    Mỗi loài cây là một câu chuyện của thiên nhiên. Khám phá, tra cứu và tìm hiểu đặc điểm các loài cây dược liệu qua một không gian khoa học, dễ sử dụng.
+                </p>
+
+                <!-- Biểu mẫu tìm kiếm nhanh cây dược liệu -->
+                <form class="hero-search">
+                    <span class="search-icon">⌕</span>
+                    <input placeholder="Tìm tên cây hoặc tên khoa học..." />
+                    <button class="btn btn-green">Khám phá ↗</button>
+                </form>
+
+                <!-- Gợi ý các từ khóa cây thuốc được tìm nhiều -->
+                <div class="search-popular">
+                    Được quan tâm:
+                    <a>Cà gai leo</a>
+                    <a>Giảo cổ lam</a>
+                    <a>Hà thủ ô</a>
+                </div>
+
+                <!-- Khối hiển thị số lượng cây dược liệu mẫu -->
+                <div class="hero-trust">
+                    <div class="avatar-stack">
+                        <span>🌱</span>
+                        <span>🍃</span>
+                        <span>🌿</span>
+                    </div>
+                    <p><strong>6+ cây dược liệu</strong><br />đang có trong thư viện mẫu</p>
+                </div>
+            </div>
+
+            <!-- Cột hình ảnh minh họa thực vật và nhãn nổi -->
+            <div class="hero-art">
+                <div class="hero-image-frame">
+                    <div class="hero-sun"></div>
+                    <img class="hero-plant-img" src="../wwwroot/images/hero-botanical.svg" />
+                </div>
+                <div class="floating-label label-top">
+                    <span class="floating-icon">✳</span>
+                    <div>
+                        <strong>Kho tri thức xanh</strong>
+                        <small>Phân loại • Đặc điểm • Tra cứu</small>
+                    </div>
+                </div>
+                <div class="floating-label label-bottom">
+                    <span class="floating-icon beige">❀</span>
+                    <div>
+                        <strong>Từ thiên nhiên</strong>
+                        <small>Đến kiến thức hữu ích</small>
+                    </div>
+                </div>
+                <div class="circle-caption">BOTANICAL<br />COLLECTION <span>↗</span></div>
+            </div>
+        </div>
+
+        <!-- Dòng ghi chú trang trí chân khối Hero -->
+        <div class="container hero-footnote">
+            <span>01 / KHÁM PHÁ DƯỢC LIỆU</span>
+            <span class="leaf-doodle">✳</span>
+            <span>KHÁM PHÁ NHỮNG ĐIỀU TỰ NHIÊN NHẤT</span>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         KHỐI 3 LỢI ÍCH NỔI BẬT CỦA THƯ VIỆN
+         ======================================================================= -->
+    <section class="benefits" id="gioi-thieu">
+        <div class="container benefits-grid">
+            <!-- Lợi ích 1: Tra cứu nhanh chóng -->
+            <div>
+                <span class="benefit-icon">⌕</span>
+                <div>
+                    <strong>Tra cứu nhanh chóng</strong>
+                    <p>Tìm theo tên thường gọi, tên khoa học và nhóm cây.</p>
+                </div>
+            </div>
+
+            <!-- Lợi ích 2: Kiến thức có cấu trúc -->
+            <div>
+                <span class="benefit-icon">♧</span>
+                <div>
+                    <strong>Kiến thức có cấu trúc</strong>
+                    <p>Thông tin về thân, lá, hoa, quả, rễ và cành.</p>
+                </div>
+            </div>
+
+            <!-- Lợi ích 3: Dễ dàng khám phá -->
+            <div>
+                <span class="benefit-icon">✧</span>
+                <div>
+                    <strong>Dễ dàng khám phá</strong>
+                    <p>Giao diện thân thiện, phù hợp mọi thiết bị.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =======================================================================
+         KHỐI DANH SÁCH CÂY DƯỢC LIỆU NỔI BẬT
+         ======================================================================= -->
+    <section class="section featured-section">
+        <div class="container">
+            <!-- Tiêu đề mục và nút xem toàn bộ danh sách -->
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow small"><span class="eyebrow-line"></span> GÓC KHÁM PHÁ</div>
+                    <h2>Những loài cây <em>nổi bật</em></h2>
+                    <p>Khám phá bộ sưu tập các loài cây thường được tìm hiểu trong tài liệu dược liệu Việt Nam.</p>
+                </div>
+                <a class="btn btn-outline">Xem tất cả cây thuốc ↗</a>
+            </div>
+
+            <!-- Lưới thẻ các loài cây nổi bật -->
+            <div class="plant-grid">
+                <!-- Thẻ cây 1: Cà gai leo -->
+                <article class="plant-card">
+                    <div class="plant-card-image">
+                        <img src="../wwwroot/images/plants/ca-gai-leo.svg" />
+                        <span class="plant-card-arrow">↗</span>
+                    </div>
+                    <div class="plant-card-body">
+                        <span class="pill-tag">Cây thân bụi</span>
+                        <h3>Cà gai leo</h3>
+                        <p class="scientific">Solanum procumbens</p>
+                        <div class="card-footer">
+                            <span>Khám phá đặc điểm</span>
+                            <a>→</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Thẻ cây 2: Giảo cổ lam -->
+                <article class="plant-card">
+                    <div class="plant-card-image">
+                        <img src="../wwwroot/images/plants/giao-co-lam.svg" />
+                        <span class="plant-card-arrow">↗</span>
+                    </div>
+                    <div class="plant-card-body">
+                        <span class="pill-tag">Cây thân leo</span>
+                        <h3>Giảo cổ lam</h3>
+                        <p class="scientific">Gynostemma pentaphyllum</p>
+                        <div class="card-footer">
+                            <span>Khám phá đặc điểm</span>
+                            <a>→</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Thẻ cây 3: Hà thủ ô đỏ -->
+                <article class="plant-card">
+                    <div class="plant-card-image">
+                        <img src="../wwwroot/images/plants/ha-thu-o.svg" />
+                        <span class="plant-card-arrow">↗</span>
+                    </div>
+                    <div class="plant-card-body">
+                        <span class="pill-tag">Cây rễ củ</span>
+                        <h3>Hà thủ ô đỏ</h3>
+                        <p class="scientific">Fallopia multiflora</p>
+                        <div class="card-footer">
+                            <span>Khám phá đặc điểm</span>
+                            <a>→</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dải thông báo chân trang cho bản xem trước tĩnh -->
+    <div style="background:#234b3a;color:#cfe7d2;text-align:center;padding:18px;font:13px Arial">
+        ĐÂY LÀ BẢN XEM TRƯỚC TĨNH · ĐỂ DÙNG TÍNH NĂNG ĐĂNG NHẬP/CRUD, HÃY CHẠY DỰ ÁN ASP.NET CORE MVC
+    </div>
+</body>
+</html>

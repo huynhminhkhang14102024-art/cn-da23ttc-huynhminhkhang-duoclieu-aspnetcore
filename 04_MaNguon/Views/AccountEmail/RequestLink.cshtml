@@ -1,0 +1,24 @@
+@model AccountEmailRequestVm
+@{
+    ViewData["Title"] = "Quên mật khẩu";
+}
+<section class="section">
+    <div class="container">
+        <div class="account-email-card">
+            <h1>@ViewData["Title"]</h1>
+            @if (TempData["AccountEmailNotice"] is string notice)
+            {
+                <p role="status">@notice</p>
+            }
+            <form asp-action="RequestLink" method="post">
+                <div asp-validation-summary="All"></div>
+                <div class="field">
+                    <label asp-for="Email">Email tài khoản</label>
+                    <input asp-for="Email" type="email" autocomplete="email" required />
+                </div>
+                <button class="btn btn-green" type="submit">Gửi liên kết</button>
+                <a class="btn btn-outline" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+            </form>
+        </div>
+    </div>
+</section>

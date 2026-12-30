@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+wwwroot/uploads/plants/*
+!wwwroot/uploads/plants/.gitkeep
+
+App_Data/keys/
+App_Data/mail/
+.env
+
+.fake

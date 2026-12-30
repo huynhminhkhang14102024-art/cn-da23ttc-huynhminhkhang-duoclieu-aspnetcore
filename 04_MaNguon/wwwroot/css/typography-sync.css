@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Đồng bộ hệ thống phông chữ toàn website (Typography Sync)
+   Mục đích: Đồng bộ hệ phông chữ chuẩn tiếng Việt (Lora cho tiêu đề học thuật
+             và danh pháp Latin, Be Vietnam Pro cho văn bản & điều khiển)
+             trên cả giao diện người dùng lẫn trang quản trị.
+   ========================================================================== */
+
+/* === Biến phông chữ gốc === */
+
+/* Khai báo các biến phông chữ dùng chung trên toàn bộ hệ thống */
+:root {
+    --font: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    --display: 'Lora', 'Times New Roman', serif;
+    --serif: 'Lora', 'Times New Roman', serif;
+}
+
+/* === Phông chữ nội dung & thành phần nhập liệu === */
+
+/* Áp dụng Be Vietnam Pro cho thân trang, nút bấm, biểu mẫu và trang tra cứu bệnh */
+body,
+button,
+input,
+textarea,
+select,
+.disease-hero,
+.disease-hero *,
+.disease-lookup,
+.disease-lookup * {
+    font-family: var(--font);
+}
+
+/* === Tiêu đề lớn học thuật (H1, H2) === */
+
+/* Mọi tiêu đề lớn h1, h2 trên toàn bộ trang người dùng & quản trị dùng chung 1 phông chữ học thuật chuẩn tiếng Việt */
+h1,
+h2,
+.reference-hero h1,
+.reference-section-head h2,
+.knowledge-section h2,
+.experts-heading h2,
+.expert-dialog-head h2,
+.plant-catalog-intro h1,
+.plant-catalog-section .catalog-title h2,
+.about-page-heading h1,
+.disease-hero h1,
+.disease-lookup h2,
+.uses-hero h1,
+.uses-lookup h2,
+.auth-login-content h1,
+.auth-login-visual h2,
+.pd-info h1,
+.pd-section-head h2,
+.admin-page-heading h1,
+.panel-head h2,
+.list-toolbar h2 {
+    font-family: var(--serif) !important;
+    font-style: normal !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.015em !important;
+}
+
+/* Chữ nhấn trong tiêu đề (em) giữ nguyên phông chữ và độ đậm như chữ chính, không nghiêng lỗi dấu tiếng Việt */
+h1 em,
+h2 em,
+.plant-catalog-intro h1 em,
+.about-page-heading h1 em,
+.pd-section-head h2 em,
+.auth-login-visual h2 em {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+}
+
+/* === Tiêu đề phụ (H3, H4) & Thương hiệu === */
+
+/* Tiêu đề cấp nhỏ (h3, h4) & tên thương hiệu gọn gàng, không lỗi dấu */
+h3,
+h4,
+.brand,
+.admin-brand,
+.auth-login-brand {
+    font-family: var(--font);
+    letter-spacing: -0.01em;
+}
+
+/* === Danh pháp khoa học Latin === */
+
+/* Danh pháp khoa học Latin giữ nghiêng bằng Lora hỗ trợ đầy đủ ký tự */
+.pd-latin,
+.scientific,
+.details-latin,
+.table-plant small,
+.pd-recent-card small,
+.featured-card p {
+    font-family: var(--serif);
+    font-style: italic;
+}

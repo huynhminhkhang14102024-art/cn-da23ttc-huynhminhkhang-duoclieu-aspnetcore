@@ -1,0 +1,112 @@
+@* Trang quản lý danh sách Cây dược liệu trong khu vực Quản trị (Admin) *@
+@model List<DuocLieuMVC.Models.DatabaseFirst.CayDuocLieu>
+@{
+    // Thiết lập tiêu đề trang và lấy từ khóa tìm kiếm hiện tại
+    ViewData["Title"] = "Cây dược liệu";
+    string q = ViewBag.Query as string ?? "";
+}
+
+@* Tiêu đề trang và nút thêm cây dược liệu mới *@
+<div class="admin-page-heading">
+    <div>
+        <span class="admin-kicker">DANH MỤC CHÍNH</span>
+        <h1>Cây dược liệu</h1>
+        <p>Quản lý danh sách loài cây, hình ảnh, phân loại nhóm và đặc điểm nhận biết.</p>
+    </div>
+    <a class="btn btn-green" asp-area="Admin" asp-controller="DatabasePlants" asp-action="Create">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Thêm cây mới</span>
+    </a>
+</div>
+
+@* Khu vực bộ lọc tìm kiếm và bảng danh sách cây dược liệu *@
+<section class="admin-panel">
+    @* Thanh công cụ hiển thị số kết quả và form tìm kiếm / lọc theo nhóm cây *@
+    <div class="list-toolbar">
+        <div>
+            <h2>Danh sách cây thuốc</h2>
+            <p>Hiện có <strong>@Model.Count</strong> cây dược liệu phù hợp</p>
+        </div>
+        <form asp-action="Index" method="get" class="list-search">
+            <input type="search" name="q" value="@q" placeholder="Tìm tên cây, tên khoa học..." aria-label="Tìm kiếm cây dược liệu" />
+            <select name="maNhom" asp-items="ViewBag.Groups" aria-label="Lọc theo nhóm cây">
+                <option value="">Tất cả nhóm cây</option>
+            </select>
+            <button class="btn btn-dark btn-small" type="submit">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                </svg>
+                <span>Tìm kiếm</span>
+            </button>
+        </form>
+    </div>
+
+    @* Bảng dữ liệu danh sách cây dược liệu *@
+    <div class="admin-table-scroll">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Tên cây dược liệu</th>
+                    <th>Nhóm cây</th>
+                    <th>Bộ phận dùng</th>
+                    <th class="col-actions">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @* Duyệt qua từng cây dược liệu để hiển thị thông tin và thao tác *@
+                @foreach (var cay in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="table-plant">
+                                @* Hiển thị ảnh đại diện của cây hoặc ảnh mặc định nếu chưa tải ảnh *@
+                                <img src="@(cay.AnhCays.OrderByDescending(anh => anh.LaAnhDaiDien).FirstOrDefault()?.DuongDan ?? "/images/plants/default.svg")" alt="@cay.TenCay" />
+                                <div>
+                                    <strong>@cay.TenCay</strong>
+                                    <small>@(cay.TenKhoaHoc ?? "Chưa cập nhật tên khoa học")</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="admin-badge">@cay.MaNhomNavigation.TenNhom</span>
+                        </td>
+                        <td>@(cay.BoPhanDung ?? "—")</td>
+                        <td class="col-actions">
+                            <div class="table-actions">
+                                @* Nút chỉnh sửa cây dược liệu *@
+                                <a class="action-chip edit" asp-area="Admin" asp-controller="DatabasePlants" asp-action="Edit" asp-route-id="@cay.MaCay">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20h9" />
+                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                    </svg>
+                                    <span>Sửa</span>
+                                </a>
+
+                                @* Form xóa cây dược liệu có xác nhận *@
+                                <form asp-area="Admin" asp-controller="DatabasePlants" asp-action="Delete" asp-route-id="@cay.MaCay" method="post" data-confirm="Xóa cây @cay.TenCay và ảnh của cây khỏi danh mục?">
+                                    <button type="submit" class="action-chip delete">
+                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 6h18" />
+                                            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                        </svg>
+                                        <span>Xóa</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @* Thông báo khi không có cây nào khớp bộ lọc *@
+        @if (!Model.Any())
+        {
+            <div class="table-empty">Không tìm thấy cây phù hợp. Hãy đổi từ khóa hoặc bộ lọc.</div>
+        }
+    </div>
+</section>

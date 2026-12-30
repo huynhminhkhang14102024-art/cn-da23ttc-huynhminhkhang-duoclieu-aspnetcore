@@ -1,0 +1,117 @@
+@* Trang danh sách dùng chung cho các danh mục quản trị (Nhóm cây, Bệnh, Công dụng, Bài thuốc, Tác dụng phụ, Vùng trồng, Quy trình) *@
+@model DuocLieuMVC.ViewModels.DatabaseCatalogIndexVm
+@{
+    // Thiết lập tiêu đề trang và lấy từ khóa tìm kiếm hiện tại từ ViewModel
+    ViewData["Title"] = Model.Title;
+    var q = Model.Query;
+}
+
+@* Tiêu đề trang danh mục và nút thêm mới bản ghi *@
+<div class="admin-page-heading">
+    <div>
+        <span class="admin-kicker">QUẢN LÝ DANH MỤC</span>
+        <h1>@Model.Title</h1>
+        <p>Thêm, chỉnh sửa, tìm kiếm và quản lý liên kết dữ liệu cho mục @Model.Title.ToLowerInvariant().</p>
+    </div>
+    <a class="btn btn-green" asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Create" asp-route-catalog="@Model.Catalog">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+        <span>Thêm mới</span>
+    </a>
+</div>
+
+<nav class="catalog-tabs" aria-label="Danh mục quản trị">
+    @foreach (var item in new[] { ("groups", "Nhóm cây"), ("diseases", "Bệnh"), ("uses", "Công dụng"), ("remedies", "Bài thuốc"), ("sideeffects", "Tác dụng phụ"), ("regions", "Vùng trồng"), ("processes", "Quy trình") })
+    {
+        <a asp-action="Index" asp-route-catalog="@item.Item1" class="@(Model.Catalog == item.Item1 ? "is-active" : "")" aria-current="@(Model.Catalog == item.Item1 ? "page" : null)">@item.Item2</a>
+    }
+</nav>
+
+@* Khu vực bảng danh sách và thanh tìm kiếm *@
+<section class="admin-panel">
+    @* Thanh công cụ hiển thị số lượng bản ghi và form tìm kiếm theo từ khóa *@
+    <div class="list-toolbar">
+        <div>
+            <h2>Danh sách @Model.Title.ToLowerInvariant()</h2>
+            <p><strong>@Model.Rows.Count</strong> @(string.IsNullOrWhiteSpace(q) ? "bản ghi" : "kết quả phù hợp")</p>
+        </div>
+        <form asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" method="get" class="list-search">
+            <input type="hidden" name="catalog" value="@Model.Catalog" />
+            <input type="search" name="q" value="@q" placeholder="Tìm trong @Model.Title.ToLowerInvariant()..." aria-label="Tìm kiếm" />
+            <button class="btn btn-dark btn-small" type="submit">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                </svg>
+                <span>Tìm kiếm</span>
+            </button>
+            @if (!string.IsNullOrWhiteSpace(q))
+            {
+                <a class="btn btn-outline btn-small" asp-action="Index" asp-route-catalog="@Model.Catalog">Bỏ lọc</a>
+            }
+        </form>
+    </div>
+
+    @* Bảng dữ liệu có hỗ trợ cuộn ngang trên màn hình nhỏ *@
+    <div class="admin-table-scroll">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Tên / nội dung</th>
+                    <th>Thông tin chi tiết</th>
+                    <th>Liên kết</th>
+                    <th class="col-actions">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @* Hiển thị từng dòng dữ liệu của danh mục hiện tại *@
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <td>
+                            <strong>@row.Name</strong>
+                        </td>
+                        <td class="cell-detail">@(string.IsNullOrWhiteSpace(row.Detail) ? "—" : row.Detail)</td>
+                        <td>
+                            <span class="admin-badge subtle">@row.RelatedInfo</span>
+                        </td>
+                        <td class="col-actions">
+                            <div class="table-actions">
+                                @* Nút mở form chỉnh sửa bản ghi *@
+                                <a class="action-chip edit" asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Edit" asp-route-catalog="@Model.Catalog" asp-route-id="@row.Id">
+                                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 20h9" />
+                                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                    </svg>
+                                    <span>Sửa</span>
+                                </a>
+
+                                @* Form xóa bản ghi có hộp thoại xác nhận ràng buộc dữ liệu *@
+                                <form asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Delete" asp-route-catalog="@Model.Catalog" asp-route-id="@row.Id" method="post" data-confirm="Chỉ xóa khi bản ghi không còn dữ liệu liên quan. Tiếp tục?">
+                                    <button type="submit" class="action-chip delete">
+                                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 6h18" />
+                                            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                        </svg>
+                                        <span>Xóa</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        @* Thông báo khi không tìm thấy bản ghi nào phù hợp *@
+        @if (Model.Rows.Count == 0)
+        {
+            <div class="table-empty">
+                <strong>@(string.IsNullOrWhiteSpace(q) ? "Chưa có dữ liệu trong danh mục." : "Không tìm thấy kết quả.")</strong>
+                <p>@(string.IsNullOrWhiteSpace(q) ? "Bấm Thêm mới để tạo bản ghi đầu tiên." : "Thử từ khóa khác hoặc bỏ bộ lọc tìm kiếm.")</p>
+            </div>
+        }
+    </div>
+</section>

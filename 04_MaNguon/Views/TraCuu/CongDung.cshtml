@@ -1,0 +1,410 @@
+@* Trang Tra cứu Công dụng dược liệu - lọc theo nhóm cây thực tế từ bảng NhomCay (không phân nhóm hardcode, không hiển thị trường thừa) *@
+@model DuocLieuMVC.ViewModels.CongDungIndexVm
+@{
+    // Thiết lập tiêu đề trang và thống kê số bản ghi công dụng theo từng nhóm cây thực tế từ CSDL (NhomCay)
+    ViewData["Title"] = Model.Title;
+    var groupCounts = Model.Items
+        .Where(item => !string.IsNullOrWhiteSpace(item.PlantGroup))
+        .GroupBy(item => item.PlantGroup)
+        .OrderBy(g => g.Key)
+        .Select(g => (Name: g.Key, Count: g.Count()))
+        .ToList();
+}
+
+@section Styles {
+    @* Nạp tệp CSS dùng cho giao diện tra cứu công dụng và modal xem nhanh *@
+    <link rel="stylesheet" href="~/css/uses-lookup.css" asp-append-version="true" />
+}
+
+@* Khu vực Hero giới thiệu chuyên mục Công dụng dược liệu và 3 ô thống kê thực tế từ CSDL *@
+<section class="uses-hero">
+    <div class="uses-hero-backdrop" aria-hidden="true">
+        <img class="uses-hero-photo" src="~/images/medicinal-herbs-background.jpg" alt="" />
+    </div>
+
+    <div class="uses-container uses-hero-inner">
+        <div class="uses-hero-copy">
+            <nav class="uses-breadcrumbs uses-anim-in" style="--delay:0ms" aria-label="Đường dẫn">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5 12 3l9 7.5" />
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                    </svg>
+                    Trang chủ
+                </a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Công dụng dược liệu</span>
+            </nav>
+
+            <h1 class="uses-anim-in" style="--delay:90ms">
+                Công dụng <em>dược liệu</em>
+                <span class="uses-title-sprig" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                        <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                    </svg>
+                </span>
+            </h1>
+
+            <p class="uses-hero-lead uses-anim-in" style="--delay:190ms">
+                @Model.Description
+            </p>
+        </div>
+
+        @* Ba thẻ thống kê thực tế: tổng công dụng, số loài cây và số bệnh hỗ trợ từ CSDL *@
+        <div class="uses-hero-stats uses-anim-in" style="--delay:240ms" aria-label="Thống kê nhanh">
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20V10" />
+                        <path d="M12 14c-4.5 0-7-2.2-7-6 4.8 0 7 2.2 7 6Z" />
+                        <path d="M12 17c0-4 2.3-6.5 7-6.5 0 4.2-2.3 6.5-7 6.5Z" />
+                    </svg>
+                </span>
+                <div>
+                    <strong data-count-target="@Model.TotalUses">@Model.TotalUses</strong>
+                    <small>Công dụng ghi nhận</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8" />
+                        <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                    </svg>
+                </span>
+                <div>
+                    <strong data-count-target="@Model.TotalPlants">@Model.TotalPlants</strong>
+                    <small>Cây dược liệu</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-teal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" />
+                    </svg>
+                </span>
+                <div>
+                    <strong data-count-target="@Model.TotalDiseases">@Model.TotalDiseases</strong>
+                    <small>Bệnh hỗ trợ điều trị</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Vùng làm việc chính: thanh tìm kiếm/lọc theo nhóm cây từ CSDL, lưới thẻ công dụng và lưu ý y khoa *@
+<section class="uses-workspace">
+    <div class="uses-container">
+        @if (!string.IsNullOrWhiteSpace(Model.Query))
+        {
+            <div class="uses-query-banner uses-anim-in" style="--delay:80ms">
+                <div class="uses-query-banner-text">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16.5 16.5 4 4" />
+                    </svg>
+                    <span>Đang hiển thị kết quả từ khóa: <strong>“@Model.Query”</strong></span>
+                </div>
+                <a class="uses-query-reset" asp-area="" asp-controller="TraCuu" asp-action="CongDung">
+                    Xem tất cả công dụng ✕
+                </a>
+            </div>
+        }
+
+        @* Bảng điều khiển tìm kiếm, sắp xếp và dãy chip lọc theo bảng NhomCay trong CSDL *@
+        <div class="uses-control-panel uses-anim-in" style="--delay:120ms">
+            <div class="uses-control-top">
+                <form class="uses-search-box" asp-area="" asp-controller="TraCuu" asp-action="CongDung" method="get" role="search">
+                @if (Model.SelectedDiseaseId.HasValue)
+                {
+                    <input type="hidden" name="maBenh" value="@Model.SelectedDiseaseId" />
+                    <a asp-action="CongDung">Bỏ lọc theo bệnh</a>
+                }
+                    <span class="uses-search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="10.8" cy="10.8" r="6.8" />
+                            <path d="m16 16 4.5 4.5" />
+                        </svg>
+                    </span>
+                    <input type="search"
+                           name="q"
+                           value="@Model.Query"
+                           placeholder="Tìm theo tên cây, bệnh hỗ trợ, công dụng hoặc bộ phận dùng..."
+                           aria-label="Tìm kiếm công dụng dược liệu"
+                           data-uses-search />
+                    <button type="button" class="uses-search-clear" data-uses-clear aria-label="Xóa từ khóa" @(string.IsNullOrWhiteSpace(Model.Query) ? "hidden" : null)>✕</button>
+                    <button type="submit" class="uses-search-submit">Tìm kiếm</button>
+                </form>
+
+                <div class="uses-control-right">
+                    <label class="uses-sort-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 4v15m0 0 3-3m-3 3-3-3M17 20V5m0 0 3 3m-3-3-3 3" />
+                        </svg>
+                        <select aria-label="Sắp xếp danh sách công dụng" data-uses-sort>
+                            <option value="plant-az">Tên cây: A → Z</option>
+                            <option value="plant-za">Tên cây: Z → A</option>
+                            <option value="disease-az">Theo tên bệnh: A → Z</option>
+                        </select>
+                    </label>
+
+                    <div class="uses-live-counter" aria-live="polite">
+                        <span class="uses-counter-dot" aria-hidden="true"></span>
+                        <span>Hiển thị <strong data-uses-count>@Model.Items.Count</strong> / @Model.Items.Count mục</span>
+                    </div>
+                </div>
+            </div>
+
+            @* Hàng chip lọc theo các nhóm cây thực tế trong bảng NhomCay *@
+            @if (groupCounts.Count > 0)
+            {
+                <div class="uses-filter-row" role="group" aria-label="Lọc nhanh theo nhóm cây">
+                    <button type="button" class="uses-chip active" data-uses-filter="all" aria-pressed="true">
+                        <span class="uses-chip-dot" aria-hidden="true"></span>
+                        Tất cả
+                        <small>@Model.Items.Count</small>
+                    </button>
+                    @foreach (var grp in groupCounts)
+                    {
+                        <button type="button" class="uses-chip" data-uses-filter="@grp.Name" aria-pressed="false">
+                            <span class="uses-chip-dot uses-dot-detox" aria-hidden="true"></span>
+                            @grp.Name
+                            <small>@grp.Count</small>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+
+        @* Hiển thị trạng thái trống hoặc lưới thẻ công dụng dược liệu *@
+        @if (Model.Items.Count == 0)
+        {
+            <section class="uses-empty-state">
+                <div class="uses-empty-icon" aria-hidden="true">🌿</div>
+                <h2>Chưa tìm thấy công dụng phù hợp</h2>
+                <p>Thử nhập từ khóa ngắn hơn (ví dụ: tên cây, tên bệnh) hoặc quay lại xem toàn bộ danh mục công dụng.</p>
+                <a class="uses-btn-primary" asp-area="" asp-controller="TraCuu" asp-action="CongDung">
+                    Xem tất cả công dụng
+                </a>
+            </section>
+        }
+        else
+        {
+            <section class="uses-grid" data-uses-grid aria-label="Danh sách công dụng dược liệu">
+                @foreach (var item in Model.Items)
+                {
+                    var searchBlob = $"{item.PlantName} {item.ScientificName} {item.PlantGroup} {item.UsedPart} {item.DiseaseName} {item.DiseaseSymptom} {item.UseDescription} {item.Caution} {item.ReferenceSource}";
+                    <article class="uses-card uses-cat-detox"
+                             data-uses-card
+                             data-category="@item.PlantGroup"
+                             data-category-label="@item.PlantGroup"
+                             data-plant="@item.PlantName"
+                             data-disease="@item.DiseaseName"
+                             data-search-text="@searchBlob"
+                             data-detail-plant="@item.PlantName"
+                             data-detail-scientific="@(item.ScientificName ?? "")"
+                             data-detail-group="@item.PlantGroup"
+                             data-detail-part="@(item.UsedPart ?? "Chưa cập nhật")"
+                             data-detail-image="@item.ImageUrl"
+                             data-detail-plant-url="@Url.Action("Details", "CayDuocLieu", new { id = item.PlantId })"
+                             data-detail-disease="@item.DiseaseName"
+                             data-detail-disease-url="@Url.Action("Benh", "TraCuu", new { maBenh = item.DiseaseId })"
+                             data-detail-symptom="@(item.DiseaseSymptom ?? "")"
+                             data-detail-use="@item.UseDescription"
+                             data-detail-caution="@(item.Caution ?? "")"
+                             data-detail-source="@(item.ReferenceSource ?? "")">
+                        <div class="uses-card-spotlight" aria-hidden="true"></div>
+
+                        @* Phần đầu thẻ: ảnh đại diện cây, nhóm cây thực tế và định danh cây *@
+                        <div class="uses-card-header">
+                            <a class="uses-card-thumb" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@item.PlantId">
+                                <img src="@item.ImageUrl"
+                                     alt="Hình ảnh @item.PlantName"
+                                     loading="lazy"
+                                     onerror="this.onerror=null;this.src='/images/plants/default.svg';" />
+                            </a>
+
+                            <div class="uses-card-identity">
+                                @if (!string.IsNullOrWhiteSpace(item.PlantGroup))
+                                {
+                                    <div class="uses-card-badges">
+                                        <span class="uses-badge-group">@item.PlantGroup</span>
+                                    </div>
+                                }
+                                <h2>
+                                    <a asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@item.PlantId">
+                                        @item.PlantName
+                                    </a>
+                                </h2>
+                                @if (!string.IsNullOrWhiteSpace(item.ScientificName))
+                                {
+                                    <p class="uses-scientific">@item.ScientificName</p>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.UsedPart))
+                                {
+                                    <p class="uses-part">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 20V8" />
+                                            <path d="M12 13c-4 0-6.5-2-6.5-5.5 4.2 0 6.5 2 6.5 5.5Z" />
+                                            <path d="M12 16c0-3.5 2.2-5.5 6.5-5.5 0 3.5-2.2 5.5-6.5 5.5Z" />
+                                        </svg>
+                                        <span>Bộ phận dùng: <strong>@item.UsedPart</strong></span>
+                                    </p>
+                                }
+                            </div>
+                        </div>
+
+                        @* Dải liên kết tên bệnh được hỗ trợ điều trị *@
+                        <div class="uses-disease-strip">
+                            <span class="uses-disease-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" />
+                                </svg>
+                                Hỗ trợ bệnh
+                            </span>
+                            <a class="uses-disease-link" asp-area="" asp-controller="TraCuu" asp-action="Benh" asp-route-maBenh="@item.DiseaseId">
+                                @item.DiseaseName
+                                <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+
+                        @* Phần thân thẻ: mô tả công dụng chính và lưu ý sử dụng từ bảng CongDungCay *@
+                        <div class="uses-card-body">
+                            <div class="uses-effect-block">
+                                <span class="uses-block-label">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+                                    </svg>
+                                    Công dụng chính
+                                </span>
+                                <p>@item.UseDescription</p>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(item.Caution))
+                            {
+                                <div class="uses-caution-block">
+                                    <span class="uses-caution-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 9v4m0 4h.01" />
+                                            <path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                                        </svg>
+                                    </span>
+                                    <p><strong>Lưu ý:</strong> @item.Caution</p>
+                                </div>
+                            }
+                        </div>
+
+                        @* Chân thẻ: nguồn tham khảo, nút mở hộp thoại Xem nhanh và liên kết Chi tiết cây *@
+                        <div class="uses-card-footer">
+                            <div class="uses-source-meta">
+                                @if (!string.IsNullOrWhiteSpace(item.ReferenceSource))
+                                {
+                                    <span class="uses-source-pill" title="Nguồn tham khảo: @item.ReferenceSource">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                        </svg>
+                                        <span>@item.ReferenceSource</span>
+                                    </span>
+                                }
+                            </div>
+
+                            <div class="uses-card-actions">
+                                <button type="button" class="uses-btn-ghost" data-uses-quickview>
+                                    Xem nhanh
+                                </button>
+                                <a class="uses-btn-detail" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@item.PlantId">
+                                    Chi tiết cây
+                                    <span aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </section>
+
+            @* Thông báo hiển thị khi lọc phía trình duyệt không khớp thẻ nào *@
+            <div class="uses-no-results" data-uses-no-results hidden>
+                <span aria-hidden="true">🍃</span>
+                <h3>Không tìm thấy công dụng phù hợp bộ lọc</h3>
+                <p>Thử bỏ bớt điều kiện lọc hoặc tìm kiếm với từ khóa khác.</p>
+                <button type="button" class="uses-btn-primary" data-uses-reset-all>Đặt lại bộ lọc</button>
+            </div>
+        }
+
+        @* Khuyến cáo y khoa cuối trang *@
+        <aside class="uses-disclaimer">
+            <span class="uses-disclaimer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 11v5m0-8h.01" />
+                </svg>
+            </span>
+            <p>
+                <strong>Lưu ý y khoa:</strong> Các thông tin về công dụng dược liệu trên hệ thống chỉ phục vụ mục đích học tập, nghiên cứu và tham khảo; không thay thế cho chẩn đoán, kê đơn hay phác đồ điều trị từ bác sĩ chuyên khoa.
+            </p>
+        </aside>
+    </div>
+</section>
+
+@* Hộp thoại (Dialog) xem nhanh thông tin đầy đủ của một công dụng dược liệu *@
+<dialog id="uses-detail-dialog" class="uses-modal" aria-labelledby="uses-modal-title">
+    <div class="uses-modal-shell">
+        <header class="uses-modal-head">
+            <div class="uses-modal-hero-row">
+                <img id="uses-modal-image" src="/images/plants/default.svg" alt="" onerror="this.onerror=null;this.src='/images/plants/default.svg';" />
+                <div>
+                    <div class="uses-modal-tags">
+                        <span id="uses-modal-group" class="uses-badge-group">Dược liệu</span>
+                    </div>
+                    <h2 id="uses-modal-title">Tên cây dược liệu</h2>
+                    <p id="uses-modal-scientific" class="uses-scientific"></p>
+                </div>
+            </div>
+            <button type="button" class="uses-modal-close" data-uses-modal-close aria-label="Đóng hộp thoại">×</button>
+        </header>
+
+        <div class="uses-modal-body">
+            <div class="uses-modal-meta-grid">
+                <div class="uses-modal-meta-card">
+                    <span>Hỗ trợ bệnh</span>
+                    <strong id="uses-modal-disease">—</strong>
+                </div>
+                <div class="uses-modal-meta-card">
+                    <span>Bộ phận dùng</span>
+                    <strong id="uses-modal-part">—</strong>
+                </div>
+            </div>
+
+            <div class="uses-modal-section" id="uses-modal-symptom-wrap" hidden>
+                <h3>Triệu chứng thường gặp</h3>
+                <p id="uses-modal-symptom"></p>
+            </div>
+
+            <div class="uses-modal-section uses-modal-section-highlight">
+                <h3>Mô tả công dụng chi tiết</h3>
+                <p id="uses-modal-use"></p>
+            </div>
+
+            <div class="uses-modal-section uses-modal-section-caution" id="uses-modal-caution-wrap" hidden>
+                <h3>Lưu ý khi sử dụng</h3>
+                <p id="uses-modal-caution"></p>
+            </div>
+
+            <div class="uses-modal-source" id="uses-modal-source-wrap" hidden>
+                <span>Nguồn tham khảo:</span>
+                <strong id="uses-modal-source"></strong>
+            </div>
+        </div>
+
+        <footer class="uses-modal-foot">
+            <a id="uses-modal-disease-link" class="uses-btn-ghost" href="#">Xem bệnh liên quan</a>
+            <a id="uses-modal-plant-link" class="uses-btn-primary" href="#">Xem hồ sơ cây dược liệu →</a>
+        </footer>
+    </div>
+</dialog>
+
+@section Scripts {
+    @* Script xử lý tìm kiếm trực tiếp, bộ lọc nhóm cây, sắp xếp và mở/đóng hộp thoại xem nhanh *@
+    <script src="~/js/uses-lookup.js" asp-append-version="true"></script>
+}

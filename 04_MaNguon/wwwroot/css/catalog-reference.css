@@ -1,0 +1,967 @@
+/* ==========================================================================
+   Trang Tra cứu Danh mục Cây dược liệu (Catalog Reference Layout)
+   Mục đích: Định dạng phiên bản tham chiếu hoàn chỉnh cho trang Danh mục
+             Cây dược liệu gồm banner ảnh nền, thanh lọc nhóm cây có số đếm,
+             bộ điều khiển tìm kiếm & sắp xếp, thẻ cây tinh gọn, ghi chú
+             dữ liệu, phân trang và bố cục responsive.
+   ========================================================================== */
+
+/* === Phần đầu trang danh mục (Hero Banner) === */
+
+/* Nền banner ban đầu có ảnh nền bên phải hòa mượt vào gradient */
+.plant-catalog-intro {
+    min-height: 124px;
+    padding: 24px 0 25px;
+    background: linear-gradient(100deg, #f3f6ec 0%, #fafaf5 53%, #edf4e6 100%);
+}
+
+.plant-catalog-intro::before {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(58%, 760px);
+    background: linear-gradient(90deg, #f3f6ec 0%, rgba(243, 246, 236, .52) 13%, rgba(243, 246, 236, 0) 37%), url('/images/anh_duoc_lieu.jpg') right center/cover no-repeat;
+    content: "";
+    pointer-events: none;
+}
+
+/* Ẩn họa tiết vòng tròn của catalog-polish.css để ưu tiên ảnh nền */
+.plant-catalog-intro::after {
+    display: none;
+}
+
+.plant-catalog-intro h1 {
+    margin: 0 0 4px;
+    font-family: Manrope, Arial, sans-serif;
+    font-size: clamp(32px, 3.8vw, 42px);
+    letter-spacing: -.05em;
+}
+
+.plant-catalog-intro h1 em {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.04em;
+    font-style: italic;
+}
+
+/* === Bố cục danh mục & Thanh lọc nhóm cây (Filter Sidebar) === */
+
+.plant-catalog-section {
+    padding-top: 30px;
+    background: linear-gradient(180deg, #fcfcf9, #fff 35%);
+}
+
+.plant-catalog-section .catalog-layout {
+    grid-template-columns: 242px minmax(0, 1fr);
+    gap: 30px;
+}
+
+.plant-catalog-section .filter-panel {
+    top: 14px;
+    padding: 18px 15px;
+    border-color: #e9ece3;
+    border-radius: 16px;
+    background: #fffdfa;
+    box-shadow: 0 8px 26px rgba(54, 73, 43, .07);
+}
+
+.plant-catalog-section .filter-head h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Biểu tượng tiêu đề và biểu tượng trang trí đầu thanh lọc */
+.plant-catalog-section .filter-head .filter-title-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #edf5e9;
+    color: #528149;
+}
+
+.plant-catalog-section .filter-title-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.plant-catalog-section .filter-head .filter-decor-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #edf5e9;
+    color: #73a074;
+}
+
+.plant-catalog-section .filter-decor-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Từng dòng liên kết lọc theo nhóm dược liệu */
+.plant-catalog-section .filter-link {
+    min-height: 40px;
+    padding: 8px 10px;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+}
+
+.plant-catalog-section .filter-link:hover {
+    border-color: #e5eddc;
+    background: #f8faf5;
+}
+
+.plant-catalog-section .filter-link.active {
+    border-color: #dfead2;
+    background: #e8f1d7;
+    color: #285d32;
+}
+
+.plant-catalog-section .filter-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #eff5e9;
+    color: #50834c;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.plant-catalog-section .filter-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.plant-catalog-section .filter-link:hover .filter-icon {
+    transform: scale(1.06);
+    background: #e2efd9;
+}
+
+.plant-catalog-section .filter-link.active .filter-icon {
+    background: #fff;
+    color: #34733d;
+}
+
+.plant-catalog-section .filter-name {
+    flex: 1;
+}
+
+.plant-catalog-section .filter-arrow {
+    color: #568250;
+    font-size: 15px;
+    transition: transform .18s ease;
+}
+
+.plant-catalog-section .filter-link:hover .filter-arrow {
+    transform: translateX(3px);
+}
+
+/* Hộp lưu ý dưới cùng thanh lọc có hoa văn lá chìm */
+.plant-catalog-section .filter-note {
+    position: relative;
+    overflow: hidden;
+    margin-top: 22px;
+    padding: 15px;
+    border-color: #e0e9d7;
+    border-radius: 12px;
+    background: linear-gradient(140deg, #f2f7e9, #fbfcf5);
+}
+
+.plant-catalog-section .filter-note::after {
+    position: absolute;
+    right: -7px;
+    bottom: -12px;
+    color: #d4e5bf;
+    content: "❧";
+    font-size: 48px;
+    line-height: 1;
+    transform: rotate(-20deg);
+}
+
+.plant-catalog-section .filter-note-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #fff;
+    color: #5a925d;
+}
+
+.plant-catalog-section .filter-note-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+/* === Thanh công cụ tìm kiếm & Sắp xếp === */
+
+.plant-catalog-section .catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.plant-catalog-section .catalog-title h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #253f2c;
+    font-size: 21px;
+    letter-spacing: -.035em;
+}
+
+.plant-catalog-section .catalog-title h2 > .catalog-title-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #edf5e9;
+    color: #55894d;
+}
+
+.plant-catalog-section .catalog-title-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.plant-catalog-section .catalog-title p {
+    margin: 2px 0 0;
+}
+
+/* Nhóm ô tìm kiếm và hộp chọn thứ tự sắp xếp */
+.plant-catalog-section .catalog-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.plant-catalog-section .catalog-controls .compact-search {
+    min-width: 260px;
+    width: clamp(260px, 28vw, 370px);
+    height: 42px;
+    padding-left: 9px;
+    border-radius: 10px;
+    box-shadow: 0 3px 11px rgba(51, 79, 48, .06);
+}
+
+.plant-catalog-section .compact-search .search-glass {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    padding-left: 2px;
+    color: #6b8c67;
+}
+
+.plant-catalog-section .compact-search .search-glass svg {
+    width: 18px;
+    height: 18px;
+}
+
+.plant-catalog-section .catalog-controls .compact-search input {
+    padding: 0 8px;
+}
+
+.plant-catalog-section .catalog-controls .compact-search button {
+    display: grid;
+    place-items: center;
+    border-radius: 0 8px 8px 0;
+    background: #47764a;
+    color: #fff;
+}
+
+.plant-catalog-section .catalog-controls .compact-search button svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Hộp chọn sắp xếp kết quả */
+.plant-catalog-section .catalog-sort {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 174px;
+    height: 42px;
+    padding: 0 8px 0 11px;
+    border: 1px solid #e0e9dc;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 11px rgba(51, 79, 48, .04);
+    color: #68806a;
+}
+
+.plant-catalog-section .catalog-sort > span {
+    display: grid;
+    place-items: center;
+}
+
+.plant-catalog-section .catalog-sort > span svg {
+    width: 17px;
+    height: 17px;
+}
+
+.plant-catalog-section .catalog-sort select {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #4e6050;
+    font: 500 11px 'DM Sans', Arial, sans-serif;
+    cursor: pointer;
+}
+
+.plant-catalog-section .catalog-sort button {
+    display: none;
+}
+
+/* === Lưới thẻ cây tinh gọn, Ghi chú dữ liệu & Phân trang === */
+
+.plant-catalog-section .catalog-cards {
+    gap: 16px;
+}
+
+.plant-catalog-section .catalog-cards .plant-card {
+    border: 1px solid #e8e9df;
+    border-radius: 14px;
+    background: #fffefa;
+    box-shadow: 0 4px 14px rgba(54, 73, 43, .07);
+}
+
+.plant-catalog-section .catalog-cards .plant-card:hover {
+    border-color: #d4e2ca;
+    box-shadow: 0 12px 25px rgba(54, 73, 43, .13);
+}
+
+/* Ảnh thẻ cây thu gọn chiều cao để hiển thị nhiều cây hơn trên 1 khung nhìn */
+.plant-catalog-section .catalog-cards .plant-card-image {
+    height: 110px;
+    background: #e9efe2;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-image img {
+    object-fit: cover;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-arrow {
+    width: 35px;
+    height: 35px;
+    font-size: 0;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-arrow::before {
+    content: "♡";
+    font-size: 21px;
+    color: #728b76;
+}
+
+.plant-catalog-section .catalog-cards .plant-card:hover .plant-card-arrow::before {
+    color: #fff;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-body {
+    padding: 12px 15px 13px;
+}
+
+.plant-catalog-section .catalog-cards .pill-tag {
+    padding: 5px 10px;
+    background: #edf3df;
+    color: #617d50;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-body h3 {
+    margin: 8px 0 1px;
+    font-family: Manrope, Arial, sans-serif;
+    font-size: 17px;
+}
+
+.plant-catalog-section .catalog-cards .scientific {
+    min-height: 15px;
+    margin-bottom: 9px;
+    font-size: 11px;
+}
+
+.plant-catalog-section .catalog-cards .card-footer {
+    padding-top: 8px;
+    font-size: 11px;
+}
+
+.plant-catalog-section .catalog-cards .card-footer > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.plant-catalog-section .catalog-cards .card-leaf {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    color: #54834e;
+}
+
+/* Nút xem chi tiết dạng viên thuốc ở chân thẻ cây */
+.plant-catalog-section .catalog-cards .card-footer > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    height: 25px;
+    padding: 0 9px;
+    border-radius: 999px;
+    background: #edf3dc;
+    color: #466d3c;
+    font-size: 9px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.plant-catalog-section .catalog-cards .card-footer > a b {
+    font-size: 13px;
+}
+
+/* Nút yêu thích đặt nổi góc trên phải ảnh cây */
+.plant-catalog-section .catalog-cards .favorite-form {
+    top: 8px;
+    right: 8px;
+}
+
+.plant-catalog-section .catalog-cards .favorite-toggle {
+    width: 34px;
+    height: 34px;
+    border-color: #e5e9df;
+    background: #ffffffed;
+    color: #758a78;
+    font-size: 21px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+.plant-catalog-section .catalog-cards .favorite-toggle.is-favorite {
+    color: #d64b57;
+}
+
+/* Hàng dưới cùng chứa ghi chú nguồn dữ liệu và thanh phân trang */
+.plant-catalog-section .catalog-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.plant-catalog-section .catalog-database-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    margin: 0;
+    padding: 9px 13px;
+    border: 1px solid #e1ebd6;
+    border-radius: 10px;
+    background: #f0f6e8;
+    color: #5a7053;
+    font-size: 10px;
+    font-style: italic;
+}
+
+.plant-catalog-section .catalog-database-note > .catalog-info-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    color: #4b7847;
+    font-style: normal;
+}
+
+.plant-catalog-section .catalog-info-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.plant-catalog-section .catalog-pagination {
+    flex: 0 0 auto;
+    gap: 6px;
+    margin: 0;
+}
+
+.plant-catalog-section .catalog-pagination a {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #fff;
+    color: #49604b;
+}
+
+.plant-catalog-section .catalog-pagination .page-step {
+    font-size: 20px;
+}
+
+.plant-catalog-section .catalog-pagination a.active {
+    background: #315c39;
+    color: #fff;
+}
+
+.plant-catalog-section .catalog-pagination .page-ellipsis {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    color: #708270;
+    font-size: 13px;
+}
+
+/* === Giao diện đáp ứng (Responsive) === */
+
+@media (max-width: 1100px) {
+    .plant-catalog-section .catalog-layout {
+        grid-template-columns: 215px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .plant-catalog-section .catalog-controls {
+        gap: 7px;
+    }
+
+    .plant-catalog-section .catalog-controls .compact-search {
+        min-width: 220px;
+        width: 250px;
+    }
+
+    .plant-catalog-section .catalog-sort {
+        min-width: 155px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 110px;
+    }
+
+    .plant-catalog-section .catalog-bottom-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .plant-catalog-section .catalog-pagination {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 800px) {
+    .plant-catalog-section .filter-panel {
+        display: block;
+    }
+
+    .plant-catalog-section .filter-head {
+        margin-bottom: 8px;
+    }
+
+    .plant-catalog-section .filter-head > span {
+        display: none;
+    }
+
+    .plant-catalog-section .filter-note {
+        display: none;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link {
+        display: inline-flex;
+        width: auto;
+        margin: 3px 4px 3px 0;
+        border: 1px solid #e8eee5;
+        border-radius: 999px;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link .filter-arrow {
+        display: none;
+    }
+
+    .plant-catalog-section .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .plant-catalog-section .catalog-controls {
+        width: 100%;
+    }
+
+    .plant-catalog-section .catalog-controls .compact-search {
+        flex: 1;
+        width: auto;
+    }
+
+    .plant-catalog-section .catalog-sort {
+        flex: 0 0 190px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 175px;
+    }
+}
+
+@media (max-width: 600px) {
+    .plant-catalog-intro {
+        min-height: 118px;
+        padding: 20px 0 21px;
+    }
+
+    .plant-catalog-intro::before {
+        inset: 0 0 0 auto;
+        width: 58%;
+        background-position: 70% center;
+        background-size: cover;
+    }
+
+    .plant-catalog-intro .breadcrumbs {
+        margin-bottom: 14px;
+    }
+
+    .plant-catalog-section {
+        padding-top: 20px;
+    }
+
+    .plant-catalog-section .catalog-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .plant-catalog-section .catalog-controls .compact-search {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .plant-catalog-section .catalog-sort {
+        flex: initial;
+        width: 100%;
+    }
+
+    .plant-catalog-section .catalog-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 130px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-body {
+        padding: 11px 10px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-body h3 {
+        font-size: 15px;
+    }
+
+    .plant-catalog-section .catalog-cards .scientific {
+        font-size: 10px;
+    }
+
+    .plant-catalog-section .catalog-cards .card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .plant-catalog-section .catalog-cards .card-footer > a {
+        align-self: flex-end;
+    }
+
+    .plant-catalog-section .catalog-bottom-row {
+        gap: 12px;
+    }
+
+    .plant-catalog-section .catalog-database-note {
+        font-size: 9px;
+    }
+
+    .plant-catalog-section .catalog-pagination {
+        align-self: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 390px) {
+    .plant-catalog-section .catalog-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 200px;
+    }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động của người dùng */
+@media (prefers-reduced-motion: reduce) {
+    .plant-catalog-section *,
+    .plant-catalog-intro * {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* === Đồng bộ Banner toàn khung & Thiết kế lại Thanh lọc nhóm cây === */
+
+/* Đồng bộ kiểu chữ tiêu đề với trang Tra cứu theo bệnh */
+.plant-catalog-intro {
+    background: #173524;
+    border-bottom: 0;
+}
+
+.plant-catalog-intro::before {
+    inset: 0;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(12, 34, 21, .56) 0%, rgba(12, 34, 21, .30) 55%, rgba(12, 34, 21, .16) 100%), url('/images/anh_duoc_lieu.jpg') center center/cover no-repeat;
+}
+
+.plant-catalog-intro h1,
+.plant-catalog-intro h1 em {
+    font-size: clamp(30px, 3.8vw, 42px);
+    font-weight: 700;
+    font-style: normal;
+    line-height: 1.16;
+    letter-spacing: -.015em;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .4);
+}
+
+/* Thiết kế lại thanh lọc nhóm cây bên trái */
+.plant-catalog-section .catalog-layout {
+    grid-template-columns: 256px minmax(0, 1fr);
+    gap: 28px;
+}
+
+.plant-catalog-section .filter-panel {
+    position: sticky;
+    top: 92px;
+    padding: 18px 16px;
+    border: 1px solid #e1eae0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(24, 62, 50, .06);
+}
+
+.plant-catalog-section .filter-head {
+    margin: 0 0 14px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf2eb;
+}
+
+.plant-catalog-section .filter-head-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.plant-catalog-section .filter-head-title h3 {
+    margin: 0;
+    color: #16402b;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+}
+
+.plant-catalog-section .filter-head-title small {
+    display: block;
+    margin-top: 2px;
+    color: #728477;
+    font-size: 11.5px;
+    font-weight: 500;
+}
+
+.plant-catalog-section .filter-head .filter-title-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #e7f4e4, #f3f9f0);
+    border: 1px solid #d5e8d1;
+    color: #19733b;
+}
+
+.plant-catalog-section .filter-head .filter-title-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Danh sách nút lọc nhóm cây kèm huy hiệu số lượng */
+.plant-catalog-section .filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.plant-catalog-section .filter-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin: 0;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    background: transparent;
+    color: #274232;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+.plant-catalog-section .filter-link .filter-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 8px;
+    background: #eef6ec;
+    color: #1e6d3d;
+    transition: background-color .16s ease, color .16s ease;
+}
+
+.plant-catalog-section .filter-link .filter-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.plant-catalog-section .filter-link .filter-name {
+    flex: 1;
+    color: #264131;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* Huy hiệu đếm số lượng cây trong từng nhóm */
+.plant-catalog-section .filter-link .filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #f0f5ee;
+    color: #4f6b58;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.plant-catalog-section .filter-link:hover {
+    border-color: #d2e4d0;
+    background: #f3f9f1;
+    transform: translateX(2px);
+}
+
+.plant-catalog-section .filter-link:hover .filter-icon {
+    background: #dff0dc;
+    color: #145c30;
+}
+
+.plant-catalog-section .filter-link:hover .filter-name {
+    color: #15472b;
+}
+
+.plant-catalog-section .filter-link:hover .filter-count {
+    background: #dff0dc;
+    color: #185a31;
+}
+
+/* Trạng thái nhóm cây đang được chọn lọc (nền xanh đậm chữ trắng) */
+.plant-catalog-section .filter-link.active {
+    border-color: #19733b;
+    background: #19733b;
+    box-shadow: 0 6px 16px rgba(25, 115, 59, .22);
+    transform: none;
+}
+
+.plant-catalog-section .filter-link.active .filter-icon {
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+}
+
+.plant-catalog-section .filter-link.active .filter-name {
+    color: #fff;
+    font-weight: 700;
+}
+
+.plant-catalog-section .filter-link.active .filter-count {
+    background: rgba(255, 255, 255, .22);
+    color: #fff;
+}
+
+/* Nút đặt lại bộ lọc về trạng thái mặc định */
+.plant-catalog-section .filter-reset {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border: 1px dashed #c8dbc6;
+    border-radius: 9px;
+    color: #276a3f;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: background-color .16s ease, border-color .16s ease;
+}
+
+.plant-catalog-section .filter-reset:hover {
+    border-style: solid;
+    border-color: #19733b;
+    background: #eef6ec;
+    color: #14572d;
+}
+
+/* Responsive cho thanh lọc nhóm cây thiết kế mới (<= 800px) */
+@media (max-width: 800px) {
+    .plant-catalog-section .filter-panel {
+        position: static;
+        padding: 14px 16px;
+    }
+
+    .plant-catalog-section .filter-head {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+    }
+
+    .plant-catalog-section .filter-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link {
+        display: inline-flex;
+        min-height: 38px;
+        padding: 6px 12px;
+        border: 1px solid #dce8da;
+        border-radius: 999px;
+        transform: none;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link .filter-icon {
+        display: none;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link .filter-name,
+    .plant-catalog-section .filter-panel .filter-link .filter-count {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 800px) {
+    .plant-catalog-section .catalog-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+}

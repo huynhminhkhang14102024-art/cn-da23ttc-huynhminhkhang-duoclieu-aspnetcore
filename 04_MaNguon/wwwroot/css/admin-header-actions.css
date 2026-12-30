@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Các nút hành động thanh đầu trang Quản trị (Admin Header Actions)
+   Mục đích: Định dạng nút quay lại, trạng thái trực tuyến, ảnh đại diện
+             quản trị viên và nút đăng xuất trên thanh topbar khu vực Admin.
+   ========================================================================== */
+
+/* === Nút quay lại (Back button) === */
+
+/* Nút quay lại trang trước với tông xanh dược liệu nhẹ */
+.admin-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid #d2e2d1;
+    border-radius: 8px;
+    background: #f6faf4;
+    color: #1c5f36;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+/* Hiệu ứng khi di chuột vào nút quay lại */
+.admin-back-btn:hover {
+    background: #19733b;
+    border-color: #19733b;
+    color: #fff;
+}
+
+/* === Cụm thao tác bên phải thanh Topbar === */
+
+/* Khung chứa các thành phần trạng thái, avatar và nút đăng xuất */
+.admin-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Nhãn hiển thị trạng thái trực tuyến (Online) dạng viên thuốc */
+.admin-online {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #eef7ef;
+    color: #286e40;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Chấm tròn xanh phát sáng nhẹ biểu thị hệ thống đang hoạt động */
+.admin-online i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+    background: #3aa356;
+    box-shadow: 0 0 0 3px rgba(58, 163, 86, 0.18);
+}
+
+/* === Ảnh đại diện & Nút đăng xuất quản trị === */
+
+/* Biểu tượng chữ viết tắt đại diện tài khoản quản trị trên topbar */
+.admin-top-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border: 1.5px solid #cfe3d1;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2d7a4a, #17442d);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* Nút đăng xuất tông đỏ nhạt cảnh báo thao tác thoát phiên */
+.admin-top-actions .admin-logout,
+.admin-dashboard-page .admin-top-actions .admin-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid #ebbcbc;
+    border-radius: 8px;
+    background: #fff6f6;
+    color: #b03232;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* Hiệu ứng đảo nền sang đỏ đậm khi di chuột vào nút đăng xuất */
+.admin-top-actions .admin-logout:hover,
+.admin-dashboard-page .admin-top-actions .admin-logout:hover {
+    border-color: #be3232;
+    background: #be3232;
+    color: #fff;
+}

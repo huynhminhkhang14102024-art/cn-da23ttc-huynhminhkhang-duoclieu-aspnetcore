@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Chân trang chủ đề thảo mộc (Botanical Footer)
+   Mục đích: Định dạng bố cục chân trang màu xanh lá đậm kèm họa tiết lá thảo mộc
+             hai bên, thông tin thương hiệu, các cột liên kết, mạng xã hội
+             và thanh bản quyền cuối trang.
+   ========================================================================== */
+
+/* === Khung chính & Họa tiết trang trí chân trang === */
+
+/* Nền gradient xanh dược liệu đậm của toàn bộ khối footer */
+.botanical-footer {
+    position: relative;
+    overflow: hidden;
+    padding: 0 !important;
+    background: linear-gradient(180deg, #185c36 0%, #104b2c 100%);
+    color: #f4f8f2;
+}
+
+/* Họa tiết cành lá trang trí đối xứng hai bên góc dưới chân trang */
+.botanical-footer:before,
+.botanical-footer:after {
+    position: absolute;
+    bottom: 22px;
+    width: 104px;
+    height: 110px;
+    content: "";
+    opacity: .38;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 30% 20%, #b5d08b 0 2px, transparent 3px), radial-gradient(ellipse at 50% 34%, #b5d08b 0 2px, transparent 3px), radial-gradient(ellipse at 25% 48%, #b5d08b 0 2px, transparent 3px), linear-gradient(124deg, transparent 49%, #b5d08b 50% 51%, transparent 52%);
+    background-size: 35px 36px, 38px 37px, 34px 34px, 100% 100%;
+    background-repeat: repeat-y, no-repeat, no-repeat, no-repeat;
+}
+
+/* Họa tiết lá bên trái xoay nghiêng nhẹ */
+.botanical-footer:before {
+    left: 8px;
+    transform: rotate(-18deg);
+}
+
+/* Họa tiết lá bên phải lật ngang đối xứng */
+.botanical-footer:after {
+    right: 8px;
+    transform: scaleX(-1) rotate(-18deg);
+}
+
+/* === Lưới nội dung chính & Cột thương hiệu === */
+
+/* Lưới 5 cột cho nội dung chính trong chân trang */
+.botanical-footer-main {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.28fr 1.2fr 1fr .85fr 1.12fr;
+    gap: 22px;
+    align-items: start;
+    width: min(1260px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 24px 12px 19px 120px;
+}
+
+/* Cột giới thiệu thương hiệu có đường kẻ phân cách bên phải */
+.botanical-footer-brand {
+    padding-right: 14px;
+    border-right: 1px solid #ffffff3b;
+}
+
+/* Hàng logo và tên thương hiệu trong chân trang */
+.botanical-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #fff;
+}
+
+/* Ảnh logo tròn nền xanh nhạt */
+.botanical-brand img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #e8f4e3;
+}
+
+/* Nhóm chữ tên chính và khẩu hiệu nhỏ bên cạnh logo */
+.botanical-brand span {
+    display: grid;
+    gap: 2px;
+}
+
+/* Tên thương hiệu chính dùng font serif */
+.botanical-brand strong {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    letter-spacing: -.02em;
+}
+
+/* Dòng phụ đề nhỏ dưới tên thương hiệu */
+.botanical-brand small {
+    color: #c4d9c8;
+    font-size: 8px;
+}
+
+/* Đoạn mô tả ngắn về hệ thống căn thẳng theo chữ thương hiệu */
+.botanical-footer-brand p {
+    margin: 8px 0 0 51px;
+    color: #d0dfd2;
+    font-size: 9px;
+    line-height: 1.55;
+}
+
+/* === Các cột liên kết & Thông tin liên hệ === */
+
+/* Bố cục dọc cho mỗi cột liên kết trong chân trang */
+.botanical-footer-column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Tiêu đề từng cột liên kết */
+.botanical-footer-column > strong {
+    margin-bottom: 2px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Kiểu chữ các liên kết và dòng thông tin trong cột */
+.botanical-footer-column > a,
+.botanical-footer-column > span {
+    color: #d5e2d7;
+    font-size: 8px;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+/* Dấu chấm tròn nhỏ trước mỗi liên kết */
+.botanical-footer-column > a:before {
+    content: "• ";
+    color: #a7c7a6;
+}
+
+/* Hiệu ứng sáng chữ và gạch chân khi di chuột vào liên kết */
+.botanical-footer-column > a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Giữ các dòng thông tin liên hệ trên cùng một hàng */
+.botanical-contact > span {
+    white-space: nowrap;
+}
+
+/* === Cột mạng xã hội === */
+
+/* Căn giữa tiêu đề và biểu tượng mạng xã hội */
+.botanical-social-column {
+    text-align: center;
+}
+
+/* Hàng chứa các nút biểu tượng mạng xã hội */
+.botanical-socials {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* Biểu tượng tròn cho từng kênh mạng xã hội */
+.botanical-socials span {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border: 1px solid #b5d7bd;
+    border-radius: 50%;
+    background: #267248;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* Điều chỉnh cỡ chữ riêng cho biểu tượng mạng xã hội thứ 2 */
+.botanical-socials span:nth-child(2) {
+    font-size: 8px;
+}
+
+/* Điều chỉnh cỡ chữ riêng cho biểu tượng mạng xã hội thứ 3 */
+.botanical-socials span:nth-child(3) {
+    font-size: 7px;
+}
+
+/* === Thanh bản quyền cuối trang === */
+
+/* Thanh ngang màu xanh đậm nhất hiển thị bản quyền dưới cùng */
+.botanical-footer-bottom {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 27px;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 5px 16px;
+    border-top: 1px solid #ffffff28;
+    background: #0d4227;
+    color: #d1dfd4;
+    font-size: 8px;
+    text-align: center;
+}
+
+/* === Giao diện đáp ứng (Responsive) === */
+
+/* Màn hình máy tính bảng (<= 850px): chuyển sang lưới 3 cột */
+@media (max-width: 850px) {
+    .botanical-footer-main {
+        grid-template-columns: 1.2fr 1fr 1fr;
+        padding-left: 72px;
+    }
+
+    .botanical-footer-brand {
+        grid-row: span 2;
+    }
+
+    .botanical-social-column {
+        text-align: left;
+    }
+
+    .botanical-socials {
+        justify-content: flex-start;
+    }
+}
+
+/* Màn hình điện thoại (<= 560px): chuyển sang lưới 2 cột và thu nhỏ họa tiết lá */
+@media (max-width: 560px) {
+    .botanical-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 14px;
+        width: calc(100% - 28px);
+        padding: 22px 8px 18px 40px;
+    }
+
+    .botanical-footer-brand {
+        grid-column: 1/-1;
+        grid-row: auto;
+        padding: 0 0 12px;
+        border-right: 0;
+        border-bottom: 1px solid #ffffff3b;
+    }
+
+    .botanical-footer-brand p {
+        margin-left: 51px;
+    }
+
+    .botanical-footer-column > strong {
+        font-size: 11px;
+    }
+
+    .botanical-footer-column > a,
+    .botanical-footer-column > span {
+        font-size: 9px;
+    }
+
+    .botanical-contact > span {
+        white-space: normal;
+    }
+
+    .botanical-footer:before,
+    .botanical-footer:after {
+        width: 55px;
+        opacity: .22;
+    }
+
+    .botanical-footer:before {
+        left: -18px;
+    }
+
+    .botanical-footer:after {
+        right: -18px;
+    }
+
+    .botanical-footer-bottom {
+        flex-direction: column;
+        gap: 3px;
+        font-size: 8px;
+    }
+}

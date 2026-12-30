@@ -1,0 +1,592 @@
+/* ==========================================================================
+   Tinh chỉnh giao diện Danh mục Cây dược liệu (Plant Catalog Polish)
+   Mục đích: Nâng cấp banner giới thiệu danh mục, thanh bộ lọc cố định bên trái,
+             thanh công cụ tìm kiếm, lưới thẻ cây 3 cột, phân trang, hiệu ứng
+             xuất hiện mượt (keyframes) và bố cục responsive theo màn hình.
+   ========================================================================== */
+
+/* === Phần đầu trang danh mục (Catalog Intro Banner) === */
+
+/* Nền gradient sáng dịu kèm vòng tròn trang trí góc phải */
+.plant-catalog-intro {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #f3f6ee 0%, #f8f8f1 54%, #e8f0e4 100%);
+    padding: 36px 0 42px;
+}
+
+/* Vòng tròn đồng tâm trang trí nhẹ ở góc dưới phải */
+.plant-catalog-intro::after {
+    position: absolute;
+    right: 4%;
+    bottom: -56px;
+    width: 210px;
+    height: 210px;
+    border: 1px solid rgba(81, 132, 88, .12);
+    border-radius: 50%;
+    content: "";
+    box-shadow: 0 0 0 24px rgba(81, 132, 88, .035), 0 0 0 48px rgba(81, 132, 88, .025);
+    pointer-events: none;
+}
+
+.plant-catalog-intro > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.plant-catalog-intro .breadcrumbs {
+    margin-bottom: 25px;
+}
+
+/* Nhãn nhỏ phía trên tiêu đề chính */
+.plant-catalog-intro .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #367149;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+}
+
+.plant-catalog-intro .eyebrow::before {
+    width: 18px;
+    height: 1px;
+    background: #74a77a;
+    content: "";
+}
+
+/* Tiêu đề H1 linh hoạt kích thước theo màn hình */
+.plant-catalog-intro h1 {
+    max-width: 760px;
+    margin: 12px 0 8px;
+    color: #203d2c;
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -.055em;
+}
+
+.plant-catalog-intro h1 em {
+    color: #4b8560;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+}
+
+.plant-catalog-intro p {
+    max-width: 610px;
+    color: #6e7d71;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* === Khu vực danh mục & Bảng lọc bên trái (Filter Sidebar) === */
+
+.plant-catalog-section {
+    padding: 42px 0 76px;
+    background: #fff;
+}
+
+/* Lưới 2 cột: thanh lọc cố định 235px bên trái và danh sách cây bên phải */
+.plant-catalog-section .catalog-layout {
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+/* Bảng lọc dính theo cuộn trang */
+.plant-catalog-section .filter-panel {
+    position: sticky;
+    top: 18px;
+    padding: 20px;
+    border: 1px solid #e6ece3;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(38, 70, 43, .045);
+}
+
+.plant-catalog-section .filter-head {
+    margin-bottom: 16px;
+}
+
+.plant-catalog-section .filter-head h3 {
+    color: #263d2d;
+    font-size: 16px;
+}
+
+.plant-catalog-section .filter-head span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #edf5e9;
+    color: #538657;
+    font-size: 20px;
+}
+
+/* Liên kết từng nhóm cây dược liệu trong bộ lọc */
+.plant-catalog-section .filter-link {
+    min-height: 40px;
+    margin: 4px 0;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #647468;
+    font-size: 12px;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.plant-catalog-section .filter-link:hover {
+    transform: translateX(2px);
+}
+
+.plant-catalog-section .filter-link.active {
+    background: #edf5e9;
+    color: #28633e;
+}
+
+.plant-catalog-section .filter-link span {
+    font-size: 15px;
+}
+
+/* Hộp ghi chú tra cứu dưới danh sách lọc */
+.plant-catalog-section .filter-note {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #e4efdf;
+    background: linear-gradient(135deg, #f0f7ec, #f8faf5);
+}
+
+.plant-catalog-section .filter-note > span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #fff;
+    color: #5a925d;
+    font-size: 21px;
+}
+
+.plant-catalog-section .filter-note h4 {
+    margin: 10px 0 5px;
+    color: #365b3d;
+    font-size: 13px;
+}
+
+.plant-catalog-section .filter-note p {
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+/* === Thanh công cụ & Ô tìm kiếm gọn === */
+
+.plant-catalog-section .catalog-toolbar {
+    margin-bottom: 22px;
+    align-items: center;
+}
+
+.plant-catalog-section .catalog-toolbar h2 {
+    color: #263e2e;
+    font-size: 22px;
+    letter-spacing: -.04em;
+}
+
+.plant-catalog-section .catalog-toolbar p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #829084;
+}
+
+.plant-catalog-section .catalog-toolbar p strong {
+    color: #3f7950;
+}
+
+/* Ô tìm kiếm dược liệu bo góc mềm kèm hiệu ứng vòng sáng khi focus */
+.plant-catalog-section .compact-search {
+    min-width: min(280px, 45%);
+    height: 44px;
+    border-color: #e0e9dd;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(36, 77, 47, .04);
+}
+
+.plant-catalog-section .compact-search:focus-within {
+    border-color: #8fb394;
+    box-shadow: 0 0 0 3px rgba(87, 145, 91, .12);
+}
+
+.plant-catalog-section .compact-search input {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.plant-catalog-section .compact-search button {
+    width: 45px;
+    background: #edf5e9;
+    color: #367249;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+}
+
+.plant-catalog-section .compact-search button:hover {
+    background: #39774b;
+    color: #fff;
+}
+
+/* === Lưới thẻ cây dược liệu & Phân trang === */
+
+.plant-catalog-section .catalog-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Thẻ từng cây thuốc với hiệu ứng nâng nhẹ khi di chuột */
+.plant-catalog-section .catalog-cards .plant-card {
+    border-color: #e7ece4;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(37, 71, 44, .045);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.plant-catalog-section .catalog-cards .plant-card:hover {
+    transform: translateY(-4px);
+    border-color: #d6e4d3;
+    box-shadow: 0 14px 28px rgba(37, 71, 44, .12);
+}
+
+.plant-catalog-section .catalog-cards .plant-card-image {
+    height: 205px;
+    background: #edf2e8;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-image img {
+    transition: transform .45s ease;
+}
+
+/* Nút mũi tên tròn góc trên phải thẻ xoay 45 độ khi hover */
+.plant-catalog-section .catalog-cards .plant-card-arrow {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    color: #326344;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    transition: transform .18s ease, background .18s ease, color .18s ease;
+}
+
+.plant-catalog-section .catalog-cards .plant-card:hover .plant-card-arrow {
+    transform: rotate(45deg);
+    background: #39774b;
+    color: #fff;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-body {
+    padding: 17px 18px 15px;
+}
+
+.plant-catalog-section .catalog-cards .pill-tag {
+    padding: 6px 10px;
+    background: #eff5eb;
+    color: #577b5d;
+    font-size: 10px;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-body h3 {
+    margin: 11px 0 3px;
+    color: #253b2d;
+    font-size: 19px;
+    letter-spacing: -.035em;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-body h3 a {
+    transition: color .18s ease;
+}
+
+.plant-catalog-section .catalog-cards .plant-card-body h3 a:hover {
+    color: #418150;
+}
+
+.plant-catalog-section .catalog-cards .scientific {
+    min-height: 18px;
+    margin: 0 0 15px;
+    color: #87958a;
+    font-size: 11px;
+}
+
+/* Chân thẻ chứa bộ phận dùng và nút mũi tên xem chi tiết */
+.plant-catalog-section .catalog-cards .card-footer {
+    padding-top: 11px;
+    color: #728276;
+    font-size: 11px;
+}
+
+.plant-catalog-section .catalog-cards .card-footer a {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #eef5e9;
+    color: #38734b;
+    font-size: 17px;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+
+.plant-catalog-section .catalog-cards .card-footer a:hover {
+    transform: translateX(2px);
+    background: #39774b;
+    color: #fff;
+}
+
+/* Trạng thái không tìm thấy cây thuốc */
+.plant-catalog-section .empty-state {
+    border: 1px solid #e8eee5;
+    background: #f8faf6;
+}
+
+/* Thanh phân trang danh mục */
+.plant-catalog-section .pagination a {
+    border-radius: 10px;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.plant-catalog-section .pagination a:hover {
+    border-color: #39774b;
+    color: #39774b;
+}
+
+.plant-catalog-section .pagination a.active {
+    background: #39774b;
+    border-color: #39774b;
+}
+
+/* === Giao diện đáp ứng (Responsive) === */
+
+@media (max-width: 1050px) {
+    .plant-catalog-section .catalog-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .plant-catalog-section .catalog-cards {
+        gap: 15px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 175px;
+    }
+}
+
+/* Màn hình <= 800px: chuyển bảng lọc sang dạng thẻ ngang phía trên */
+@media (max-width: 800px) {
+    .plant-catalog-section .catalog-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .plant-catalog-section .filter-panel {
+        position: static;
+        display: block;
+        padding: 13px 15px;
+    }
+
+    .plant-catalog-section .filter-head {
+        margin: 0 0 8px;
+    }
+
+    .plant-catalog-section .filter-head span,
+    .plant-catalog-section .filter-note {
+        display: none;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link {
+        display: inline-flex;
+        width: auto;
+        min-height: 36px;
+        margin: 3px 4px 3px 0;
+        padding: 8px 12px;
+        border: 1px solid #e8eee5;
+        border-radius: 999px;
+    }
+
+    .plant-catalog-section .filter-panel .filter-link span {
+        display: none;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 190px;
+    }
+}
+
+/* Màn hình điện thoại (<= 600px): lưới 2 cột thẻ cây gọn gàng */
+@media (max-width: 600px) {
+    .plant-catalog-intro {
+        padding: 27px 0 32px;
+    }
+
+    .plant-catalog-intro .breadcrumbs {
+        margin-bottom: 18px;
+    }
+
+    .plant-catalog-intro h1 {
+        font-size: 35px;
+    }
+
+    .plant-catalog-intro p {
+        font-size: 13px;
+    }
+
+    .plant-catalog-section {
+        padding: 26px 0 55px;
+    }
+
+    .plant-catalog-section .catalog-toolbar {
+        display: grid;
+        gap: 14px;
+    }
+
+    .plant-catalog-section .catalog-toolbar .compact-search {
+        min-width: 0;
+        width: 100%;
+        margin: 0;
+    }
+
+    .plant-catalog-section .catalog-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 145px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-body {
+        padding: 13px 12px 12px;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-body h3 {
+        font-size: 16px;
+    }
+
+    .plant-catalog-section .catalog-cards .scientific {
+        font-size: 10px;
+    }
+
+    .plant-catalog-section .catalog-cards .card-footer {
+        font-size: 10px;
+    }
+
+    .plant-catalog-section .filter-panel {
+        white-space: normal;
+    }
+
+    .plant-catalog-intro::after {
+        right: -85px;
+    }
+}
+
+/* Màn hình rất nhỏ (<= 390px): 1 thẻ trên mỗi hàng */
+@media (max-width: 390px) {
+    .plant-catalog-section .catalog-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image {
+        height: 220px;
+    }
+}
+
+/* === Hiệu ứng xuất hiện mượt (Animations & Accessibility) === */
+
+/* Các phần tử phần đầu trang trồi lên tuần tự theo độ trễ */
+.plant-catalog-intro .breadcrumbs,
+.plant-catalog-intro .eyebrow,
+.plant-catalog-intro h1,
+.plant-catalog-intro p {
+    animation: catalog-fade-up .55s both ease-out;
+}
+
+.plant-catalog-intro .eyebrow {
+    animation-delay: .06s;
+}
+
+.plant-catalog-intro h1 {
+    animation-delay: .12s;
+}
+
+.plant-catalog-intro p {
+    animation-delay: .18s;
+}
+
+.plant-catalog-section .filter-panel,
+.plant-catalog-section .catalog-toolbar {
+    animation: catalog-fade-up .55s .08s both ease-out;
+}
+
+/* Từng thẻ cây xuất hiện so le theo cột (3 thẻ/hàng) */
+.plant-catalog-section .catalog-cards .plant-card {
+    animation: catalog-card-in .55s both cubic-bezier(.2, .7, .25, 1);
+}
+
+.plant-catalog-section .catalog-cards .plant-card:nth-child(3n+2) {
+    animation-delay: .08s;
+}
+
+.plant-catalog-section .catalog-cards .plant-card:nth-child(3n) {
+    animation-delay: .16s;
+}
+
+/* Phóng nhẹ hình ảnh dược liệu khi di chuột vào thẻ */
+.plant-catalog-section .catalog-cards .plant-card-image img {
+    will-change: transform;
+}
+
+.plant-catalog-section .catalog-cards .plant-card:hover .plant-card-image img {
+    transform: scale(1.055);
+}
+
+/* Viền focus rõ ràng cho người dùng bàn phím */
+.plant-catalog-section .filter-link:focus-visible,
+.plant-catalog-section .pagination a:focus-visible,
+.plant-catalog-section .catalog-cards a:focus-visible {
+    outline: 3px solid rgba(71, 133, 81, .32);
+    outline-offset: 3px;
+}
+
+/* Keyframes trượt lên kèm hiện rõ cho tiêu đề & thanh công cụ */
+@keyframes catalog-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyframes xuất hiện nhẹ kèm phóng tỷ lệ cho thẻ cây */
+@keyframes catalog-card-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Tôn trọng tùy chọn giảm chuyển động của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+    .plant-catalog-section *,
+    .plant-catalog-intro * {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .plant-catalog-section .catalog-cards .plant-card-image img {
+        will-change: auto;
+    }
+}

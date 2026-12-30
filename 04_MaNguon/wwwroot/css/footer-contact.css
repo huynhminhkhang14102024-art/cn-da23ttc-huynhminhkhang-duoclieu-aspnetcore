@@ -1,0 +1,521 @@
+/* ==========================================================================
+   Tinh chỉnh chân trang & Cột liên hệ (Footer Contact)
+   Mục đích: Nâng cấp bố cục chân trang sang 4 cột hiện đại, thêm hiệu ứng
+             gạch chân mượt khi di chuột, định dạng nút tìm kiếm chân trang,
+             thẻ liên hệ và tinh chỉnh kích thước chữ theo từng kích cỡ màn hình.
+   ========================================================================== */
+
+/* === Bố cục lưới 4 cột & Thương hiệu chân trang === */
+
+/* Chuyển lưới chân trang sang 4 cột cân đối hơn và tăng khoảng đệm */
+.botanical-footer-main {
+    grid-template-columns: 1.2fr .9fr 1fr 1.45fr;
+    gap: 34px;
+    padding: 34px 20px 30px 42px;
+}
+
+/* Bỏ đường kẻ dọc bên phải cột thương hiệu */
+.botanical-footer-brand {
+    border: 0;
+}
+
+/* Tăng kích thước logo và tên thương hiệu */
+.botanical-brand img {
+    width: 50px;
+    height: 50px;
+}
+
+.botanical-brand strong {
+    font-size: 21px;
+}
+
+.botanical-brand small {
+    font-size: 9px;
+}
+
+/* Đoạn giới thiệu thương hiệu mở rộng kích thước chữ dễ đọc hơn */
+.botanical-footer-brand p {
+    max-width: 330px;
+    margin: 12px 0 16px;
+    color: #d5e2d7;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* === Các cột liên kết & Hiệu ứng gạch chân mượt === */
+
+/* Tăng khoảng cách giữa các liên kết trong cột */
+.botanical-footer-column {
+    gap: 12px;
+}
+
+.botanical-footer-column > strong {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.botanical-footer-column > a {
+    position: relative;
+    width: fit-content;
+    padding-bottom: 2px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Ẩn dấu chấm đầu dòng mặc định của footer.css */
+.botanical-footer-column > a:before {
+    content: none;
+}
+
+/* Thanh gạch chân giả thu gọn bằng scaleX(0) sẵn sàng trượt ra từ bên trái */
+.botanical-footer-column > a:after,
+.footer-search-link:after,
+.footer-contact-card > a:after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .18s ease;
+}
+
+/* Hiển thị thanh gạch chân trượt mượt khi hover hoặc focus bằng bàn phím */
+.botanical-footer-column > a:hover:after,
+.botanical-footer-column > a:focus-visible:after,
+.footer-search-link:hover:after,
+.footer-search-link:focus-visible:after,
+.footer-contact-card > a:hover:after,
+.footer-contact-card > a:focus-visible:after {
+    transform: scaleX(1);
+}
+
+/* === Nút tìm kiếm nhanh & Khối thông tin liên hệ === */
+
+/* Liên kết tìm kiếm dược liệu nổi bật viền trắng mờ */
+.footer-search-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    padding: 9px 14px;
+    border: 1px solid #ffffff59;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.footer-search-link span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* Khối thẻ liên hệ ban đầu (có viền và nền trong suốt nhẹ) */
+.footer-contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 21px 24px;
+    border: 1px solid #ffffff3d;
+    border-radius: 15px;
+    background: #ffffff08;
+}
+
+.footer-contact-card > strong {
+    color: #fff;
+    font-size: 18px;
+}
+
+.footer-contact-caption {
+    margin-top: -7px;
+    color: #d5e2d7;
+    font-size: 13px;
+}
+
+/* Từng dòng liên kết liên hệ (email, điện thoại, địa chỉ) */
+.footer-contact-card > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: 2px;
+    color: #e3ece4;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.footer-contact-card > a > span {
+    width: 18px;
+    color: #bbd1bd;
+    font-size: 17px;
+    text-align: center;
+}
+
+/* === Thanh bản quyền dưới cùng === */
+
+/* Căn hai bên giữa thông tin bản quyền và liên kết phụ */
+.botanical-footer-bottom {
+    min-height: 44px;
+    justify-content: space-between;
+    padding: 8px max(24px, calc((100% - 1260px)/2));
+    font-size: 12px;
+}
+
+.botanical-footer-bottom > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.botanical-footer-bottom > a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* === Responsive đợt 1 (máy tính bảng, điện thoại & giảm chuyển động) === */
+
+@media (max-width: 850px) {
+    .botanical-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        padding: 30px 24px;
+    }
+
+    .botanical-footer-brand {
+        grid-row: auto;
+    }
+
+    .footer-contact-card {
+        grid-column: 1/-1;
+    }
+
+    .botanical-footer-column {
+        gap: 9px;
+    }
+
+    .botanical-footer-bottom {
+        padding: 10px 24px;
+    }
+}
+
+@media (max-width: 560px) {
+    .botanical-footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 18px;
+        width: calc(100% - 20px);
+        padding: 24px 12px;
+    }
+
+    .botanical-footer-brand {
+        grid-column: 1/-1;
+        padding: 0 0 18px;
+        border-bottom: 1px solid #ffffff3b;
+    }
+
+    .botanical-brand strong {
+        font-size: 18px;
+    }
+
+    .botanical-footer-brand p {
+        font-size: 12px;
+    }
+
+    .botanical-footer-column > strong {
+        font-size: 14px;
+    }
+
+    .botanical-footer-column > a {
+        font-size: 11px;
+    }
+
+    .footer-contact-card {
+        grid-column: 1/-1;
+        padding: 18px;
+    }
+
+    .footer-contact-card > a {
+        font-size: 12px;
+    }
+
+    .botanical-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 20px;
+    }
+
+    .botanical-footer-bottom > a {
+        font-size: 12px;
+    }
+}
+
+/* Tắt hiệu ứng chuyển động gạch chân nếu người dùng bật chế độ giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    .botanical-footer-column > a:after,
+    .footer-search-link:after,
+    .footer-contact-card > a:after {
+        transition: none;
+    }
+}
+
+/* === Tinh chỉnh phông chữ & Tỷ lệ cỡ chữ chân trang === */
+
+/* Áp dụng font DM Sans và điều chỉnh chiều cao dòng cho toàn bộ chân trang */
+.botanical-footer {
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.botanical-brand strong {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.botanical-brand small {
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.botanical-footer-brand p {
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.botanical-footer-column > strong {
+    font-size: 16px;
+    line-height: 1.35;
+}
+
+.botanical-footer-column > a {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer-search-link {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.footer-contact-card {
+    gap: 13px;
+}
+
+.footer-contact-card > strong {
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.footer-contact-caption {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer-contact-card > a {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.botanical-footer-bottom {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.botanical-footer-bottom > a {
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Điều chỉnh cỡ chữ chân trang trên điện thoại nhỏ */
+@media (max-width: 560px) {
+    .botanical-brand strong {
+        font-size: 19px;
+    }
+
+    .botanical-brand small {
+        font-size: 10px;
+    }
+
+    .botanical-footer-brand p {
+        font-size: 13px;
+    }
+
+    .botanical-footer-column > strong {
+        font-size: 14px;
+    }
+
+    .botanical-footer-column > a,
+    .footer-search-link,
+    .footer-contact-card > a,
+    .footer-contact-caption {
+        font-size: 12px;
+    }
+
+    .footer-contact-card > strong {
+        font-size: 16px;
+    }
+
+    .botanical-footer-bottom,
+    .botanical-footer-bottom > a {
+        font-size: 12px;
+    }
+}
+
+/* Thu gọn mật độ chân trang trên màn hình desktop (>= 851px) cho gọn gàng */
+@media (min-width: 851px) {
+    .botanical-footer-main {
+        grid-template-columns: 1.25fr .95fr 1fr 1.38fr;
+        gap: 24px;
+        padding: 22px 20px 20px 42px;
+    }
+
+    .botanical-brand img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .botanical-brand strong {
+        font-size: 19px;
+    }
+
+    .botanical-brand small {
+        font-size: 9px;
+    }
+
+    .botanical-footer-brand p {
+        margin: 10px 0 13px;
+        font-size: 12px;
+        line-height: 1.55;
+    }
+
+    .footer-search-link {
+        padding: 7px 11px;
+        font-size: 12px;
+    }
+
+    .botanical-footer-column {
+        gap: 8px;
+    }
+
+    .botanical-footer-column > strong {
+        margin-bottom: 3px;
+        font-size: 14px;
+    }
+
+    .botanical-footer-column > a {
+        font-size: 12px;
+        line-height: 1.45;
+    }
+
+    .footer-contact-card {
+        gap: 8px;
+        padding: 16px 18px;
+        border-radius: 12px;
+    }
+
+    .footer-contact-card > strong {
+        font-size: 16px;
+    }
+
+    .footer-contact-caption {
+        font-size: 12px;
+    }
+
+    .footer-contact-card > a {
+        gap: 9px;
+        font-size: 12px;
+    }
+
+    .botanical-footer-bottom {
+        min-height: 36px;
+        padding: 6px max(24px, calc((100% - 1260px)/2));
+        font-size: 11px;
+    }
+
+    .botanical-footer-bottom > a {
+        font-size: 12px;
+    }
+}
+
+/* === Đồng bộ cột Liên hệ dạng phẳng (không khung) với cột Tra cứu & Tài liệu === */
+
+/* Cột Liên hệ phẳng không viền đồng bộ với cột Tra cứu & Tài liệu kèm gạch chân gọn khi di chuột */
+.footer-contact-card {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    gap: 8px !important;
+}
+
+.footer-contact-card > strong {
+    margin-bottom: 3px;
+    color: #fff;
+    font-size: 14px !important;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.footer-contact-card > a {
+    gap: 8px !important;
+    color: #d5e2d7;
+    font-size: 12px !important;
+    line-height: 1.45;
+    text-decoration: none !important;
+}
+
+/* Căn giữa biểu tượng SVG/icon cạnh các thông tin liên hệ */
+.footer-contact-card > a > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    color: #b8d4ba;
+}
+
+/* Khi di chuột hoặc focus giữ màu trắng sáng, chỉ hiển thị thanh gạch chân giả */
+.botanical-footer-column > a:hover,
+.botanical-footer-column > a:focus-visible,
+.footer-contact-card > a:hover,
+.footer-contact-card > a:focus-visible {
+    color: #fff;
+    text-decoration: none !important;
+}
+
+/* Responsive cho cột liên hệ dạng phẳng trên tablet & mobile */
+@media (max-width: 850px) {
+    .footer-contact-card {
+        gap: 9px !important;
+    }
+
+    .footer-contact-card > strong {
+        font-size: 16px !important;
+    }
+
+    .footer-contact-card > a {
+        font-size: 14px !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .footer-contact-card > strong {
+        font-size: 14px !important;
+    }
+
+    .footer-contact-card > a {
+        font-size: 12px !important;
+    }
+}

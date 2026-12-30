@@ -1,0 +1,216 @@
+@* Layout chính cho khu vực người dùng - gồm thanh điều hướng, nội dung chính, chân trang, nút quay lại nổi và thông báo cookie *@
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Http
+@{
+    var favoriteCount = User.Identity?.IsAuthenticated == true
+        ? (Context.Session.GetInt32("DuocLieu.FavoriteCount") ?? Context.Session.GetInt32("DuocLieu.CartCount") ?? 0)
+        : 0;
+
+    // Xác định controller và action hiện tại để ẩn nút quay lại nổi tại Trang chủ và Danh mục cây
+    var routeController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var routeAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var isHomePage = string.Equals(routeController, "Home", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(routeAction, "Index", StringComparison.OrdinalIgnoreCase);
+    var isCatalogIndex = string.Equals(routeController, "CayDuocLieu", StringComparison.OrdinalIgnoreCase) &&
+        string.Equals(routeAction, "Index", StringComparison.OrdinalIgnoreCase);
+    var hideFloatingBack = isHomePage || isCatalogIndex;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    @* Khai báo siêu dữ liệu trang, mô tả SEO, tiêu đề và biểu tượng tab trình duyệt *@
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Thư viện dược liệu Việt - tìm kiếm, phân loại và khám phá đặc điểm cây dược liệu." />
+    <title>@ViewData["Title"] - Dược Liệu Việt</title>
+    <link rel="icon" href="~/images/favicon.svg" type="image/svg+xml" />
+
+    @* Nạp phông chữ Google Fonts (Be Vietnam Pro và Lora) *@
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+    @* Nạp các tệp CSS giao diện tổng thể và section Styles riêng của từng trang *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/catalogs.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/footer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/footer-contact.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/typography-sync.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/interactions.css" asp-append-version="true" />
+</head>
+<body id="top" class="@(ViewData["BodyClass"])">
+    @* Phần đầu trang (Header) chứa logo, thanh điều hướng chính và thao tác tài khoản *@
+    <header class="site-header">
+        <div class="container nav-inner">
+            @* Logo và tên thương hiệu dẫn về Trang chủ *@
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Dược Liệu Việt - Trang chủ">
+                <img class="brand-logo" src="~/images/logo-duoc-lieu.svg" alt="Tra cứu dược liệu" />
+                <span>Dược Liệu Việt</span>
+            </a>
+
+            @* Thanh điều hướng chính (bao gồm menu thả xuống Tra cứu và mục Quản trị nếu là Admin) *@
+            <nav class="main-nav" aria-label="Điều hướng chính">
+                <a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index">Dược liệu</a>
+                <div class="nav-dropdown" data-nav-dropdown>
+                    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Tra cứu <span aria-hidden="true">▾</span></button>
+                    <div class="nav-dropdown-menu" role="menu">
+                        <a asp-area="" asp-controller="TraCuu" asp-action="Benh" role="menuitem">Theo bệnh</a>
+                        <a asp-area="" asp-controller="TraCuu" asp-action="CongDung" role="menuitem">Công dụng</a>
+                        <a asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc" role="menuitem">Bài thuốc &amp; tác dụng phụ</a>
+                        <a asp-area="" asp-controller="TraCuu" asp-action="VungTrong" role="menuitem">Vùng trồng</a>
+                        <a asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh" role="menuitem">Quy trình canh tác</a>
+                    </div>
+                </div>
+                <a asp-area="" asp-controller="Home" asp-action="About">Giới thiệu</a>
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a class="mobile-login" asp-area="" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                }
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Quản trị</a>
+                }
+            </nav>
+
+            @* Cụm thao tác bên phải: Mục yêu thích, Đăng nhập/Đăng xuất và nút mở menu di động *@
+            <div class="nav-actions">
+                <a class="favorite-link" asp-area="" asp-controller="YeuThich" asp-action="Index" aria-label="Mục yêu thích, @favoriteCount cây" aria-current="@(routeController == "YeuThich" ? "page" : null)">
+                    <span aria-hidden="true">♥</span>
+                    <span>Yêu thích</span>
+                    <strong>@favoriteCount</strong>
+                </a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="link-login" asp-area="" asp-controller="Account" asp-action="ChangePassword">Đổi mật khẩu</a>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="btn btn-outline btn-small" type="submit">Đăng xuất</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-dark btn-small" asp-area="" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                }
+                <button class="mobile-toggle" type="button" aria-label="Mở menu" aria-expanded="false" data-menu-toggle>☰</button>
+            </div>
+        </div>
+    </header>
+
+    @* Nội dung chính của trang kèm thanh thông báo tạm (TempData Success / Error) *@
+    <main>
+        @if (TempData["Success"] is string success)
+        {
+            <div class="toast toast-success container" role="status">✓ @success</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="toast toast-error container" role="alert">@error</div>
+        }
+        @RenderBody()
+    </main>
+
+    @* Phần chân trang (Footer) gồm giới thiệu thương hiệu, liên kết tra cứu, canh tác và thông tin liên hệ *@
+    <footer class="site-footer botanical-footer">
+        <div class="botanical-footer-main">
+            @* Cột 1: Thông tin thương hiệu và liên kết nhanh tới trang tra cứu *@
+            <div class="botanical-footer-brand">
+                <a class="botanical-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo-duoc-lieu.svg" alt="" />
+                    <span>
+                        <strong>Thư viện Dược liệu</strong>
+                        <small>Tra cứu &amp; bảo tồn tri thức dược liệu</small>
+                    </span>
+                </a>
+                <p>Tra cứu cây thuốc và tìm hiểu tài liệu về dược liệu Việt Nam.</p>
+                <a class="footer-search-link" asp-area="" asp-controller="CayDuocLieu" asp-action="Index"><span aria-hidden="true">⌕</span>Tra cứu dược liệu</a>
+            </div>
+
+            @* Cột 2: Liên kết các chuyên mục Tra cứu *@
+            <div class="botanical-footer-column">
+                <strong>Tra cứu</strong>
+                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index">Danh mục cây thuốc</a>
+                <a asp-area="" asp-controller="TraCuu" asp-action="Benh">Tra cứu theo bệnh</a>
+                <a asp-area="" asp-controller="TraCuu" asp-action="CongDung">Công dụng dược liệu</a>
+                <a asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">Bài thuốc &amp; tác dụng phụ</a>
+            </div>
+
+            @* Cột 3: Liên kết Canh tác và thông tin hệ thống *@
+            <div class="botanical-footer-column">
+                <strong>Canh tác &amp; thông tin</strong>
+                <a asp-area="" asp-controller="TraCuu" asp-action="VungTrong">Thông tin vùng trồng</a>
+                <a asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh">Quy trình canh tác</a>
+                <a asp-area="" asp-controller="YeuThich" asp-action="Index">Mục yêu thích</a>
+                <a asp-area="" asp-controller="Home" asp-action="About">Giới thiệu</a>
+            </div>
+
+            @* Cột 4: Thẻ thông tin liên hệ (Điện thoại, Email, Địa chỉ bản đồ) *@
+            <div class="footer-contact-card">
+                <strong>Liên hệ</strong>
+                <a href="tel:0869754571">
+                    <span aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 3.18 2 2 0 0 1 4.08 1h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.79a2 2 0 0 1-.45 2.11L8.06 8.94a16 16 0 0 0 6 6l1.32-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.58 2.79.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                    </span>0869754571
+                </a>
+                <a href="mailto:lienhe@duoclieuviet.vn">
+                    <span aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                    </span>lienhe@duoclieuviet.vn
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=V%C4%A9nh%20Kh%C3%A1nh%2C%20Tr%C3%A0%20Vinh%2C%20V%C4%A9nh%20Long" target="_blank" rel="noopener noreferrer">
+                    <span aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </span>Vĩnh Khánh, Trà Vinh, Vĩnh Long
+                </a>
+            </div>
+        </div>
+
+        @* Thanh bản quyền cuối trang và nút cuộn nhanh lên đầu trang *@
+        <div class="botanical-footer-bottom">
+            <span>Thư viện Dược liệu · Dữ liệu tham khảo phục vụ học tập.</span>
+            <a href="#top" aria-label="Về đầu trang">Về đầu trang ↑</a>
+        </div>
+    </footer>
+
+    @* Nút quay lại nổi (chỉ hiển thị ở các trang con, ẩn ở Trang chủ và Danh mục cây) *@
+    @if (!hideFloatingBack)
+    {
+        <button type="button" class="floating-back-btn" data-go-back data-fallback="@Url.Action("Index", "Home", new { area = "" })" aria-label="Quay lại trang trước">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m12 19-7-7 7-7" />
+            </svg>
+            <span>Quay lại</span>
+        </button>
+    }
+
+    @* Hộp thoại thông báo sử dụng Cookie thiết yếu nếu người dùng chưa xác nhận *@
+    @if (Context.Request.Cookies["DuocLieu.CookieNotice"] != "accepted")
+    {
+        <div class="cookie-banner" role="dialog" aria-label="Thông báo cookie">
+            <div>
+                <strong>Cookie giúp website hoạt động tốt hơn</strong>
+                <p>Chúng tôi dùng cookie thiết yếu cho đăng nhập và Session. Nút này chỉ lưu lựa chọn đóng thông báo.</p>
+            </div>
+            <form asp-area="" asp-controller="Preferences" asp-action="AcceptCookies" method="post">
+                <input type="hidden" name="returnUrl" value="@(Context.Request.Path.ToString() + Context.Request.QueryString.ToString())" />
+                <button class="btn btn-dark btn-small" type="submit">Đã hiểu</button>
+            </form>
+        </div>
+    }
+
+    @* Nạp tệp JavaScript dùng chung và section Scripts riêng của từng trang *@
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/interactions.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

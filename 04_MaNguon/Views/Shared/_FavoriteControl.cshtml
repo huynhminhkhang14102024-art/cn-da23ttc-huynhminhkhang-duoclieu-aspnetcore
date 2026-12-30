@@ -1,0 +1,36 @@
+@model FavoriteControlVm
+@{
+    var currentUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+    var wrapperClass = Model.ShowLabel ? "pd-fav-form" : "favorite-form";
+    var controlClass = Model.ShowLabel ? "pd-fav-btn" : "favorite-toggle";
+    var heartClass = Model.ShowLabel ? "pd-fav-heart" : null;
+    var actionLabel = Model.IsSaved ? "Bỏ yêu thích" : "Thêm vào yêu thích";
+    var loginUrl = Url.Content("~/Account/Login") + QueryString.Create("returnUrl", currentUrl);
+}
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <div class="@wrapperClass">
+        <a class="@controlClass" href="@loginUrl"
+           aria-label="Đăng nhập để lưu @Model.PlantName" title="Đăng nhập để lưu yêu thích">
+            <span class="@heartClass" aria-hidden="true">♡</span>
+            @if (Model.ShowLabel)
+            {
+                <span>Đăng nhập để lưu</span>
+            }
+        </a>
+    </div>
+}
+else
+{
+    <form class="@wrapperClass" asp-area="" asp-controller="YeuThich" asp-action="Toggle" asp-route-id="@Model.PlantId" method="post">
+        <input type="hidden" name="returnUrl" value="@currentUrl" />
+        <button class="@controlClass @(Model.IsSaved ? "is-favorite" : "")" type="submit"
+                aria-label="@actionLabel @Model.PlantName" title="@actionLabel">
+            <span class="@heartClass" aria-hidden="true">@(Model.IsSaved ? "♥" : "♡")</span>
+            @if (Model.ShowLabel)
+            {
+                <span>@(Model.IsSaved ? "Đã lưu yêu thích" : actionLabel)</span>
+            }
+        </button>
+    </form>
+}

@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Danh mục tra cứu, yêu thích & tải ảnh cây dược liệu (Catalogs & Favorites)
+   Mục đích: Định dạng thẻ tra cứu 2 cột, danh sách bài thuốc nổi bật,
+             biểu mẫu quản trị bổ sung, khu vực cây yêu thích, nút tim
+             và vùng tải/xem trước hình ảnh dược liệu.
+   ========================================================================== */
+
+/* === Lưới thẻ tra cứu chung === */
+
+/* Lưới 2 cột hiển thị các thẻ tra cứu danh mục */
+.lookup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Thẻ tra cứu nền trắng, bo góc mềm và đổ bóng nhẹ */
+.lookup-card {
+    padding: 24px;
+    border: 1px solid #e6ece4;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 10px 24px #183e3208;
+}
+
+/* Tiêu đề chính trong thẻ tra cứu */
+.lookup-card h2 {
+    font-size: 20px;
+    letter-spacing: -.03em;
+    margin: 15px 0 7px;
+}
+
+/* Nội dung mô tả trong thẻ tra cứu */
+.lookup-card p {
+    font-size: 13px;
+    color: #77877a;
+    line-height: 1.75;
+    margin: 8px 0 0;
+}
+
+/* Dòng phụ đề nhấn mạnh màu xanh lục */
+.lookup-card .lookup-subtitle {
+    font-weight: 700;
+    color: #41644b;
+}
+
+/* === Danh sách bài thuốc trang chủ === */
+
+/* Khối danh sách các bài thuốc xếp dọc */
+.home-remedies {
+    display: grid;
+    gap: 12px;
+}
+
+/* Từng mục bài thuốc có viền sáng và bo góc */
+.home-remedies article {
+    padding: 18px 20px;
+    border: 1px solid #e7ece5;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* Tên bài thuốc */
+.home-remedies h3 {
+    font-size: 15px;
+    margin: 0 0 6px;
+}
+
+/* Mô tả tóm tắt bài thuốc */
+.home-remedies p {
+    font-size: 12px;
+    color: #819083;
+    line-height: 1.7;
+    margin: 0 0 9px;
+}
+
+/* Liên kết xem chi tiết bài thuốc */
+.home-remedies a {
+    font-size: 11px;
+    font-weight: 700;
+    color: #417553;
+}
+
+/* Chú thích khi danh sách trống */
+.empty-caption {
+    font-size: 12px;
+    color: #7a8a7c;
+}
+
+/* === Biểu mẫu quản trị & Quan hệ trang chi tiết === */
+
+/* Giới hạn chiều rộng tối đa của form quản trị cơ bản */
+.admin-form {
+    max-width: 760px;
+}
+
+/* Vùng nhập văn bản nhiều dòng cho phép kéo giãn theo chiều dọc */
+.admin-form .field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Dòng hộp kiểm (checkbox) căn ngang */
+.admin-form .checkline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Thanh chứa các nút lưu/hủy cuối biểu mẫu */
+.form-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 24px;
+}
+
+/* Khoảng cách trên cho mục cây dược liệu xem gần đây */
+.recent-section {
+    margin-top: 54px;
+}
+
+/* Lưới 2 cột cho các mối quan hệ (công dụng, bài thuốc...) ở trang chi tiết */
+.details-relations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Bỏ chiều cao tối thiểu cố định cho thẻ bên trong khối quan hệ */
+.details-relations .feature-card {
+    min-height: 0;
+}
+
+/* === Tính năng Yêu thích (Favorites) === */
+
+/* Nút liên kết mở trang yêu thích trên thanh điều hướng kèm bộ đếm */
+.favorite-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    background: #edf4ec;
+    color: #2d654b;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Biểu tượng trái tim màu đỏ bên trong nút yêu thích */
+.favorite-link > span:first-child {
+    color: #d64b57;
+    font-size: 17px;
+    line-height: 1;
+}
+
+/* Huy hiệu tròn hiển thị số lượng cây đã lưu yêu thích */
+.favorite-link strong {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2d654b;
+    color: #fff;
+    font-size: 10px;
+}
+
+/* Tiêu đề đầu trang danh sách cây yêu thích */
+.favorite-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.favorite-heading h2 {
+    font-size: 23px;
+    margin: 0 0 4px;
+}
+
+.favorite-heading p {
+    font-size: 12px;
+    color: #859387;
+    margin: 0;
+}
+
+/* Xóa khoảng lề mặc định của các form thao tác yêu thích */
+.favorite-heading form,
+.favorite-item-actions form,
+.favorite-form {
+    margin: 0;
+}
+
+/* Danh sách các cây dược liệu đã đánh dấu yêu thích */
+.favorite-items {
+    display: grid;
+    gap: 14px;
+}
+
+/* Hàng hiển thị một cây yêu thích gồm ảnh, thông tin và cụm nút thao tác */
+.favorite-item {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    border: 1px solid #e6ece4;
+    border-radius: 12px;
+    background: #fff;
+}
+
+/* Khung ảnh thu nhỏ của cây trong danh sách yêu thích */
+.favorite-image,
+.favorite-image img {
+    display: block;
+    width: 112px;
+    height: 105px;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+/* Đảm bảo ảnh lấp đầy khung đều đẹp không méo tỷ lệ */
+.favorite-image img {
+    object-fit: cover;
+}
+
+/* Tiêu đề và mô tả cây trong danh sách yêu thích */
+.favorite-item-info h2 {
+    font-size: 19px;
+    margin: 10px 0 2px;
+}
+
+.favorite-item-info p {
+    font-size: 12px;
+    color: #849185;
+    margin: 3px 0;
+}
+
+.favorite-item-info .scientific {
+    margin: 0 0 8px;
+}
+
+/* Cột chứa nút xem chi tiết và nút bỏ yêu thích */
+.favorite-item-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* Nút bật/tắt trạng thái yêu thích (biểu tượng tim) */
+.favorite-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #e5e9e3;
+    border-radius: 50%;
+    background: #fff;
+    color: #849185;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+/* Hiệu ứng phóng nhẹ và đổi sắc hồng đỏ khi di chuột vào nút tim */
+.favorite-toggle:hover {
+    border-color: #e4a0a5;
+    background: #fff4f4;
+    color: #d64b57;
+    transform: scale(1.06);
+}
+
+/* Trạng thái đã được đánh dấu yêu thích */
+.favorite-toggle.is-favorite {
+    border-color: #f1d0d2;
+    background: #fff2f3;
+    color: #d64b57;
+}
+
+/* Viền focus hỗ trợ điều hướng bàn phím */
+.favorite-toggle:focus-visible {
+    outline: 3px solid #a7cbb0;
+    outline-offset: 2px;
+}
+
+/* Nhãn chữ đi kèm nút yêu thích ở trang chi tiết */
+.favorite-button-label {
+    margin-left: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Form nút yêu thích nằm ngang trong trang chi tiết */
+.favorite-detail-form {
+    position: static;
+    margin: 15px 0;
+}
+
+.favorite-detail-form .favorite-toggle {
+    display: inline-flex;
+    width: auto;
+    padding: 0 15px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+/* Định vị nút yêu thích nổi ở góc trên phải của thẻ cây */
+.favorite-form {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+}
+
+/* Tinh chỉnh vị trí nút yêu thích trên thẻ cây nổi bật ở trang chủ */
+.featured-card {
+    position: relative;
+    height: 84px;
+}
+
+.featured-card > a {
+    height: 82px;
+}
+
+.featured-card .favorite-toggle {
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    font-size: 19px;
+}
+
+/* Định vị tương đối cho thẻ cây trong danh mục để đặt nút tim */
+.plant-card {
+    position: relative;
+}
+
+.plant-card .favorite-form {
+    top: 8px;
+    right: 8px;
+}
+
+/* Khoảng đệm đầu cho khu vực trang yêu thích */
+.favorite-section {
+    padding-top: 55px;
+}
+
+/* === Giao diện đáp ứng (Responsive) === */
+
+/* Màn hình nhỏ (<= 700px): thu gọn lưới về 1 cột và sắp xếp lại thẻ yêu thích */
+@media (max-width: 700px) {
+    .lookup-grid,
+    .details-relations {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .favorite-item {
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: 13px;
+        padding: 12px;
+    }
+
+    .favorite-image,
+    .favorite-image img {
+        width: 78px;
+        height: 82px;
+    }
+
+    .favorite-item-actions {
+        grid-column: 2;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+    }
+
+    .favorite-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Màn hình điện thoại nhỏ (<= 540px): điều chỉnh chiều cao thẻ nổi bật */
+@media (max-width: 540px) {
+    .featured-card {
+        height: auto;
+    }
+
+    .featured-card > a {
+        height: 72px;
+    }
+}
+
+/* === Trường tải lên & Xem trước hình ảnh dược liệu === */
+
+/* Khung chọn tệp ảnh trong biểu mẫu quản trị */
+.image-upload-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+/* Ô chọn file có viền nét đứt màu xanh xám */
+.image-upload-field input[type=file] {
+    padding: 12px;
+    background: #f8faf7;
+    border: 1px dashed #b6c8b3;
+    border-radius: 8px;
+}
+
+/* Gợi ý định dạng và dung lượng ảnh */
+.image-upload-field small {
+    color: #718275;
+    font-size: 12px;
+}
+
+/* Khung ảnh xem trước dược liệu sau khi chọn hoặc đã có sẵn */
+.plant-image-preview {
+    width: min(360px, 100%);
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e6ece4;
+    margin-top: 8px;
+}

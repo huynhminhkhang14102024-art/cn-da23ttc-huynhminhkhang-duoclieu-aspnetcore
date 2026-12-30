@@ -1,0 +1,38 @@
+
+
+/*  Nền tảng phông chữ trang quản trị  */
+
+/* Thiết lập phông chữ, cỡ chữ và làm mịn hiển thị cho toàn bộ khu vực admin */
+.admin-body {
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.55;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/*  Tiêu đề khu vực quản trị  */
+
+/* Thu gọn nhẹ khoảng cách chữ cho các cấp tiêu đề h1–h4 để cân đối thị giác */
+.admin-body h1,
+.admin-body h2,
+.admin-body h3,
+.admin-body h4 {
+    letter-spacing: -0.015em;
+}
+
+/*  Bảng dữ liệu, điều hướng & nhãn biểu mẫu  */
+
+/* Giữ khoảng cách chữ mặc định (0) cho ô bảng, menu, đường dẫn và nhãn form */
+.admin-table th,
+.admin-table td,
+.admin-navigation a,
+.topbar-path,
+.form-panel .field label {
+    letter-spacing: 0;
+}
+
+/* Tăng nhẹ khoảng cách chữ cho tiêu đề cột bảng (chữ in hoa) để dễ đọc hơn */
+.admin-table th {
+    letter-spacing: 0.04em;
+}

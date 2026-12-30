@@ -1,0 +1,411 @@
+@* Trang Chi tiết Cây dược liệu - trình bày đầy đủ định danh, 6 đặc điểm hình thái, công dụng, bài thuốc, quy trình canh tác, vùng trồng và cây vừa xem *@
+@model DuocLieuMVC.Models.DatabaseFirst.CayDuocLieu
+@{
+    // Thiết lập tiêu đề trang và chuẩn bị dữ liệu phụ trợ (trạng thái yêu thích, ảnh chính, lịch sử xem gần đây)
+    ViewData["Title"] = Model.TenCay;
+    var isFavorite = (bool)ViewBag.IsFavorite;
+    var mainImage = Model.AnhCays.OrderByDescending(anh => anh.LaAnhDaiDien).FirstOrDefault()?.DuongDan ?? "/images/plants/default.svg";
+    var recentList = ViewBag.Recent as List<DuocLieuMVC.Models.DatabaseFirst.CayDuocLieu> ?? new List<DuocLieuMVC.Models.DatabaseFirst.CayDuocLieu>();
+
+    // Danh sách 6 đặc điểm hình thái thực vật để hiển thị dạng thẻ lưới
+    var features = new (string Key, string Name, string? Value)[]
+    {
+        ("than", "Thân", Model.Than),
+        ("la", "Lá", Model.La),
+        ("hoa", "Hoa", Model.Hoa),
+        ("qua", "Quả", Model.Qua),
+        ("re", "Rễ", Model.Re),
+        ("canh", "Cành", Model.Canh)
+    };
+}
+
+@section Styles {
+    @* Nạp tệp CSS riêng cho trang chi tiết cây dược liệu *@
+    <link rel="stylesheet" href="~/css/plant-details.css" asp-append-version="true" />
+}
+
+<section class="pd-page">
+    <div class="pd-container">
+        @* Đường dẫn điều hướng (Breadcrumb) *@
+        <nav class="pd-breadcrumbs" aria-label="Đường dẫn">
+            <a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span class="pd-sep" aria-hidden="true">/</span>
+            <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index">Danh mục dược liệu</a>
+            <span class="pd-sep" aria-hidden="true">/</span>
+            <span class="pd-current" aria-current="page">@Model.TenCay</span>
+        </nav>
+
+        @* Thẻ giới thiệu tổng quan cây dược liệu (Hero Card) *@
+        <article class="pd-hero-card">
+            <div class="pd-photo-wrap">
+                <img src="@mainImage" alt="Hình minh họa @Model.TenCay" data-fallback-src="@Url.Content("~/images/plants/default.svg")" />
+                <span class="pd-photo-caption">Hình minh họa</span>
+            </div>
+
+            <div class="pd-info">
+                @* Nhãn nhóm cây và bộ phận dùng *@
+                <div class="pd-badges">
+                    <span class="pd-group-badge">@Model.MaNhomNavigation.TenNhom</span>
+                    @if (!string.IsNullOrWhiteSpace(Model.BoPhanDung))
+                    {
+                        <span class="pd-part-badge">Bộ phận dùng: @Model.BoPhanDung</span>
+                    }
+                </div>
+
+                <h1>@Model.TenCay</h1>
+                <p class="pd-latin">@(Model.TenKhoaHoc ?? "Chưa cập nhật tên khoa học")</p>
+
+                <div class="pd-divider"></div>
+                <p class="pd-desc">@(Model.MoTa ?? "Thông tin mô tả đang được cập nhật.")</p>
+
+                @* Bảng thông tin tóm tắt: bộ phận dùng, nguồn tham khảo và ngày cập nhật *@
+                <dl class="pd-facts">
+                    <div>
+                        <dt>Bộ phận dùng</dt>
+                        <dd>@(Model.BoPhanDung ?? "Đang cập nhật")</dd>
+                    </div>
+                    <div>
+                        <dt>Nguồn tham khảo</dt>
+                        <dd>@(Model.NguonThamKhao ?? "Đang cập nhật")</dd>
+                    </div>
+                    <div>
+                        <dt>Cập nhật gần nhất</dt>
+                        <dd>@((Model.NgayCapNhat ?? Model.NgayTao).ToString("dd/MM/yyyy"))</dd>
+                    </div>
+                </dl>
+
+                @* Nút lưu vào mục yêu thích và nút quay lại danh mục *@
+                <div class="pd-actions">
+                    <partial name="_FavoriteControl" model="@(new FavoriteControlVm(Model.MaCay, Model.TenCay, isFavorite, ShowLabel: true))" />
+                    <a class="pd-back-btn" asp-area="" asp-controller="CayDuocLieu" asp-action="Index">← Quay lại danh mục</a>
+                </div>
+            </div>
+        </article>
+
+        @* Thanh mục lục điều hướng nhanh tới từng mục nội dung trong trang *@
+        <nav class="pd-jump-nav" aria-label="Mục lục trang chi tiết">
+            <a href="#dac-diem">Đặc điểm nhận biết (6)</a>
+            @if (Model.CongDungCays.Count > 0)
+            {
+                <a href="#cong-dung">Công dụng (@Model.CongDungCays.Count)</a>
+            }
+            @if (Model.ThanhPhanBaiThuocs.Count > 0)
+            {
+                <a href="#bai-thuoc">Bài thuốc (@Model.ThanhPhanBaiThuocs.Count)</a>
+            }
+            @if (Model.QuyTrinhCanhTacs.Count > 0)
+            {
+                <a href="#quy-trinh">Quy trình canh tác (@Model.QuyTrinhCanhTacs.Count)</a>
+            }
+            @if (Model.CayVungTrongs.Count > 0)
+            {
+                <a href="#vung-trong">Vùng trồng (@Model.CayVungTrongs.Count)</a>
+            }
+        </nav>
+
+        @* ==================== PHẦN 1: 6 ĐẶC ĐIỂM NHẬN BIẾT HÌNH THÁI ==================== *@
+        <section class="pd-section" id="dac-diem">
+            <div class="pd-section-head">
+                <div>
+                    <div class="pd-kicker">Hình thái thực vật</div>
+                    <h2>Đặc điểm <em>nhận biết</em></h2>
+                </div>
+            </div>
+
+            <div class="pd-feature-grid">
+                @foreach (var item in features)
+                {
+                    <article class="pd-feature-card">
+                        <div class="pd-feature-top">
+                            @* Biểu tượng minh họa tương ứng với từng bộ phận (Thân, Lá, Hoa, Quả, Rễ, Cành) *@
+                            <span class="pd-feature-icon" aria-hidden="true">
+                                @if (item.Key == "than")
+                                {
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 21V5" />
+                                        <path d="M12 12c-3 0-5-1.6-5-4.5 3 0 5 1.6 5 4.5Z" />
+                                        <path d="M12 16c0-2.8 2-4.5 5-4.5 0 2.8-2 4.5-5 4.5Z" />
+                                    </svg>
+                                }
+                                else if (item.Key == "la")
+                                {
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                                        <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                                    </svg>
+                                }
+                                else if (item.Key == "hoa")
+                                {
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="2.5" />
+                                        <path d="M12 4.5a2.5 2.5 0 0 1 2.5 2.5c0 1.4-2.5 2.5-2.5 2.5S9.5 8.4 9.5 7A2.5 2.5 0 0 1 12 4.5Z" />
+                                        <path d="M12 19.5a2.5 2.5 0 0 1-2.5-2.5c0-1.4 2.5-2.5 2.5-2.5s2.5 1.1 2.5 2.5a2.5 2.5 0 0 1-2.5 2.5Z" />
+                                        <path d="M4.5 12A2.5 2.5 0 0 1 7 9.5c1.4 0 2.5 2.5 2.5 2.5S8.4 14.5 7 14.5A2.5 2.5 0 0 1 4.5 12Z" />
+                                        <path d="M19.5 12a2.5 2.5 0 0 1-2.5 2.5c-1.4 0-2.5-2.5-2.5-2.5s1.1-2.5 2.5-2.5a2.5 2.5 0 0 1 2.5 2.5Z" />
+                                    </svg>
+                                }
+                                else if (item.Key == "qua")
+                                {
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="13.5" r="6.5" />
+                                        <path d="M12 7V3.5" />
+                                        <path d="M12 5c2.2 0 4-.8 4.5-2.5" />
+                                    </svg>
+                                }
+                                else if (item.Key == "re")
+                                {
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 7h16" />
+                                        <path d="M12 4v10" />
+                                        <path d="M12 11c-2.5 2-4.5 5-5 9" />
+                                        <path d="M12 11c2.5 2 4.5 5 5 9" />
+                                        <path d="M12 14v6" />
+                                    </svg>
+                                }
+                                else
+                                {
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 19 19 5" />
+                                        <path d="M10 14 7 8" />
+                                        <path d="M14 10l6-1" />
+                                        <path d="M11 13l1 6" />
+                                    </svg>
+                                }
+                            </span>
+                            <h3>@item.Name</h3>
+                        </div>
+                        @if (string.IsNullOrWhiteSpace(item.Value))
+                        {
+                            <p class="pd-empty-text">Thông tin đang được cập nhật.</p>
+                        }
+                        else
+                        {
+                            <p>@item.Value</p>
+                        }
+                    </article>
+                }
+            </div>
+        </section>
+
+        @* ==================== PHẦN 2: CÔNG DỤNG HỖ TRỢ ĐIỀU TRỊ ==================== *@
+        @if (Model.CongDungCays.Count > 0)
+        {
+            <section class="pd-section" id="cong-dung">
+                <div class="pd-section-head">
+                    <div>
+                        <div class="pd-kicker">Công dụng được ghi nhận</div>
+                        <h2>Công dụng <em>hỗ trợ điều trị</em></h2>
+                    </div>
+                    <a class="pd-section-link" asp-area="" asp-controller="TraCuu" asp-action="CongDung">Xem danh mục công dụng →</a>
+                </div>
+                <div class="pd-card-grid">
+                    @foreach (var use in Model.CongDungCays)
+                    {
+                        <article class="pd-info-card">
+                            <div class="pd-info-card-head">
+                                <h3>@use.MaBenhNavigation.TenBenh</h3>
+                            </div>
+                            <p>@use.CongDung</p>
+                            @if (!string.IsNullOrWhiteSpace(use.LuuY))
+                            {
+                                <div class="pd-caution-box"><strong>Lưu ý:</strong> @use.LuuY</div>
+                            }
+                        </article>
+                    }
+                </div>
+            </section>
+        }
+
+        @* ==================== PHẦN 3: BÀI THUỐC CÓ SỬ DỤNG CÂY NÀY ==================== *@
+        @if (Model.ThanhPhanBaiThuocs.Count > 0)
+        {
+            <section class="pd-section" id="bai-thuoc">
+                <div class="pd-section-head">
+                    <div>
+                        <div class="pd-kicker">Bài thuốc liên quan</div>
+                        <h2>Bài thuốc <em>có sử dụng cây này</em></h2>
+                    </div>
+                    <a class="pd-section-link" asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc" asp-route-q="@Model.TenCay">Xem chi tiết bài thuốc →</a>
+                </div>
+                <div class="pd-card-grid">
+                    @foreach (var item in Model.ThanhPhanBaiThuocs.OrderBy(tp => tp.MaBaiThuocNavigation.TenBaiThuoc))
+                    {
+                        var remedy = item.MaBaiThuocNavigation;
+                        var dosage = item.LieuLuong.HasValue ? $"{item.LieuLuong.Value:0.###} {item.DonVi}".Trim() : null;
+                        var diseases = remedy.BaiThuocBenhs.Select(b => b.MaBenhNavigation.TenBenh).OrderBy(n => n).ToList();
+                        <article class="pd-info-card">
+                            <div class="pd-info-card-head">
+                                <h3>
+                                    <a asp-area="" asp-controller="TraCuu" asp-action="ChiTietBaiThuoc" asp-route-id="@remedy.MaBaiThuoc">@remedy.TenBaiThuoc</a>
+                                </h3>
+                                @if (!string.IsNullOrWhiteSpace(dosage))
+                                {
+                                    <span class="pd-verified-pill">@dosage</span>
+                                }
+                            </div>
+                            <p><strong>Bộ phận trong bài thuốc:</strong> @item.BoPhanDung</p>
+                            @if (diseases.Count > 0)
+                            {
+                                <div class="pd-tags">
+                                    @foreach (var d in diseases)
+                                    {
+                                        <span class="pd-tag">@d</span>
+                                    }
+                                </div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(remedy.CachDung))
+                            {
+                                <p><strong>Cách dùng:</strong> @remedy.CachDung</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(remedy.CachBaoChe))
+                            {
+                                <p><strong>Cách bào chế:</strong> @remedy.CachBaoChe</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(item.GhiChu))
+                            {
+                                <p><strong>Ghi chú:</strong> @item.GhiChu</p>
+                            }
+                        </article>
+                    }
+                </div>
+            </section>
+        }
+
+        @* ==================== PHẦN 4: QUY TRÌNH CANH TÁC, CHĂM SÓC & THU HÁI ==================== *@
+        @if (Model.QuyTrinhCanhTacs.Count > 0)
+        {
+            <section class="pd-section" id="quy-trinh">
+                <div class="pd-section-head">
+                    <div>
+                        <div class="pd-kicker">Kỹ thuật canh tác</div>
+                        <h2>Quy trình <em>trồng, chăm sóc &amp; thu hái</em></h2>
+                    </div>
+                    <a class="pd-section-link" asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh">Xem tất cả quy trình →</a>
+                </div>
+                @foreach (var process in Model.QuyTrinhCanhTacs)
+                {
+                    <article class="pd-process-card">
+                        <div class="pd-process-header">
+                            <h3>@process.TenQuyTrinh</h3>
+                            @if (!string.IsNullOrWhiteSpace(process.MucDichSuDung))
+                            {
+                                <p class="pd-process-purpose">Mục đích sử dụng: @process.MucDichSuDung</p>
+                            }
+                        </div>
+
+                        @* 3 bước chính trong quy trình canh tác *@
+                        <div class="pd-process-steps">
+                            <div class="pd-step-box">
+                                <div class="pd-step-label"><span class="pd-step-num">1</span> Quy trình trồng</div>
+                                <p>@(string.IsNullOrWhiteSpace(process.QuyTrinhTrong) ? "Đang cập nhật." : process.QuyTrinhTrong)</p>
+                            </div>
+                            <div class="pd-step-box">
+                                <div class="pd-step-label"><span class="pd-step-num">2</span> Chăm sóc</div>
+                                <p>@(string.IsNullOrWhiteSpace(process.ChamSoc) ? "Đang cập nhật." : process.ChamSoc)</p>
+                            </div>
+                            <div class="pd-step-box">
+                                <div class="pd-step-label"><span class="pd-step-num">3</span> Thu hái</div>
+                                <p>@(string.IsNullOrWhiteSpace(process.ThuHai) ? "Đang cập nhật." : process.ThuHai)</p>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(process.GhiChu))
+                        {
+                            <div class="pd-process-meta">
+                                @if (!string.IsNullOrWhiteSpace(process.GhiChu))
+                                {
+                                    <span><strong>Ghi chú:</strong> @process.GhiChu</span>
+                                }
+                            </div>
+                        }
+                    </article>
+                }
+            </section>
+        }
+
+        @* ==================== PHẦN 5: VÙNG TRỒNG DƯỢC LIỆU ==================== *@
+        @if (Model.CayVungTrongs.Count > 0)
+        {
+            <section class="pd-section" id="vung-trong">
+                <div class="pd-section-head">
+                    <div>
+                        <div class="pd-kicker">Địa bàn phân bố</div>
+                        <h2>Vùng trồng <em>dược liệu</em></h2>
+                    </div>
+                    <a class="pd-section-link" asp-area="" asp-controller="TraCuu" asp-action="VungTrong">Xem tất cả vùng trồng →</a>
+                </div>
+                <div class="pd-card-grid">
+                    @foreach (var link in Model.CayVungTrongs)
+                    {
+                        var region = link.MaVungNavigation;
+                        <article class="pd-info-card">
+                            <div class="pd-info-card-head">
+                                <h3>@region.TenVung</h3>
+                                @if (!string.IsNullOrWhiteSpace(region.QuyMo))
+                                {
+                                    <span class="pd-tag">@region.QuyMo</span>
+                                }
+                            </div>
+                            <p><strong>Địa chỉ:</strong> @region.DiaChi</p>
+                            @if (!string.IsNullOrWhiteSpace(link.GhiChu))
+                            {
+                                <p>@link.GhiChu</p>
+                            }
+
+                            @* Chỉ hiển thị diện tích thực tế của vùng trồng và diện tích trồng cây (đã lược bỏ chi phí/doanh thu ước lượng) *@
+                            <small>Diện tích theo số lưu trong CSDL, đơn vị đang đối chiếu.</small>
+                            <div class="pd-region-metrics" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                                <div>
+                                    <small>Diện tích vùng</small>
+                                    <strong>@(region.DienTich.HasValue ? $"{region.DienTich.Value:0.##}" : "—")</strong>
+                                </div>
+                                <div>
+                                    <small>Diện tích trồng cây này</small>
+                                    <strong>@(link.DienTichTrong.HasValue ? $"{link.DienTichTrong.Value:0.##}" : "Đang cập nhật")</strong>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                </div>
+            </section>
+        }
+
+        @* ==================== PHẦN 6: DANH SÁCH CÂY VỪA XEM GẦN ĐÂY (SESSION) ==================== *@
+        @if (recentList.Count > 0)
+        {
+            <section class="pd-section">
+                <div class="pd-section-head">
+                    <div>
+                        <div class="pd-kicker">Lịch sử phiên (Session)</div>
+                        <h2>Cây vừa <em>xem gần đây</em></h2>
+                    </div>
+                </div>
+                <div class="pd-recent-grid">
+                    @foreach (var recent in recentList)
+                    {
+                        <a class="pd-recent-card" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@recent.MaCay">
+                            <img src="@(recent.AnhCays.OrderByDescending(anh => anh.LaAnhDaiDien).FirstOrDefault()?.DuongDan ?? "/images/plants/default.svg")" alt="@recent.TenCay" loading="lazy" data-fallback-src="@Url.Content("~/images/plants/default.svg")" />
+                            <span>
+                                <strong>@recent.TenCay</strong>
+                                <small>@(recent.TenKhoaHoc ?? "Dược liệu Việt")</small>
+                            </span>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+
+        @* Khuyến cáo học thuật và an toàn y tế ở cuối trang *@
+        <aside class="pd-medical-note" role="note">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 20px;margin-top:2px" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8h.01" />
+                <path d="M11 12h1v4h1" />
+            </svg>
+            <div>
+                <strong>Lưu ý học thuật &amp; an toàn</strong>
+                <p>Thông tin trên trang chỉ phục vụ mục đích học tập, nghiên cứu và tra cứu dược liệu, không thay thế chẩn đoán hay chỉ định của bác sĩ chuyên khoa.</p>
+            </div>
+        </aside>
+    </div>
+</section>

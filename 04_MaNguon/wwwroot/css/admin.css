@@ -1,0 +1,1033 @@
+/* 
+   Giao diện nền tảng khu vực Quản trị (Admin Panel Base)
+   Mục đích: Định dạng khung bố cục quản trị gồm thanh bên (sidebar), topbar,
+             thẻ thống kê, bảng danh sách dữ liệu, bảng thao tác nhanh,
+             biểu mẫu nhập liệu và khối chọn quan hệ/thành phần bài thuốc.
+   */
+
+/*  Biến gốc & Bố cục khung quản trị (Admin Shell)  */
+
+:root {
+    --admin-bg: #f7f9f6;
+}
+
+/* Nền và phông chữ chung cho thân trang quản trị */
+.admin-body {
+    background: var(--admin-bg);
+    font-family: var(--font);
+    font-size: 13px;
+}
+
+/* Khung chính dạng flex bao gồm sidebar và vùng nội dung */
+.admin-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/*  Thanh điều hướng bên trái (Sidebar)  */
+
+/* Thanh sidebar cố định bên trái màu xanh đậm */
+.admin-sidebar {
+    width: 258px;
+    background: #183e32;
+    color: #c4d5c9;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 29px 18px;
+    z-index: 40;
+}
+
+/* Logo và tên hệ thống ở đầu sidebar */
+.admin-brand {
+    color: white;
+    margin: 0 11px 52px;
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.055em;
+}
+
+.admin-brand:hover {
+    color: white;
+}
+
+.admin-brand .brand-logo {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.admin-brand > span {
+    color: #fff;
+}
+
+.admin-brand small {
+    color: #a6c0ac;
+    font-family: var(--font);
+    font-size: 8px;
+    letter-spacing: .2em;
+}
+
+/* Nhãn phân nhóm chức năng trong sidebar */
+.sidebar-label {
+    color: #829f90;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    margin: 0 15px 16px;
+}
+
+.sidebar-second {
+    margin-top: 37px;
+}
+
+/* Danh sách liên kết điều hướng quản trị */
+.admin-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.admin-navigation a {
+    color: #b8ccbe;
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-navigation a > span.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-weight: 400;
+}
+
+/* Trạng thái di chuột hoặc mục đang được chọn trong sidebar */
+.admin-navigation a:hover,
+.admin-navigation a.active {
+    background: #2e6049;
+    color: #fff;
+}
+
+/* Khối thông tin tài khoản quản trị viên ở đáy sidebar */
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #466a54;
+    padding: 24px 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.side-profile-icon {
+    width: 37px;
+    height: 37px;
+    background: #d3e9d7;
+    color: #2b6746;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.sidebar-bottom strong,
+.sidebar-bottom small {
+    display: block;
+}
+
+.sidebar-bottom strong {
+    color: white;
+    font-size: 11px;
+}
+
+.sidebar-bottom small {
+    font-size: 10px;
+    color: #95b39f;
+}
+
+/*  Khu vực nội dung chính & Thanh đầu trang (Topbar)  */
+
+.admin-main {
+    margin-left: 258px;
+    width: calc(100% - 258px);
+    min-width: 0;
+}
+
+/* Thanh topbar chứa đường dẫn breadcrumb và thao tác người dùng */
+.admin-topbar {
+    background: white;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 43px;
+    border-bottom: 1px solid #e8eee6;
+}
+
+.topbar-path {
+    font-size: 12px;
+    color: #617567;
+}
+
+.topbar-path > span {
+    margin: 0 10px;
+    color: #abb8ad;
+}
+
+.admin-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.admin-top-actions form {
+    margin: 0;
+}
+
+.admin-online {
+    color: #5b976c;
+    font-size: 11px;
+}
+
+/* Nút mở menu sidebar trên màn hình nhỏ (mặc định ẩn trên desktop) */
+.admin-menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 21px;
+}
+
+/* Khung bao nội dung chính của từng trang quản trị */
+.admin-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 39px 43px 70px;
+}
+
+/* Tiêu đề đầu trang kèm nút tạo mới bên phải */
+.admin-page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 31px;
+}
+
+.admin-kicker {
+    font-size: 10px;
+    letter-spacing: .15em;
+    color: #55916b;
+    font-weight: 800;
+}
+
+.admin-page-heading h1 {
+    font-size: 30px;
+    letter-spacing: -.055em;
+    margin: 10px 0 8px;
+}
+
+.admin-page-heading h1 span {
+    font-size: 25px;
+}
+
+.admin-page-heading p {
+    color: #94a199;
+    font-size: 12px;
+    margin: 0;
+}
+
+.admin-page-heading .btn {
+    margin-bottom: 5px;
+}
+
+/*  Lưới thẻ thống kê & Bảng dữ liệu quản trị  */
+
+/* Lưới 4 thẻ số liệu tổng quan */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: #fff;
+    border: 1px solid #e8ede7;
+    border-radius: 12px;
+    padding: 22px 23px;
+}
+
+.stat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: #88988b;
+}
+
+.stat-head i {
+    font-size: 21px;
+    color: #6c9776;
+    background: #ecf4ed;
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    text-align: center;
+    line-height: 34px;
+    font-style: normal;
+}
+
+.stat-card > strong {
+    display: block;
+    font-size: 33px;
+    font-family: var(--display);
+    font-weight: 800;
+    margin: 12px 0 2px;
+    letter-spacing: -.07em;
+}
+
+.stat-card p {
+    color: #9ba99d;
+    font-size: 10px;
+    margin: 0;
+}
+
+/* Lưới 2 cột cho bảng điều khiển dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, .8fr);
+    gap: 22px;
+}
+
+/* Khung bảng (panel) nền trắng bo góc */
+.admin-panel {
+    background: #fff;
+    border: 1px solid #e7ede5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Thanh đầu bảng chứa tiêu đề và bộ lọc tìm kiếm */
+.panel-head,
+.list-toolbar {
+    padding: 23px 26px;
+    border-bottom: 1px solid #edf0ea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.panel-head h2,
+.list-toolbar h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    letter-spacing: -.03em;
+}
+
+.panel-head p,
+.list-toolbar p {
+    font-size: 11px;
+    color: #a1ada3;
+    margin: 0;
+}
+
+.panel-head > a {
+    font-size: 11px;
+    color: #417f57;
+    font-weight: 800;
+}
+
+/* Khung cuộn ngang khi bảng rộng hơn màn hình */
+.admin-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Bảng danh sách dữ liệu quản trị */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+    text-align: left;
+}
+
+.admin-table th {
+    font-size: 10px;
+    color: #9aa89b;
+    font-weight: 800;
+    white-space: nowrap;
+    background: #fbfcf9;
+    padding: 14px 21px;
+}
+
+.admin-table td {
+    padding: 16px 21px;
+    border-top: 1px solid #f0f2ed;
+    vertical-align: middle;
+    color: #66786a;
+    font-size: 11px;
+}
+
+.admin-table td strong {
+    color: #2b4634;
+}
+
+/* Ô hiển thị cây dược liệu gồm ảnh nhỏ, tên Việt Nam và tên khoa học */
+.table-plant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 168px;
+}
+
+.table-plant img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #e8eee3;
+}
+
+.table-plant strong,
+.table-plant small {
+    display: block;
+}
+
+.table-plant strong {
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.table-plant small {
+    font-size: 10px;
+    font-style: italic;
+    color: #9fa9a0;
+    line-height: 1.5;
+}
+
+/* Nhãn trạng thái xuất bản / ẩn dạng viên thuốc */
+.status-pill {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-pill.published {
+    background: #e8f5e9;
+    color: #4b8f59;
+}
+
+.status-pill.hidden {
+    background: #fff1e0;
+    color: #a77d41;
+}
+
+/* Liên kết và cụm nút thao tác Sửa / Xóa trong bảng */
+.table-link {
+    background: transparent;
+    border: 0;
+    font-weight: 700;
+    font-size: 11px;
+    color: #45865a;
+    cursor: pointer;
+}
+
+.table-link.danger {
+    color: #bb6060;
+}
+
+.table-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.table-actions form {
+    margin: 0;
+}
+
+/* === Khối liên kết nhanh & Hộp hướng dẫn quản trị === */
+
+.quick-panel {
+    padding-bottom: 20px;
+}
+
+.quick-links {
+    padding: 15px 24px;
+}
+
+.quick-links > a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f1f3ee;
+}
+
+.quick-links > a > span:first-child {
+    width: 43px;
+    height: 43px;
+    border-radius: 9px;
+    background: #eaf3ea;
+    color: #51865f;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.quick-links > a > div {
+    flex: 1;
+}
+
+.quick-links strong,
+.quick-links small {
+    display: block;
+}
+
+.quick-links strong {
+    font-size: 12px;
+    color: #385d42;
+}
+
+.quick-links small {
+    font-size: 10px;
+    color: #a0b0a1;
+}
+
+.quick-links > a > span:last-child {
+    font-size: 19px;
+    color: #619168;
+}
+
+/* Hộp ghi chú hướng dẫn biên tập dữ liệu */
+.admin-help {
+    border-radius: 10px;
+    background: #eaf2e7;
+    padding: 19px 20px;
+    color: #315c40;
+}
+
+.quick-panel .admin-help {
+    margin: 0 24px;
+}
+
+.admin-help > span {
+    font-size: 25px;
+    color: #629b71;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.admin-help strong {
+    font-size: 13px;
+}
+
+.admin-help p {
+    font-size: 11px;
+    color: #78947e;
+    line-height: 1.8;
+    margin: 8px 0 0;
+}
+
+/* Ô hiển thị nhóm cây và thanh lọc tìm kiếm trong trang danh sách */
+.list-toolbar .compact-search {
+    min-width: 260px;
+}
+
+.table-group {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 210px;
+}
+
+.table-group > span {
+    background: #e9f2e8;
+    color: #4e845b;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    font-size: 23px;
+    display: grid;
+    place-items: center;
+}
+
+.table-group strong,
+.table-group small {
+    display: block;
+}
+
+.table-group small {
+    color: #98a99a;
+    font-size: 10px;
+    max-width: 220px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Định dạng mã code/slug trong bảng */
+.admin-table code {
+    color: #5a8668;
+    background: #f0f6ed;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.table-empty {
+    padding: 35px;
+    text-align: center;
+    color: #8d9f90;
+    font-size: 12px;
+}
+
+.list-search {
+    display: flex;
+    gap: 10px;
+}
+
+.list-search input,
+.list-search select {
+    font-size: 11px;
+    border: 1px solid #dfe8df;
+    border-radius: 7px;
+    padding: 9px 12px;
+    background: #fff;
+    max-width: 200px;
+}
+
+/*  Bố cục biểu mẫu quản trị (Admin Forms)  */
+
+/* Lưới 2 cột: biểu mẫu chính bên trái và thanh trợ giúp bên phải */
+.admin-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 242px;
+    gap: 23px;
+    align-items: start;
+}
+
+.form-panel {
+    padding: 30px;
+}
+
+.form-panel h2 {
+    font-size: 17px;
+    margin: 0 0 24px;
+    letter-spacing: -.03em;
+}
+
+.form-panel .form-subheading {
+    margin-top: 17px;
+}
+
+.form-panel .field {
+    margin-bottom: 23px;
+}
+
+.form-panel .field label {
+    font-size: 12px;
+}
+
+.form-panel .field input,
+.form-panel .field select,
+.form-panel .field textarea {
+    background: #fff;
+}
+
+/* Lưới 2 cột cho các cặp trường nhập song song */
+.form-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-actions {
+    border-top: 1px solid #edf1ec;
+    padding-top: 25px;
+    margin-top: 7px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    padding-top: 30px;
+}
+
+.checkbox-field label {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.checkbox-field input {
+    accent-color: #2e7550;
+}
+
+.form-aside .admin-help {
+    margin-bottom: 15px;
+}
+
+.feature-aside-link {
+    display: block;
+    background: #fff;
+    border: 1px solid #dfeae0;
+    border-radius: 8px;
+    padding: 14px;
+    font-weight: 700;
+    color: #467b59;
+    font-size: 12px;
+}
+
+.input-hint {
+    display: block;
+    color: #9aaa9d;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* Lưới 2 cột cho 6 đặc điểm hình thái cây thuốc */
+.feature-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+
+.admin-content > .toast {
+    margin: 0 0 20px;
+}
+
+/*  Giao diện đáp ứng khu vực Quản trị (Responsive) */
+
+/* Màn hình laptop nhỏ / máy tính bảng ngang (<= 1180px) */
+@media (max-width: 1180px) {
+    .admin-sidebar {
+        width: 220px;
+    }
+
+    .admin-brand {
+        gap: 8px;
+        margin-right: 0;
+        margin-left: 0;
+        font-size: 18px;
+    }
+
+    .admin-brand .brand-logo {
+        width: 40px;
+        height: 40px;
+        flex-basis: 40px;
+    }
+
+    .admin-main {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+    }
+
+    .admin-content {
+        padding: 30px;
+    }
+
+    .admin-topbar {
+        padding: 0 30px;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-aside {
+        display: none;
+    }
+}
+
+/* Màn hình di động (<= 760px): ẩn sidebar dạng ngăn kéo trượt */
+@media (max-width: 760px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s;
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .admin-topbar {
+        padding: 0 18px;
+        height: 65px;
+    }
+
+    .admin-menu-toggle {
+        display: inline-block;
+        margin-right: 10px;
+    }
+
+    .admin-online {
+        display: none;
+    }
+
+    .admin-content {
+        padding: 25px 18px;
+    }
+
+    .admin-page-heading {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .admin-page-heading h1 {
+        font-size: 27px;
+    }
+
+    .stat-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .panel-head,
+    .list-toolbar {
+        padding: 17px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .list-search {
+        flex-wrap: wrap;
+    }
+
+    .list-search input {
+        max-width: none;
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .form-panel {
+        padding: 20px;
+    }
+
+    .form-two,
+    .feature-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .checkbox-field {
+        padding-top: 0;
+    }
+
+    .admin-top-actions .btn {
+        padding: 0 10px;
+    }
+
+    .topbar-path {
+        font-size: 11px;
+    }
+}
+
+/*  Khối chọn quan hệ nhiều-nhiều & Thành phần bài thuốc  */
+
+/* Hộp nhóm chọn liên kết (ví dụ: chọn cây thuốc liên quan, nhóm bệnh...) */
+.admin-relation-group {
+    margin: 20px 0 4px;
+    padding: 16px 18px;
+    border: 1px solid #e1eadc;
+    border-radius: 12px;
+    background: #fafcf8;
+}
+
+.admin-relation-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1d4a30;
+    margin-bottom: 4px;
+}
+
+.admin-relation-hint {
+    font-size: 11.5px;
+    color: #738677;
+    margin: 0 0 12px;
+}
+
+/* Lưới hộp kiểm (checkbox) có thanh cuộn dọc giới hạn chiều cao */
+.admin-check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.admin-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border: 1px solid #dce6d8;
+    border-radius: 8px;
+    background: #fff;
+    color: #2b4735;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .16s ease, background-color .16s ease;
+}
+
+.admin-check-item:hover {
+    border-color: #8cb891;
+    background: #f2f8ef;
+}
+
+.admin-check-item input {
+    accent-color: #19733b;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* Đánh dấu nổi bật các mục checkbox đang được chọn */
+.admin-check-item:has(input:checked) {
+    border-color: #267944;
+    background: #ebf6ec;
+    color: #154b2a;
+}
+
+/* Danh sách thành phần dược liệu trong bài thuốc (tên cây, bộ phận, liều lượng, đơn vị, vai trò) */
+.admin-ingredient-row[hidden] { display: none; }
+
+.catalog-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.catalog-tabs a { padding: 9px 15px; border: 1px solid #dce6d8; border-radius: 999px; background: #fff; color: #335640; text-decoration: none; font-size: 13px; font-weight: 600; }
+.catalog-tabs a:hover, .catalog-tabs a.is-active { background: #19733b; border-color: #19733b; color: #fff; }
+.catalog-tabs a:focus-visible, .ingredient-toolbar input:focus-visible { outline: 3px solid #8cb891; outline-offset: 3px; }
+.ingredient-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.ingredient-toolbar input { flex: 1 1 180px; padding: 10px 12px; border: 1px solid #d5e1d4; border-radius: 8px; }
+.ingredient-toolbar span { font-size: 12px; color: #335640; }
+#add-ingredient { margin-top: 12px; }
+
+.admin-ingredient-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+    padding: 2px;
+}
+
+.admin-ingredient-header,
+.admin-ingredient-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 1.3fr) minmax(120px, 1fr) 92px 86px minmax(110px, 1fr);
+    gap: 8px;
+    align-items: center;
+}
+
+.admin-ingredient-header {
+    padding: 4px 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #627868;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.admin-ingredient-row {
+    padding: 8px 10px;
+    border: 1px solid #dce6d8;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color .16s ease, background-color .16s ease;
+}
+
+/* Làm nổi bật hàng thành phần đã được chọn vào bài thuốc */
+.admin-ingredient-row.is-checked,
+.admin-ingredient-row:has(input[type="checkbox"]:checked) {
+    border-color: #267944;
+    background: #ebf6ec;
+}
+
+.admin-ingredient-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e452e;
+    cursor: pointer;
+}
+
+.admin-ingredient-check input {
+    accent-color: #19733b;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.admin-ingredient-row input[type="text"],
+.admin-ingredient-row input[type="number"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #d5e1d4;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 11.5px;
+    color: #22382a;
+}
+
+/* Làm mờ nhẹ các ô nhập của thành phần chưa được tích chọn */
+.admin-ingredient-row:not(.is-checked) input[type="text"],
+.admin-ingredient-row:not(.is-checked) input[type="number"] {
+    opacity: .62;
+}
+
+/* Responsive cho bảng thành phần bài thuốc trên màn hình nhỏ (<= 900px) */
+@media (max-width: 900px) {
+    .admin-ingredient-header {
+        display: none;
+    }
+
+    .admin-ingredient-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .admin-ingredient-check {
+        grid-column: 1/-1;
+    }
+}

@@ -1,0 +1,195 @@
+@* Trang chủ Thư viện Dược liệu Việt Nam - gồm khu vực tìm kiếm hero, thống kê nhanh, dược liệu nổi bật và lối tắt tra cứu *@
+@model List<DuocLieuMVC.Models.DatabaseFirst.CayDuocLieu>
+@{
+    // Thiết lập tiêu đề trang và danh sách mã cây đã được đánh dấu yêu thích
+    ViewData["Title"] = "Trang chủ";
+    var favoritePlantIds = (HashSet<int>)ViewBag.FavoritePlantIds;
+}
+
+@* Khu vực Hero: ảnh nền, tiêu đề chính, thanh tìm kiếm dược liệu và từ khóa gợi ý *@
+<section class="reference-hero">
+    <div class="reference-hero-bg" aria-hidden="true"></div>
+    <div class="reference-hero-content">
+        <h1>Tra cứu cây dược liệu Việt Nam</h1>
+        <p>Kho tri thức dược liệu Việt Nam - Thông tin khoa học, tin cậy và dễ tra cứu</p>
+        <form class="reference-search" asp-area="" asp-controller="CayDuocLieu" asp-action="Index" method="get" role="search">
+            <span aria-hidden="true">⌕</span>
+            <input name="q" type="search" placeholder="Nhập tên dược liệu, tên khoa học hoặc công dụng..." aria-label="Tìm kiếm dược liệu" />
+            <button type="submit">⌕ <strong>Tra cứu ngay</strong></button>
+        </form>
+
+        @* Danh sách các từ khóa dược liệu phổ biến giúp người dùng tìm kiếm nhanh *@
+        <div class="reference-tags">
+            <span class="reference-tags-label">Các từ khóa được tìm kiếm:</span>
+            @foreach (var plantName in (IReadOnlyList<string>)ViewBag.PopularPlants)
+            {
+                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index" asp-route-q="@plantName">@plantName</a>
+            }
+        </div>
+    </div>
+</section>
+
+@* Thanh thống kê tổng số liệu hiện có trong cơ sở dữ liệu *@
+<section class="reference-stats">
+    <div class="reference-container">
+        <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index">
+            <span>🌿</span>
+            <p>
+                <strong>@ViewBag.PlantCount</strong>
+                <small>Cây dược liệu</small>
+            </p>
+        </a>
+        <a asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">
+            <span>♨</span>
+            <p>
+                <strong>@ViewBag.RemedyCount</strong>
+                <small>Bài thuốc</small>
+            </p>
+        </a>
+        <a asp-area="" asp-controller="TraCuu" asp-action="Benh">
+            <span>♡</span>
+            <p>
+                <strong>@ViewBag.DiseaseCount</strong>
+                <small>Bệnh trong danh mục</small>
+            </p>
+        </a>
+        <a asp-area="" asp-controller="TraCuu" asp-action="VungTrong">
+            <span class="stats-region-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.5" />
+                </svg>
+            </span>
+            <p>
+                <strong>@ViewBag.RegionCount</strong>
+                <small>Vùng trồng</small>
+            </p>
+        </a>
+    </div>
+</section>
+
+@* Khu vực trưng bày danh sách Dược liệu nổi bật *@
+<section class="reference-main" id="gioi-thieu">
+    <div class="reference-container reference-columns">
+        <div class="reference-left">
+            <div class="reference-section-head">
+                <h2><span>🌿</span> Dược liệu nổi bật</h2>
+            </div>
+
+            <div class="featured-grid">
+                @if (!Model.Any())
+                {
+                    <p>Chưa có cây dược liệu trong danh mục.</p>
+                }
+                @foreach (var plant in Model)
+                {
+                    <article class="featured-card">
+                        @* Ảnh đại diện dẫn tới trang chi tiết cây dược liệu *@
+                        <a asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@plant.MaCay">
+                            <img src="@(plant.AnhCays.OrderByDescending(anh => anh.LaAnhDaiDien).FirstOrDefault()?.DuongDan ?? "/images/plants/default.svg")" alt="@plant.TenCay" loading="lazy" data-fallback-src="@Url.Content("~/images/plants/default.svg")" />
+                        </a>
+
+                        <div>
+                            <h3>
+                                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@plant.MaCay">@plant.TenCay</a>
+                            </h3>
+                            <p>@(plant.TenKhoaHoc ?? "Chưa cập nhật")</p>
+                            <a class="featured-more" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@plant.MaCay">Xem chi tiết <b>→</b></a>
+
+                            <partial name="_FavoriteControl" model="@(new FavoriteControlVm(plant.MaCay, plant.TenCay, favoritePlantIds.Contains(plant.MaCay)))" />
+                        </div>
+                    </article>
+                }
+            </div>
+
+            @* Liên kết xem toàn bộ danh mục cây dược liệu *@
+            <div class="featured-view-all">
+                <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index">Xem tất cả <b>→</b></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Khu vực 4 thẻ lối tắt Tra cứu nhanh theo chủ đề *@
+<section class="knowledge-section">
+    <div class="reference-container">
+        <h2 class="knowledge-heading">
+            <span aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10.8" cy="10.8" r="6.8" />
+                    <path d="m16 16 4.5 4.5" />
+                </svg>
+            </span> Tra cứu nhanh
+        </h2>
+
+        <div class="knowledge-grid">
+            @* Thẻ 1: Danh mục cây thuốc *@
+            <a class="knowledge-card" asp-area="" asp-controller="CayDuocLieu" asp-action="Index">
+                <img src="~/images/danh_muc_cay_thuoc.jpg" alt="Danh mục cây dược liệu" loading="lazy" />
+                <div>
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                            <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                        </svg>
+                    </span>
+                    <p>
+                        <strong>Danh mục cây thuốc</strong>
+                        <small>Tìm theo tên, nhóm cây và 6 đặc điểm hình thái.</small>
+                    </p>
+                </div>
+            </a>
+
+            @* Thẻ 2: Tra cứu theo bệnh & công dụng *@
+            <a class="knowledge-card" asp-area="" asp-controller="TraCuu" asp-action="Benh">
+                <img src="~/images/tra_cuu_theo_benh.jpg" alt="Tra cứu theo bệnh" loading="lazy" />
+                <div>
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" />
+                            <path d="M12 9v6M9 12h6" />
+                        </svg>
+                    </span>
+                    <p>
+                        <strong>Theo bệnh &amp; công dụng</strong>
+                        <small>Tra cứu bệnh thường gặp và công dụng điều trị.</small>
+                    </p>
+                </div>
+            </a>
+
+            @* Thẻ 3: Bài thuốc & tác dụng phụ *@
+            <a class="knowledge-card" asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">
+                <img src="~/images/tra_cuu_theo_bai_thuoc.jpg" alt="Tra cứu bài thuốc" loading="lazy" />
+                <div>
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 14h16c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6Z" />
+                            <path d="M7 14c1.8-2.2 4.5-3.4 8-3.4M12 10l-2-3M15 10l2-4M7 20v1M17 20v1" />
+                        </svg>
+                    </span>
+                    <p>
+                        <strong>Bài thuốc &amp; tác dụng phụ</strong>
+                        <small>Thành phần, liều lượng, cách dùng và lưu ý an toàn.</small>
+                    </p>
+                </div>
+            </a>
+
+            @* Thẻ 4: Vùng trồng & quy trình canh tác *@
+            <a class="knowledge-card" asp-area="" asp-controller="TraCuu" asp-action="VungTrong">
+                <img src="~/images/medicinal-herbs-background.jpg" alt="Vùng trồng và canh tác" loading="lazy" />
+                <div>
+                    <span aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                    </span>
+                    <p>
+                        <strong>Vùng trồng &amp; canh tác</strong>
+                        <small>Địa điểm trồng, quy mô, diện tích và quy trình canh tác.</small>
+                    </p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,375 @@
+@* Biểu mẫu thêm mới / chỉnh sửa động cho 7 loại danh mục dữ liệu trong khu vực Quản trị *@
+@model DuocLieuMVC.ViewModels.DatabaseCatalogFormVm
+@using DuocLieuMVC.Models.DatabaseFirst
+@{
+    // Thiết lập tiêu đề trang và xác định chế độ chỉnh sửa (Id > 0) hay thêm mới
+    ViewData["Title"] = ViewBag.Title;
+    var edit = Model.Id > 0;
+
+    // Lấy danh sách các đối tượng liên kết truyền từ Controller qua ViewBag
+    var plantOptions = ViewBag.PlantOptions as List<CayDuocLieu> ?? new List<CayDuocLieu>();
+    var diseaseOptions = ViewBag.DiseaseOptions as List<Benh> ?? new List<Benh>();
+    var remedyOptions = ViewBag.RemedyOptions as List<BaiThuoc> ?? new List<BaiThuoc>();
+    var sideEffectOptions = ViewBag.SideEffectOptions as List<TacDungPhu> ?? new List<TacDungPhu>();
+}
+
+@* Phần đầu trang biểu mẫu và nút quay lại danh sách *@
+<div class="admin-page-heading">
+    <div>
+        <span class="admin-kicker">BIỂU MẪU DANH MỤC</span>
+        <h1>@ViewBag.Title</h1>
+        <p>Nhập và lưu thông tin danh mục vào cơ sở dữ liệu.</p>
+    </div>
+    <a class="btn btn-outline" asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="@Model.Catalog">← Danh sách</a>
+</div>
+
+@* Khung biểu mẫu nhập liệu chính *@
+<section class="admin-panel form-panel">
+    <form asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@Model.Id" method="post" class="admin-form">
+        @* Các trường ẩn lưu loại danh mục và mã bản ghi đang xử lý *@
+        <input asp-for="Catalog" type="hidden" />
+        <input asp-for="Id" type="hidden" />
+
+        @* Khối hiển thị tổng hợp lỗi xác thực ở cấp độ Model *@
+        <div asp-validation-summary="All" class="validation-errors"></div>
+
+        @* ==================== 1. DANH MỤC NHÓM CÂY DƯỢC LIỆU ==================== *@
+        @if (Model.Catalog == "groups")
+        {
+            <div class="field">
+                <label asp-for="Name">Tên nhóm cây</label>
+                <input asp-for="Name" maxlength="150" placeholder="Ví dụ: Cây thân thảo" />
+                <span asp-validation-for="Name"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Description">Mô tả nhóm</label>
+                <textarea asp-for="Description" rows="4" placeholder="Mô tả đặc trưng chung của nhóm cây dược liệu..."></textarea>
+                <span asp-validation-for="Description"></span>
+            </div>
+        }
+        @* ==================== 2. DANH MỤC BỆNH THƯỜNG GẶP ==================== *@
+        else if (Model.Catalog == "diseases")
+        {
+            <div class="field">
+                <label asp-for="Name">Tên bệnh</label>
+                <input asp-for="Name" maxlength="150" placeholder="Ví dụ: Đau họng, Cảm lạnh..." />
+                <span asp-validation-for="Name"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Detail">Triệu chứng</label>
+                <textarea asp-for="Detail" rows="4" placeholder="Liệt kê các triệu chứng phổ biến..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Description">Mô tả bệnh</label>
+                <textarea asp-for="Description" rows="4" placeholder="Mô tả ngắn gọn về bệnh..."></textarea>
+            </div>
+        }
+        @* ==================== 3. DANH MỤC CÔNG DỤNG CÂY DƯỢC LIỆU ==================== *@
+        else if (Model.Catalog == "uses")
+        {
+            <div class="field">
+                <label asp-for="PlantId">Cây dược liệu</label>
+                <select asp-for="PlantId" asp-items="ViewBag.Plants">
+                    <option value="">-- Chọn cây --</option>
+                </select>
+                <span asp-validation-for="PlantId"></span>
+            </div>
+            <div class="field">
+                <label asp-for="DiseaseId">Bệnh liên quan</label>
+                <select asp-for="DiseaseId" asp-items="ViewBag.Diseases">
+                    <option value="">-- Chọn bệnh --</option>
+                </select>
+                <span asp-validation-for="DiseaseId"></span>
+            </div>
+            <div class="field">
+                <label asp-for="UseText">Công dụng</label>
+                <textarea asp-for="UseText" rows="5" placeholder="Mô tả công dụng điều trị/hỗ trợ của cây đối với bệnh này..."></textarea>
+                <span asp-validation-for="UseText"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Notes">Lưu ý</label>
+                <textarea asp-for="Notes" rows="3" placeholder="Các lưu ý chống chỉ định hoặc thận trọng khi dùng..."></textarea>
+            </div>
+        }
+        @* ==================== 4. DANH MỤC BÀI THUỐC ==================== *@
+        else if (Model.Catalog == "remedies")
+        {
+            <div class="field">
+                <label asp-for="Name">Tên bài thuốc</label>
+                <input asp-for="Name" maxlength="200" placeholder="Nhập tên bài thuốc..." />
+                <span asp-validation-for="Name"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Detail">Cách bào chế</label>
+                <textarea asp-for="Detail" rows="4" placeholder="Sơ chế, sắc thuốc, hãm trà..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="UseText">Cách dùng</label>
+                <textarea asp-for="UseText" rows="4" placeholder="Hướng dẫn sử dụng bài thuốc..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Dosage">Liều lượng dùng</label>
+                <input asp-for="Dosage" maxlength="150" placeholder="Ví dụ: Ngày uống 2 lần, mỗi lần 150ml" />
+            </div>
+            <div class="field">
+                <label asp-for="Notes">Lưu ý</label>
+                <textarea asp-for="Notes" rows="3"></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Source">Nguồn tham khảo</label>
+                <input asp-for="Source" maxlength="500" />
+            </div>
+
+            @* Nhóm chọn cây dược liệu thành phần kèm bộ phận dùng, liều lượng, đơn vị và ghi chú *@
+            <div class="admin-relation-group">
+                <label class="admin-relation-title">Cây dược liệu thành phần &amp; liều lượng</label>
+                <p class="admin-relation-hint">Chọn các cây dược liệu có mặt trong bài thuốc và nhập bộ phận dùng, liều lượng, đơn vị tương ứng.</p>
+                <div class="ingredient-toolbar">
+                    <input type="search" id="ingredient-search" placeholder="Tìm cây trong thành phần…" aria-label="Tìm cây thành phần" />
+                    <span id="ingredient-count" role="status" aria-live="polite"></span>
+                </div>
+                @{
+                    // Giữ từng mã thành phần và thêm một dòng trống để nhập bộ phận khác của cùng cây.
+                    var rows = plantOptions.SelectMany(plant =>
+                    {
+                        var saved = Model.RemedyIngredients.Where(x => x.PlantId == plant.MaCay
+                            && (x.IngredientId != 0 || x.Selected)).ToList();
+                        saved.Add(new DuocLieuMVC.ViewModels.RemedyIngredientInputVm { PlantId = plant.MaCay });
+                        return saved.Select(input => (Plant: plant, Input: input));
+                    }).ToList();
+                }
+                <div class="admin-ingredient-list">
+                    <div class="admin-ingredient-header" aria-hidden="true">
+                        <span>Cây dược liệu</span>
+                        <span>Bộ phận dùng</span>
+                        <span>Liều lượng</span>
+                        <span>Đơn vị</span>
+                        <span>Ghi chú</span>
+                    </div>
+                    @for (var i = 0; i < rows.Count; i++)
+                    {
+                        var (plant, input) = rows[i];
+                        var isChecked = input.Selected;
+                        var usedPartValue = input.UsedPart;
+                        var dosageValue = input.Dosage?.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+                        var unitValue = input.Unit;
+                        var noteValue = input.Note;
+                        <div class="admin-ingredient-row @(isChecked ? "is-checked" : "")">
+                            <input type="hidden" name="RemedyIngredients[@i].IngredientId" value="@input.IngredientId" />
+                            <input type="hidden" name="RemedyIngredients[@i].PlantId" value="@plant.MaCay" />
+                            <label class="admin-ingredient-check">
+                                <input type="checkbox" name="RemedyIngredients[@i].Selected" value="true" checked="@isChecked" />
+                                <span>@plant.TenCay</span>
+                            </label>
+                            <input type="text" name="RemedyIngredients[@i].UsedPart" value="@usedPartValue" maxlength="100" placeholder="Bộ phận trong bài thuốc" aria-label="Bộ phận dùng của @plant.TenCay" />
+                            <input type="number" name="RemedyIngredients[@i].Dosage" value="@dosageValue" step="0.001" min="0.001" max="999999999.999" aria-label="Liều lượng của @plant.TenCay" />
+                            <input type="text" name="RemedyIngredients[@i].Unit" value="@unitValue" maxlength="50" placeholder="Đơn vị" aria-label="Đơn vị của @plant.TenCay" />
+                            <input type="text" name="RemedyIngredients[@i].Note" value="@noteValue" maxlength="255" placeholder="Ghi chú..." aria-label="Ghi chú của @plant.TenCay" />
+                        </div>
+                    }
+                </div>
+                <p id="ingredient-empty" hidden>Không tìm thấy cây phù hợp.</p>
+                <button class="btn btn-outline btn-small" type="button" id="add-ingredient">Thêm dòng cho cây đang chọn</button>
+                <p class="admin-relation-hint">Chọn một dòng thành phần rồi bấm thêm dòng để nhập bộ phận khác của cùng cây.</p>
+            </div>
+
+            @* Nhóm chọn các bệnh mà bài thuốc hỗ trợ điều trị *@
+            <div class="admin-relation-group">
+                <label class="admin-relation-title">Bệnh hỗ trợ điều trị</label>
+                <p class="admin-relation-hint">Chọn các bệnh liên quan đến bài thuốc.</p>
+                <div class="admin-check-grid">
+                    @foreach (var disease in diseaseOptions)
+                    {
+                        var isChecked = Model.SelectedDiseaseIds.Contains(disease.MaBenh);
+                        <label class="admin-check-item @(isChecked ? "is-checked" : "")">
+                            <input type="checkbox" name="SelectedDiseaseIds" value="@disease.MaBenh" checked="@isChecked" />
+                            <span>@disease.TenBenh</span>
+                        </label>
+                    }
+                </div>
+            </div>
+
+            @* Nhóm chọn các tác dụng phụ tương ứng của bài thuốc *@
+            <div class="admin-relation-group">
+                <label class="admin-relation-title">Tác dụng phụ tương ứng</label>
+                <p class="admin-relation-hint">Gắn các tác dụng phụ có thể gặp khi sử dụng bài thuốc.</p>
+                <div class="admin-check-grid">
+                    @foreach (var effect in sideEffectOptions)
+                    {
+                        var isChecked = Model.SelectedSideEffectIds.Contains(effect.MaTDP);
+                        <label class="admin-check-item @(isChecked ? "is-checked" : "")">
+                            <input type="checkbox" name="SelectedSideEffectIds" value="@effect.MaTDP" checked="@isChecked" />
+                            <span>@effect.TenTDP@(string.IsNullOrWhiteSpace(effect.MucDo) ? "" : $" ({effect.MucDo})")</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        }
+        @* ==================== 5. DANH MỤC TÁC DỤNG PHỤ BÀI THUỐC ==================== *@
+        else if (Model.Catalog == "sideeffects")
+        {
+            <div class="form-two">
+                <div class="field">
+                    <label asp-for="Name">Tên tác dụng phụ</label>
+                    <input asp-for="Name" maxlength="150" placeholder="Ví dụ: Kích ứng dạ dày, Buồn ngủ..." />
+                    <span asp-validation-for="Name"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Severity">Mức độ</label>
+                    <input asp-for="Severity" maxlength="100" list="severity-suggestions" placeholder="Nhẹ / Trung bình / Nặng" />
+                    <datalist id="severity-suggestions">
+                        <option value="Nhẹ"></option>
+                        <option value="Trung bình"></option>
+                        <option value="Nặng"></option>
+                    </datalist>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Description">Mô tả tác dụng phụ</label>
+                <textarea asp-for="Description" rows="4" placeholder="Mô tả biểu hiện hoặc nguyên nhân gây tác dụng phụ..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="HandlingMethod">Cách xử lý</label>
+                <textarea asp-for="HandlingMethod" rows="3" placeholder="Hướng dẫn xử trí khi gặp phải tác dụng phụ..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Notes">Lưu ý phòng tránh</label>
+                <textarea asp-for="Notes" rows="3" placeholder="Đối tượng cần thận trọng, khuyến cáo y tế..."></textarea>
+            </div>
+
+            @* Nhóm chọn các bài thuốc có thể gây ra tác dụng phụ này *@
+            <div class="admin-relation-group">
+                <label class="admin-relation-title">Áp dụng cho bài thuốc tương ứng</label>
+                <p class="admin-relation-hint">Chọn các bài thuốc có thể gây ra tác dụng phụ này.</p>
+                <div class="admin-check-grid">
+                    @foreach (var remedy in remedyOptions)
+                    {
+                        var isChecked = Model.SelectedRemedyIds.Contains(remedy.MaBaiThuoc);
+                        <label class="admin-check-item @(isChecked ? "is-checked" : "")">
+                            <input type="checkbox" name="SelectedRemedyIds" value="@remedy.MaBaiThuoc" checked="@isChecked" />
+                            <span>@remedy.TenBaiThuoc</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        }
+        @* ==================== 6. DANH MỤC ĐỊA CHỈ VÙNG TRỒNG ==================== *@
+        else if (Model.Catalog == "regions")
+        {
+            <div class="field">
+                <label asp-for="Name">Tên vùng trồng</label>
+                <input asp-for="Name" maxlength="200" placeholder="Ví dụ: Vùng dược liệu Sa Pa..." />
+                <span asp-validation-for="Name"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Address">Địa chỉ</label>
+                <input asp-for="Address" maxlength="255" placeholder="Xã/Phường, Huyện/Quận, Tỉnh/Thành phố..." />
+                <span asp-validation-for="Address"></span>
+            </div>
+            <div class="form-two">
+                <div class="field">
+                    <label asp-for="Size">Quy mô</label>
+                    <input asp-for="Size" maxlength="100" placeholder="Ví dụ: Hộ gia đình / Hợp tác xã / Tập trung" />
+                </div>
+                <div class="field">
+                    <label asp-for="Area">Diện tích</label>
+                    <input asp-for="Area" type="number" step="0.01" min="0" />
+                    <span asp-validation-for="Area"></span>
+                </div>
+            </div>
+            <div class="form-two">
+                <div class="field">
+                    <label asp-for="Cost">Chi phí</label>
+                    <input asp-for="Cost" type="number" step="0.01" min="0" />
+                    <span asp-validation-for="Cost"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Revenue">Doanh thu</label>
+                    <input asp-for="Revenue" type="number" step="0.01" min="0" />
+                    <span asp-validation-for="Revenue"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Notes">Ghi chú</label>
+                <textarea asp-for="Notes" rows="3"></textarea>
+            </div>
+            <p>Đơn vị diện tích và tiền đang chờ đối chiếu. Các số dưới đây giữ nguyên giá trị lưu trong CSDL. Tạm dừng nhập ba số liệu này.</p>
+
+            @* Nhóm chọn các cây dược liệu đang canh tác tại vùng trồng này *@
+            <div class="admin-relation-group">
+                <label class="admin-relation-title">Cây dược liệu canh tác tại vùng</label>
+                <p class="admin-relation-hint">Chọn các loài cây đang được trồng tại địa chỉ này.</p>
+                <div class="admin-check-grid">
+                    @foreach (var plant in plantOptions)
+                    {
+                        var isChecked = Model.SelectedPlantIds.Contains(plant.MaCay);
+                        <label class="admin-check-item @(isChecked ? "is-checked" : "")">
+                            <input type="checkbox" name="SelectedPlantIds" value="@plant.MaCay" checked="@isChecked" />
+                            <span>@plant.TenCay</span>
+                        </label>
+                    }
+                </div>
+            </div>
+        }
+        @* ==================== 7. DANH MỤC QUY TRÌNH CANH TÁC ==================== *@
+        else if (Model.Catalog == "processes")
+        {
+            <div class="form-two">
+                <div class="field">
+                    <label asp-for="PlantId">Cây dược liệu</label>
+                    <select asp-for="PlantId" asp-items="ViewBag.Plants">
+                        <option value="">-- Chọn cây --</option>
+                    </select>
+                    <span asp-validation-for="PlantId"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Name">Tên quy trình</label>
+                    <input asp-for="Name" maxlength="200" placeholder="Nhập tên quy trình" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="Purpose">Mục đích sử dụng</label>
+                <input asp-for="Purpose" maxlength="200" placeholder="Ví dụ: Thu củ chiết xuất tinh dầu / Dùng tươi làm dược liệu..." />
+            </div>
+            <div class="field">
+                <label asp-for="PlantingProcess">Quy trình trồng</label>
+                <textarea asp-for="PlantingProcess" rows="4" placeholder="Làm đất, chọn giống, thời vụ, mật độ gieo trồng..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="CareProcess">Quy trình chăm sóc</label>
+                <textarea asp-for="CareProcess" rows="4" placeholder="Tưới nước, bón phân, làm cỏ, phòng trừ sâu bệnh..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="HarvestProcess">Quy trình thu hái</label>
+                <textarea asp-for="HarvestProcess" rows="4" placeholder="Nhập thông tin thu hái theo nguồn đã đối chiếu..."></textarea>
+            </div>
+            <div class="field">
+                <label asp-for="Notes">Ghi chú kỹ thuật</label>
+                <textarea asp-for="Notes" rows="3"></textarea>
+            </div>
+        }
+
+        @if (Model.Catalog is "uses" or "processes")
+        {
+            <div class="field">
+                <label asp-for="Source">Nguồn tham khảo</label>
+                <input asp-for="Source" maxlength="500" placeholder="Tên tài liệu hoặc đường dẫn nguồn" />
+                <span asp-validation-for="Source"></span>
+            </div>
+        }
+
+        @* Nhóm nút lưu thay đổi và hủy quay về danh sách *@
+        <div class="form-actions">
+            <button class="btn btn-green" type="submit">Lưu thay đổi</button>
+            <a class="btn btn-outline" asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="@Model.Catalog">Hủy</a>
+        </div>
+    </form>
+</section>
+
+@if (Model.Catalog == "remedies")
+{
+    @section Scripts {
+        <script src="~/js/admin-ingredients.js" asp-append-version="true"></script>
+    }
+}

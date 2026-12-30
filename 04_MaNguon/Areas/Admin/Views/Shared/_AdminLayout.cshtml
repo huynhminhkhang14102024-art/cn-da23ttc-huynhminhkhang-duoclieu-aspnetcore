@@ -1,0 +1,262 @@
+@* Layout chính cho khu vực Quản trị (Admin) - gồm thanh điều hướng bên trái, thanh tiêu đề phía trên và vùng nội dung chính *@
+@{
+    // Xác định controller hiện tại để đánh dấu trạng thái đang chọn trên menu
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    // Xác định loại danh mục đang mở từ ViewData hoặc tham số truy vấn 'catalog'
+    var activeCatalog = (ViewData["ActiveCatalog"] as string ?? Context.Request.Query["catalog"].ToString()).Trim().ToLowerInvariant();
+
+    // Hàm hỗ trợ trả về class 'active' khi đang truy cập đúng danh mục tương ứng
+    string CatalogActive(string key) => currentController == "DatabaseCatalogs" && activeCatalog == key ? "active" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    @* Khai báo mã hóa ký tự, viewport và tiêu đề trang quản trị *@
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Quản trị Dược Liệu Việt</title>
+    <link rel="icon" href="~/images/favicon.svg" type="image/svg+xml" />
+
+    @* Nạp phông chữ Google Fonts (Be Vietnam Pro và Lora) *@
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+    @* Nạp các tệp CSS giao diện chung và giao diện khu vực Quản trị *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/catalogs.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-typography.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/admin-header-actions.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/typography-sync.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/interactions.css" asp-append-version="true" />
+</head>
+<body class="admin-body @(currentController == "Dashboard" ? "admin-dashboard-page" : "")">
+    <div class="admin-shell">
+        @* Thanh điều hướng bên trái (Sidebar) của trang quản trị *@
+        <aside class="admin-sidebar" id="admin-sidebar">
+            @* Logo và tên thương hiệu dẫn về trang chủ người dùng *@
+            <a class="brand admin-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <img class="brand-logo" src="~/images/logo-duoc-lieu.svg" alt="Dược Liệu Việt" />
+                <span>Dược Liệu Việt<small>QUẢN TRỊ HỆ THỐNG</small></span>
+            </a>
+
+            @* Nhóm menu quản lý các danh mục dữ liệu *@
+            <div class="sidebar-label">QUẢN LÝ DỮ LIỆU</div>
+            <nav class="admin-navigation" aria-label="Điều hướng quản trị">
+                @* Liên kết trang Tổng quan hệ thống *@
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="@(currentController == "Dashboard" ? "active" : "")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        </svg>
+                    </span>
+                    <span>Tổng quan hệ thống</span>
+                </a>
+
+                @* Liên kết quản lý Danh mục cây dược liệu *@
+                <a asp-area="Admin" asp-controller="DatabasePlants" asp-action="Index" class="@(currentController == "DatabasePlants" ? "active" : "")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                            <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                        </svg>
+                    </span>
+                    <span>Danh mục cây dược liệu</span>
+                </a>
+
+                @* Liên kết quản lý Nhóm cây dược liệu *@
+                <a asp-area="Admin" asp-controller="Inventory" asp-action="Index" class="@(currentController == "Inventory" ? "active" : "")">
+                    <span class="nav-icon" aria-hidden="true">▦</span>
+                    <span>Kho dược liệu</span>
+                </a>
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="groups" class="@CatalogActive("groups")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                            <path d="m3 12 9 4.5 9-4.5" />
+                            <path d="m3 16.5 9 4.5 9-4.5" />
+                        </svg>
+                    </span>
+                    <span>Nhóm cây dược liệu</span>
+                </a>
+
+                @* Liên kết quản lý Danh mục bệnh thường gặp *@
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="diseases" class="@CatalogActive("diseases")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z" />
+                            <path d="M12 9v6M9 12h6" />
+                        </svg>
+                    </span>
+                    <span>Danh mục bệnh thường gặp</span>
+                </a>
+
+                @* Liên kết quản lý Công dụng cây dược liệu *@
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="uses" class="@CatalogActive("uses")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3 4 7v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4Z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </span>
+                    <span>Công dụng cây dược liệu</span>
+                </a>
+
+                @* Liên kết quản lý Danh mục bài thuốc *@
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="remedies" class="@CatalogActive("remedies")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 14h16c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6Z" />
+                            <path d="M7 14c1.8-2.2 4.5-3.4 8-3.4M12 10l-2-3M15 10l2-4M7 20v1M17 20v1" />
+                        </svg>
+                    </span>
+                    <span>Danh mục bài thuốc</span>
+                </a>
+
+                @* Liên kết quản lý Tác dụng phụ bài thuốc *@
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="sideeffects" class="@CatalogActive("sideeffects")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                            <path d="M12 9v4" />
+                            <path d="M12 17h.01" />
+                        </svg>
+                    </span>
+                    <span>Tác dụng phụ bài thuốc</span>
+                </a>
+
+                @* Liên kết quản lý Địa chỉ vùng trồng *@
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="regions" class="@CatalogActive("regions")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                            <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                    </span>
+                    <span>Địa chỉ vùng trồng</span>
+                </a>
+
+                @* Liên kết quản lý Quy trình canh tác *@
+                <a asp-area="Admin" asp-controller="DatabaseCatalogs" asp-action="Index" asp-route-catalog="processes" class="@CatalogActive("processes")">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 20h10" />
+                            <path d="M12 20V10" />
+                            <path d="M12 11C12 6.8 8.8 4 4.5 4 4.5 8.2 7.4 11 12 11Z" />
+                            <path d="M12 13c0-3.8 2.8-6.5 7-6.5 0 3.8-2.6 6.5-7 6.5Z" />
+                        </svg>
+                    </span>
+                    <span>Quy trình canh tác</span>
+                </a>
+            </nav>
+
+            @* Các liên kết tiện ích ở cuối thanh điều hướng *@
+            <div class="admin-sidebar-bottom-links">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6" />
+                            <path d="M10 14 21 3" />
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        </svg>
+                    </span>
+                    <span>Xem trang người dùng</span>
+                </a>
+                <a asp-area="" asp-controller="Account" asp-action="ChangePassword">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                    </span>
+                    <span>Đổi mật khẩu</span>
+                </a>
+            </div>
+
+            @* Thẻ hiển thị thông tin tài khoản quản trị viên *@
+            <div class="sidebar-bottom">
+                <div class="side-profile-icon">AD</div>
+                <div>
+                    <strong>Quản trị viên</strong>
+                    <small>Quản lý thư viện dược liệu</small>
+                </div>
+            </div>
+        </aside>
+
+        @* Khu vực chính bên phải gồm thanh topbar và nội dung trang con *@
+        <div class="admin-main">
+            @* Thanh tiêu đề phía trên (Topbar) *@
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    @* Nút đóng/mở sidebar trên màn hình nhỏ *@
+                    <button type="button" class="admin-menu-toggle" aria-label="Mở menu quản trị" data-admin-toggle>
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+
+                    @* Nút quay lại trang trước (ẩn khi đang ở trang Tổng quan Dashboard) *@
+                    @if (!string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase))
+                    {
+                        <button type="button" class="admin-back-btn" data-go-back data-fallback="@Url.Action("Index", "Dashboard", new { area = "Admin" })" aria-label="Quay lại trang trước">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 12H5" />
+                                <path d="m12 19-7-7 7-7" />
+                            </svg>
+                            <span>Quay lại</span>
+                        </button>
+                    }
+
+                    @* Thanh đường dẫn vị trí hiện tại (Breadcrumb) *@
+                    <nav class="topbar-path" aria-label="Vị trí hiện tại">
+                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Quản trị</a>
+                        <span aria-hidden="true">/</span>
+                        <strong>@ViewData["Title"]</strong>
+                    </nav>
+                </div>
+
+                @* Trạng thái hoạt động và nút đăng xuất của quản trị viên *@
+                <div class="admin-top-actions">
+                    <span class="admin-online"><i></i> Đang hoạt động</span>
+                    <span class="admin-top-avatar" aria-label="Quản trị viên">AD</span>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-outline btn-small admin-logout">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            <span>Đăng xuất</span>
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            @* Vùng hiển thị thông báo tạm (Toast) và nội dung chi tiết từng trang con *@
+            <div class="admin-content">
+                @if (TempData["Success"] is string success)
+                {
+                    <div class="toast toast-success" role="status">✓ @success</div>
+                }
+                @if (TempData["Error"] is string error)
+                {
+                    <div class="toast toast-error" role="alert">@error</div>
+                }
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    @* Nạp tệp JavaScript dùng chung và section script riêng của từng trang *@
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/interactions.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

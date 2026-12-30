@@ -1,0 +1,814 @@
+/* ==========================================================================
+   Trang Chi tiết Cây dược liệu (Plant Details Page)
+   Mục đích: Định dạng toàn bộ trang hồ sơ chi tiết của một cây dược liệu gồm
+             breadcrumb, thẻ tổng quan (ảnh, phân loại, tên Latin, thông số,
+             nút yêu thích), thanh điều hướng nhanh các mục, 6 đặc điểm hình thái,
+             công dụng, bài thuốc, quy trình canh tác, vùng trồng, cây xem gần đây
+             và lưu ý học thuật.
+   ========================================================================== */
+
+/* === Khung nền trang & Đường dẫn điều hướng (Breadcrumbs) === */
+
+/* Nền chuyển sắc sáng dịu cho toàn bộ trang chi tiết cây dược liệu */
+.pd-page {
+    background: linear-gradient(180deg, #f5f7f1 0%, #fafbf8 32%, #ffffff 100%);
+    padding: 28px 0 76px;
+}
+
+/* Khung căn giữa nội dung tối đa 1180px */
+.pd-container {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+/* Đường dẫn phân cấp điều hướng trang */
+.pd-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 22px;
+    font-size: 13px;
+    color: #6d8073;
+}
+
+.pd-breadcrumbs a {
+    color: #2f6c47;
+    font-weight: 600;
+}
+
+.pd-breadcrumbs a:hover {
+    color: #15452e;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pd-breadcrumbs .pd-sep {
+    color: #b4c2b6;
+}
+
+.pd-breadcrumbs .pd-current {
+    color: #233b2e;
+    font-weight: 600;
+}
+
+/* === Thẻ tổng quan cây dược liệu (Hero Card) === */
+
+/* Bố cục 2 cột: ảnh cây bên trái và thông tin nhận diện bên phải */
+.pd-hero-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 38px;
+    align-items: center;
+    padding: 28px;
+    border: 1px solid #e1eae0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 34px rgba(24, 62, 50, 0.06);
+}
+
+/* Khung hiển thị ảnh chính cây dược liệu kèm nhãn chú thích mờ góc dưới */
+.pd-photo-wrap {
+    position: relative;
+    height: 410px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #edf3ea;
+    border: 1px solid #e5ede3;
+}
+
+.pd-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pd-photo-caption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    color: #2b543b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px rgba(18, 45, 32, 0.12);
+}
+
+.pd-info {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cụm nhãn nhóm cây và bộ phận sử dụng */
+.pd-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.pd-group-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #e9f5e8;
+    border: 1px solid #cde4cc;
+    color: #196b38;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pd-part-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f4f6f2;
+    color: #53685a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Tên tiếng Việt và danh pháp khoa học Latin của cây dược liệu */
+.pd-info h1 {
+    margin: 0 0 6px;
+    color: #15452e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(32px, 3.6vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+}
+
+.pd-latin {
+    margin: 0;
+    color: #5a7664;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+}
+
+.pd-divider {
+    height: 1px;
+    margin: 18px 0;
+    background: #e8efe6;
+}
+
+.pd-desc {
+    margin: 0 0 20px;
+    color: #3d5446;
+    font-size: 14.5px;
+    line-height: 1.8;
+}
+
+/* Bảng thông số tóm tắt (Họ thực vật, Bộ phận dùng, Phân bố...) */
+.pd-facts {
+    margin: 0 0 24px;
+    padding: 4px 16px;
+    border: 1px solid #ebf1e9;
+    border-radius: 12px;
+    background: #fafcf9;
+}
+
+.pd-facts > div {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf2eb;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.pd-facts > div:last-child {
+    border-bottom: 0;
+}
+
+.pd-facts dt {
+    color: #6f8275;
+    font-weight: 600;
+}
+
+.pd-facts dd {
+    margin: 0;
+    color: #1f3c2d;
+    font-weight: 600;
+}
+
+/* Thanh nút thao tác (Lưu yêu thích & Quay lại danh mục) */
+.pd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.pd-actions .pd-fav-form {
+    position: static !important;
+    margin: 0 !important;
+}
+
+.pd-fav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #19733b;
+    border-radius: 10px;
+    background: #19733b;
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    box-shadow: 0 5px 14px rgba(25, 115, 59, 0.2);
+}
+
+.pd-fav-btn:hover {
+    background: #135c2f;
+    border-color: #135c2f;
+    transform: translateY(-1px);
+}
+
+/* Trạng thái nút yêu thích đã được đánh dấu (nền hồng nhạt, chữ đỏ) */
+.pd-fav-btn.is-favorite {
+    background: #fff2f3;
+    border-color: #ebb7bc;
+    color: #c43744;
+    box-shadow: none;
+}
+
+.pd-fav-btn.is-favorite:hover {
+    background: #ffe6e8;
+    border-color: #df8e96;
+}
+
+.pd-fav-heart {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.pd-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #cfdcd0;
+    border-radius: 10px;
+    background: #fff;
+    color: #1d4a33;
+    font-size: 13.5px;
+    font-weight: 700;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.pd-back-btn:hover {
+    background: #f1f7ef;
+    border-color: #9ec0a2;
+    color: #14432a;
+}
+
+/* === Thanh nhảy nhanh các mục nội dung (Jump Nav) === */
+
+/* Các nút viên thuốc cuộn nhanh tới từng chuyên mục bên dưới */
+.pd-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 0 8px;
+}
+
+.pd-jump-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid #dfe8dd;
+    border-radius: 999px;
+    background: #fff;
+    color: #2c4e3b;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.pd-jump-nav a:hover {
+    background: #eef6ec;
+    border-color: #a9caa9;
+    color: #165930;
+}
+
+/* === Khối tiêu đề chuyên mục (Section Header) === */
+
+/* Khoảng cách trên và bù vị trí cuộn cho header dính */
+.pd-section {
+    margin-top: 46px;
+    scroll-margin-top: 90px;
+}
+
+.pd-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.pd-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 6px;
+    color: #2d7046;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.pd-kicker::before {
+    width: 26px;
+    height: 1.5px;
+    background: #89b58e;
+    content: "";
+}
+
+.pd-section-head h2 {
+    margin: 0;
+    color: #16402b;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(23px, 2.3vw, 29px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.pd-section-head h2 em {
+    color: #2d7a4a;
+    font-family: inherit;
+    font-style: normal;
+    font-weight: inherit;
+}
+
+.pd-section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border: 1px solid #d2e2d1;
+    border-radius: 9px;
+    background: #fff;
+    color: #1e6638;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pd-section-link:hover {
+    background: #19733b;
+    border-color: #19733b;
+    color: #fff;
+}
+
+/* === Lưới 6 đặc điểm hình thái thực vật === */
+
+/* Lưới 3 cột hiển thị Rễ, Thân, Lá, Hoa, Quả, Hạt */
+.pd-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pd-feature-card {
+    padding: 20px 22px;
+    border: 1px solid #e3ebe1;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(24, 62, 50, 0.04);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.pd-feature-card:hover {
+    border-color: #bdd6be;
+    box-shadow: 0 10px 22px rgba(24, 62, 50, 0.08);
+    transform: translateY(-2px);
+}
+
+.pd-feature-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 11px;
+}
+
+.pd-feature-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border-radius: 10px;
+    background: #ebf5e9;
+    color: #1c6e3b;
+}
+
+.pd-feature-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.pd-feature-card h3 {
+    margin: 0;
+    color: #173f2c;
+    font-family: var(--display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.pd-feature-card p {
+    margin: 0;
+    color: #465d4f;
+    font-size: 13.5px;
+    line-height: 1.72;
+}
+
+.pd-feature-card .pd-empty-text {
+    color: #8b9a8e;
+    font-style: italic;
+}
+
+/* === Lưới thẻ thông tin 2 cột (Công dụng, Bài thuốc, Vùng trồng) === */
+
+.pd-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.pd-info-card {
+    padding: 22px 24px;
+    border: 1px solid #e2ebe0;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(24, 62, 50, 0.04);
+}
+
+.pd-info-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.pd-info-card h3 {
+    margin: 0;
+    color: #16402b;
+    font-family: var(--display);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+}
+
+.pd-info-card h3 a {
+    color: #16402b;
+}
+
+.pd-info-card h3 a:hover {
+    color: #19733b;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pd-info-card p {
+    margin: 0 0 8px;
+    color: #445a4d;
+    font-size: 13.5px;
+    line-height: 1.72;
+}
+
+.pd-info-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Nhãn xác thực nguồn tài liệu khoa học */
+.pd-verified-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #e9f6ea;
+    color: #1d6c3a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Hộp lưu ý thận trọng / chống chỉ định tông vàng đất */
+.pd-caution-box {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-left: 3px solid #d4a657;
+    border-radius: 6px;
+    background: #fdf9ef;
+    color: #6e5932;
+    font-size: 12.5px;
+    line-height: 1.6;
+}
+
+.pd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 10px;
+}
+
+.pd-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eff5ed;
+    color: #245c39;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* === Quy trình canh tác & Chế biến theo các bước === */
+
+/* Thẻ quy trình kỹ thuật kèm thanh bước 3 cột */
+.pd-process-card {
+    padding: 24px 26px;
+    border: 1px solid #e1eae0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(24, 62, 50, 0.045);
+    margin-bottom: 16px;
+}
+
+.pd-process-card:last-child {
+    margin-bottom: 0;
+}
+
+.pd-process-header {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #edf2eb;
+}
+
+.pd-process-header h3 {
+    margin: 0 0 6px;
+    color: #16402b;
+    font-family: var(--display);
+    font-size: 17.5px;
+    font-weight: 700;
+}
+
+.pd-process-purpose {
+    margin: 0;
+    color: #296b41;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.pd-process-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pd-step-box {
+    padding: 16px 18px;
+    border: 1px solid #e7efe5;
+    border-radius: 12px;
+    background: #f9fbf7;
+}
+
+.pd-step-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    color: #185831;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.pd-step-num {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: #19733b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.pd-step-box p {
+    margin: 0;
+    color: #445b4d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.pd-process-meta {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed #e1eae0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: #677a6d;
+    font-size: 12.5px;
+}
+
+/* === Chỉ số thống kê vùng trồng dược liệu === */
+
+/* Hàng 3 ô chỉ số (diện tích, sản lượng, khí hậu/độ cao) */
+.pd-region-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #edf2eb;
+}
+
+.pd-region-metrics > div {
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: #f6faf4;
+}
+
+.pd-region-metrics small {
+    display: block;
+    color: #708275;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.pd-region-metrics strong {
+    display: block;
+    margin-top: 2px;
+    color: #17462d;
+    font-size: 13.5px;
+    font-weight: 700;
+}
+
+/* === Danh sách cây dược liệu xem gần đây === */
+
+/* Lưới 4 cột thẻ nhỏ dẫn nhanh lại các cây vừa xem */
+.pd-recent-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pd-recent-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e2ebe0;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pd-recent-card:hover {
+    border-color: #9ec0a2;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(24, 62, 50, 0.08);
+}
+
+.pd-recent-card img {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #edf3ea;
+}
+
+.pd-recent-card strong {
+    display: block;
+    color: #193e2b;
+    font-size: 13.5px;
+    line-height: 1.3;
+}
+
+.pd-recent-card small {
+    display: block;
+    margin-top: 2px;
+    color: #728477;
+    font-size: 11.5px;
+    font-style: italic;
+}
+
+/* === Lưu ý học thuật & Khuyến cáo y tế === */
+
+/* Khung khuyến cáo viền trái màu vàng đồng ở cuối trang */
+.pd-medical-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 38px;
+    padding: 16px 20px;
+    border: 1px solid #ebe1c8;
+    border-left: 4px solid #c69a47;
+    border-radius: 12px;
+    background: #fdfaf2;
+    color: #6b5936;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.pd-medical-note strong {
+    display: block;
+    margin-bottom: 2px;
+    color: #544425;
+    font-size: 13.5px;
+}
+
+.pd-medical-note p {
+    margin: 0;
+}
+
+/* === Giao diện đáp ứng (Responsive) === */
+
+/* Màn hình máy tính bảng (<= 980px): chuyển hero sang 1 cột, lưới tính năng sang 2 cột */
+@media (max-width: 980px) {
+    .pd-hero-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+    }
+
+    /* Khung hiển thị ảnh chính cây dược liệu kèm nhãn chú thích mờ góc dưới */
+.pd-photo-wrap {
+        height: 340px;
+    }
+
+    .pd-feature-grid,
+    .pd-process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pd-recent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Màn hình điện thoại (<= 640px): thu gọn toàn bộ lưới về 1 cột */
+@media (max-width: 640px) {
+    /* Khung căn giữa nội dung tối đa 1180px */
+.pd-container {
+        width: calc(100% - 28px);
+    }
+
+    /* Khung hiển thị ảnh chính cây dược liệu kèm nhãn chú thích mờ góc dưới */
+.pd-photo-wrap {
+        height: 260px;
+    }
+
+    .pd-facts > div {
+        grid-template-columns: 1fr;
+        gap: 3px;
+    }
+
+    .pd-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .pd-feature-grid,
+    .pd-card-grid,
+    .pd-process-steps,
+    .pd-recent-grid {
+        grid-template-columns: 1fr;
+    }
+}

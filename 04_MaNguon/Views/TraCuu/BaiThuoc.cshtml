@@ -1,0 +1,299 @@
+@* Trang Tra cứu Bài thuốc & Tác dụng phụ - hiển thị thành phần dược liệu kèm bộ phận dùng & liều lượng, bệnh hỗ trợ, cách dùng và liên kết xem chi tiết *@
+@model DuocLieuMVC.ViewModels.BaiThuocIndexVm
+@{
+    // Thiết lập tiêu đề trang
+    ViewData["Title"] = Model.Title;
+}
+
+@section Styles {
+    @* Nạp tệp CSS giao diện tra cứu dùng chung *@
+    <link rel="stylesheet" href="~/css/uses-lookup.css" asp-append-version="true" />
+}
+
+@* Khu vực Hero giới thiệu chuyên mục Bài thuốc và 4 thẻ số liệu truy vấn từ CSDL *@
+<section class="uses-hero remedies-hero">
+    <div class="uses-hero-backdrop" aria-hidden="true">
+        <img class="uses-hero-photo" src="~/images/tra_cuu_theo_bai_thuoc.jpg" alt="" />
+    </div>
+
+    <div class="uses-container uses-hero-inner">
+        <div class="uses-hero-copy">
+            <nav class="uses-breadcrumbs uses-anim-in" style="--delay:0ms" aria-label="Đường dẫn">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5 12 3l9 7.5" />
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+                    </svg>
+                    Trang chủ
+                </a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Bài thuốc</span>
+            </nav>
+
+            <h1 class="uses-anim-in" style="--delay:90ms">
+                Danh mục <em>bài thuốc</em>
+            </h1>
+
+            <p class="uses-hero-lead uses-anim-in" style="--delay:190ms">@Model.Description</p>
+        </div>
+
+        @* Bốn thẻ thống kê thực tế từ CSDL: tổng bài thuốc, cây cấu thành, bệnh liên quan và tác dụng phụ *@
+        <div class="uses-hero-stats uses-anim-in" style="--delay:240ms">
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon" aria-hidden="true">♨</span>
+                <div>
+                    <strong data-count-target="@Model.TotalRemedies">@Model.TotalRemedies</strong>
+                    <small>Bài thuốc</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-emerald" aria-hidden="true">♧</span>
+                <div>
+                    <strong data-count-target="@Model.TotalPlantsUsed">@Model.TotalPlantsUsed</strong>
+                    <small>Cây dược liệu cấu thành</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-teal" aria-hidden="true">♥</span>
+                <div>
+                    <strong data-count-target="@Model.TotalDiseasesCovered">@Model.TotalDiseasesCovered</strong>
+                    <small>Bệnh liên quan</small>
+                </div>
+            </div>
+            <div class="uses-stat-tile">
+                <span class="uses-stat-icon uses-stat-icon-gold" aria-hidden="true">⚠</span>
+                <div>
+                    <strong data-count-target="@Model.TotalSideEffectsCount">@Model.TotalSideEffectsCount</strong>
+                    <small>Tác dụng phụ ghi nhận</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Vùng làm việc chính: tìm kiếm, lọc bài thuốc, lưới thẻ bài thuốc và khuyến cáo sức khỏe *@
+<section class="uses-workspace">
+    <div class="uses-container">
+        @* Dải hiển thị từ khóa đang lọc (nếu có) *@
+        @if (!string.IsNullOrWhiteSpace(Model.Query))
+        {
+            <div class="uses-query-banner uses-anim-in" style="--delay:80ms">
+                <div class="uses-query-banner-text">
+                    <span>Đang lọc theo từ khóa: <strong>“@Model.Query”</strong></span>
+                </div>
+                <a class="uses-query-reset" asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">Xem tất cả bài thuốc ✕</a>
+            </div>
+        }
+
+        @* Thanh điều khiển tìm kiếm, sắp xếp và lọc nhanh theo tác dụng phụ *@
+        <div class="uses-control-panel uses-anim-in" style="--delay:120ms">
+            <div class="uses-control-top">
+                <form class="uses-search-box" asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc" method="get" role="search">
+                    <span class="uses-search-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="10.8" cy="10.8" r="6.8" />
+                            <path d="m16 16 4.5 4.5" />
+                        </svg>
+                    </span>
+                    <input type="search" name="q" value="@Model.Query" placeholder="Tìm tên bài thuốc, cây thành phần, bộ phận dùng, bệnh..." aria-label="Tìm bài thuốc" data-uses-search />
+                    <button type="button" class="uses-search-clear" data-uses-clear aria-label="Xóa từ khóa" @(string.IsNullOrWhiteSpace(Model.Query) ? "hidden" : null)>✕</button>
+                    <button type="submit" class="uses-search-submit">Tìm kiếm</button>
+                </form>
+
+                <div class="uses-control-right">
+                    <label class="uses-sort-box">
+                        <select aria-label="Sắp xếp bài thuốc" data-uses-sort>
+                            <option value="plant-az">Tên bài thuốc: A → Z</option>
+                            <option value="plant-za">Tên bài thuốc: Z → A</option>
+                        </select>
+                    </label>
+                    <div class="uses-live-counter" aria-live="polite">
+                        <span class="uses-counter-dot" aria-hidden="true"></span>
+                        <span>Hiển thị <strong data-uses-count>@Model.Items.Count</strong> / @Model.Items.Count bài thuốc</span>
+                    </div>
+                </div>
+            </div>
+
+            @* Hàng chip lọc nhanh dựa trên dữ liệu thực tế (có hoặc không có cảnh báo tác dụng phụ) *@
+            <div class="uses-filter-row" role="group" aria-label="Lọc nhanh bài thuốc">
+                <button type="button" class="uses-chip active" data-uses-filter="all" aria-pressed="true">Tất cả <small>@Model.Items.Count</small></button>
+                <button type="button" class="uses-chip" data-uses-filter="has-sideeffects" aria-pressed="false">Có cảnh báo tác dụng phụ <small>@Model.Items.Count(x => x.SideEffects.Count > 0)</small></button>
+            </div>
+        </div>
+
+        @* Hiển thị trạng thái rỗng hoặc lưới danh sách bài thuốc *@
+        @if (Model.Items.Count == 0)
+        {
+            <section class="uses-empty-state">
+                <div class="uses-empty-icon" aria-hidden="true">🍃</div>
+                <h2>Chưa có bài thuốc phù hợp</h2>
+                <p>Thử từ khóa khác hoặc quay lại danh mục đầy đủ.</p>
+                <a class="uses-btn-primary" asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc">Xem tất cả bài thuốc</a>
+            </section>
+        }
+        else
+        {
+            <section class="uses-grid" data-uses-grid aria-label="Danh sách bài thuốc">
+                @foreach (var item in Model.Items)
+                {
+                    var hasSideEffects = item.SideEffects.Count > 0;
+                    var searchBlob = $"{item.Name} {item.Preparation} {item.Usage} {item.Dosage} {item.Caution} {string.Join(' ', item.Ingredients.Select(i => i.PlantName + " " + i.UsedPart + " " + i.DosageText))} {string.Join(' ', item.Diseases)} {string.Join(' ', item.SideEffects.Select(s => s.Name + " " + s.Description))}";
+                    <article class="uses-card uses-cat-detox"
+                             data-uses-card
+                             data-category="@(hasSideEffects ? "has-sideeffects" : "standard")"
+                             data-plant="@item.Name"
+                             data-disease="@(item.Diseases.FirstOrDefault() ?? "")"
+                             data-search-text="@searchBlob">
+                        <div class="uses-card-spotlight" aria-hidden="true"></div>
+
+                        <div class="uses-card-body">
+                            @* Nhãn số vị thuốc thành phần và cảnh báo tác dụng phụ từ CSDL *@
+                            <div class="uses-card-badges">
+                                <span class="uses-badge-cat">@item.Ingredients.Count vị thuốc</span>
+                                @if (hasSideEffects)
+                                {
+                                    <span class="uses-badge-group" style="background:#fdeceb;color:#a52f29">⚠ @item.SideEffects.Count tác dụng phụ</span>
+                                }
+                            </div>
+
+                            <h2 style="margin:2px 0 4px;font-size:20px;color:#153e27">
+                                <a asp-area="" asp-controller="TraCuu" asp-action="ChiTietBaiThuoc" asp-route-id="@item.Id" style="color:inherit;text-decoration:none">
+                                    @item.Name
+                                </a>
+                            </h2>
+
+                            @* Danh sách thành phần dược liệu kèm BỘ PHẬN DÙNG và LIỀU LƯỢNG/ĐƠN VỊ TÍNH *@
+                            @if (item.Ingredients.Count > 0)
+                            {
+                                <div>
+                                    <span class="uses-block-label">Thành phần dược liệu (Cây — Bộ phận dùng — Liều lượng)</span>
+                                    <div class="uses-pill-list">
+                                        @foreach (var ing in item.Ingredients)
+                                        {
+                                            <a class="uses-link-pill" asp-area="" asp-controller="CayDuocLieu" asp-action="Details" asp-route-id="@ing.PlantId">
+                                                <strong>@ing.PlantName</strong>
+                                                @if (!string.IsNullOrWhiteSpace(ing.UsedPart))
+                                                {
+                                                    <small>— @ing.UsedPart</small>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(ing.DosageText))
+                                                {
+                                                    <small>(@ing.DosageText)</small>
+                                                }
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            @* Dải liệt kê các bệnh và công dụng chính mà bài thuốc hỗ trợ điều trị *@
+                            @if (item.Diseases.Count > 0)
+                            {
+                                <div class="uses-disease-strip" style="margin:0">
+                                    <span class="uses-disease-label">Công dụng / Bệnh hỗ trợ</span>
+                                    <span class="uses-disease-link">@string.Join(", ", item.Diseases)</span>
+                                </div>
+                            }
+
+                            @* Hướng dẫn cách bào chế, cách dùng / cách uống và liều lượng *@
+                            @if (!string.IsNullOrWhiteSpace(item.Preparation) || !string.IsNullOrWhiteSpace(item.Usage) || !string.IsNullOrWhiteSpace(item.Dosage))
+                            {
+                                <div class="uses-effect-block">
+                                    @if (!string.IsNullOrWhiteSpace(item.Preparation))
+                                    {
+                                        <p style="-webkit-line-clamp:unset;margin-bottom:6px"><strong>Cách bào chế:</strong> @item.Preparation</p>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(item.Usage))
+                                    {
+                                        <p style="-webkit-line-clamp:unset;margin-bottom:6px"><strong>Cách dùng:</strong> @item.Usage</p>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(item.Dosage))
+                                    {
+                                        <p style="-webkit-line-clamp:unset"><strong>Liều lượng dùng:</strong> @item.Dosage</p>
+                                    }
+                                </div>
+                            }
+
+                            @* Danh sách tác dụng phụ cần lưu ý kèm mức độ và cách xử lý *@
+                            @if (item.SideEffects.Count > 0)
+                            {
+                                <div>
+                                    <span class="uses-block-label" style="color:#a52f29">Tác dụng phụ cần lưu ý</span>
+                                    <div class="uses-sideeffect-list">
+                                        @foreach (var effect in item.SideEffects)
+                                        {
+                                            <div class="uses-sideeffect-item">
+                                                <div class="uses-sideeffect-head">
+                                                    <strong>@effect.Name</strong>
+                                                    @if (!string.IsNullOrWhiteSpace(effect.Severity))
+                                                    {
+                                                        <span class="uses-severity-badge">Mức độ: @effect.Severity</span>
+                                                    }
+                                                </div>
+                                                @if (!string.IsNullOrWhiteSpace(effect.Description))
+                                                {
+                                                    <p>@effect.Description</p>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(effect.HandlingMethod))
+                                                {
+                                                    <p><strong>Xử lý:</strong> @effect.HandlingMethod</p>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(effect.Caution))
+                                                {
+                                                    <p><strong>Lưu ý:</strong> @effect.Caution</p>
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+                            @* Lưu ý chung của bài thuốc *@
+                            @if (!string.IsNullOrWhiteSpace(item.Caution))
+                            {
+                                <div class="uses-caution-block">
+                                    <span class="uses-caution-icon" aria-hidden="true">ⓘ</span>
+                                    <p style="-webkit-line-clamp:unset"><strong>Lưu ý bài thuốc:</strong> @item.Caution</p>
+                                </div>
+                            }
+                        </div>
+
+                        @* Chân thẻ hiển thị nguồn tham khảo và nút mở trang chi tiết bài thuốc *@
+                        <div class="uses-card-footer">
+                            <div class="uses-source-meta">
+                                @if (!string.IsNullOrWhiteSpace(item.ReferenceSource))
+                                {
+                                    <span class="uses-source-pill">
+                                        <span>Nguồn: @item.ReferenceSource</span>
+                                    </span>
+                                }
+                            </div>
+                            <a class="uses-btn-detail" asp-area="" asp-controller="TraCuu" asp-action="ChiTietBaiThuoc" asp-route-id="@item.Id">
+                                Xem chi tiết bài thuốc <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                }
+            </section>
+
+            @* Thông báo khi bộ lọc tức thời không tìm thấy kết quả *@
+            <div class="uses-no-results" data-uses-no-results hidden>
+                <span aria-hidden="true">🍃</span>
+                <h3>Không tìm thấy bài thuốc phù hợp</h3>
+                <p>Thử bỏ bộ lọc hoặc tìm bằng từ khóa khác.</p>
+                <button type="button" class="uses-btn-primary" data-uses-reset-all>Đặt lại bộ lọc</button>
+            </div>
+        }
+
+        @* Khuyến cáo an toàn sức khỏe ở cuối trang *@
+        <aside class="uses-disclaimer">
+            <span class="uses-disclaimer-icon" aria-hidden="true">ⓘ</span>
+            <p><strong>Lưu ý sức khỏe:</strong> Thông tin bài thuốc và tác dụng phụ chỉ phục vụ học tập, tra cứu; không tự ý áp dụng hoặc thay thế tư vấn, kê đơn của bác sĩ chuyên khoa.</p>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    @* Script hỗ trợ tìm kiếm nhanh, lọc và sắp xếp danh sách bài thuốc *@
+    <script src="~/js/uses-lookup.js" asp-append-version="true"></script>
+}

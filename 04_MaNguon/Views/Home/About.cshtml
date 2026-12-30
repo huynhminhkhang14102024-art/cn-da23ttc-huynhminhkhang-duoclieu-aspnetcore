@@ -1,0 +1,186 @@
+@* Trang Giới thiệu hệ thống Quản lý Cây Dược Liệu - toàn bộ số liệu thống kê được truy vấn trực tiếp từ SQL Server qua BLL/DAL (không hardcode) *@
+@model DuocLieuMVC.ViewModels.AboutStatsVm
+@{
+    // Thiết lập tiêu đề trang
+    ViewData["Title"] = "Giới thiệu";
+}
+
+@section Styles {
+    @* Nạp các tệp CSS định dạng riêng cho trang Giới thiệu *@
+    <link rel="stylesheet" href="~/css/about.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/about-polish.css" asp-append-version="true" />
+}
+
+@* Tiêu đề mở đầu trang và đường dẫn điều hướng (Breadcrumb) *@
+<section class="about-page-heading">
+    <div class="about-container">
+        <h1>Giới thiệu</h1>
+        <nav class="about-breadcrumbs" aria-label="Đường dẫn">
+            <a asp-area="" asp-controller="Home" asp-action="Index">Trang chủ</a>
+            <span aria-hidden="true">»</span>
+            <span aria-current="page">Giới thiệu</span>
+        </nav>
+    </div>
+</section>
+
+@* Nội dung giới thiệu hệ thống, cấu trúc chức năng và số liệu thực tế từ CSDL *@
+<section class="about-content about-container">
+    @* Bố cục 2 cột: bài viết giới thiệu bên trái và 6 liên kết tra cứu nhanh bên phải *@
+    <div class="about-layout">
+        <div class="about-copy">
+            <span class="about-section-kicker">VỀ THƯ VIỆN DƯỢC LIỆU</span>
+            <h2>Kết nối tri thức,<br />khám phá cây thuốc Việt.</h2>
+            <p class="about-lead">Một không gian để tìm hiểu cây dược liệu, khám phá bài thuốc và tiếp cận kiến thức về nguồn tài nguyên thực vật Việt Nam.</p>
+            <p>Thư viện Dược liệu được xây dựng với mong muốn tập hợp thông tin cây thuốc theo một cách rõ ràng, dễ tìm kiếm và thuận tiện cho việc học tập. Từ tên gọi, đặc điểm hình thái đến bộ phận dùng, mỗi mục dữ liệu giúp bạn có thêm góc nhìn về cây dược liệu.</p>
+            <p>Bạn có thể bắt đầu từ một loài cây quen thuộc, tìm theo bệnh hoặc công dụng, rồi xem các bài thuốc, vùng trồng và quy trình canh tác có liên quan. Các nội dung được liên kết để việc khám phá kiến thức liền mạch hơn.</p>
+            <div class="about-purpose">
+                <strong>Tri thức gần gũi, tra cứu thuận tiện</strong>
+                <p>Phục vụ học tập, tìm hiểu và quản lý thông tin dược liệu; góp phần khơi gợi sự quan tâm đến việc gìn giữ nguồn cây thuốc.</p>
+            </div>
+            <div class="about-intro-actions">
+                <a class="btn btn-green" asp-controller="CayDuocLieu" asp-action="Index">Khám phá cây dược liệu <span aria-hidden="true">↗</span></a>
+                <a class="about-text-link" href="#chuyen-gia">Các chuyên gia <span aria-hidden="true">↓</span></a>
+            </div>
+        </div>
+
+        @* Cột bên phải: 6 liên kết ảnh tới các chuyên mục tra cứu chính *@
+        <aside class="about-quick-links" aria-label="Tra cứu nhanh">
+            <a asp-area="" asp-controller="CayDuocLieu" asp-action="Index" aria-label="Danh mục cây thuốc">
+                <img src="~/images/danh_muc_cay_thuoc.jpg" alt="" loading="lazy" />
+                <span>Danh mục cây thuốc</span>
+            </a>
+            <a asp-area="" asp-controller="TraCuu" asp-action="Benh" aria-label="Tra cứu theo bệnh">
+                <img src="~/images/tra_cuu_theo_benh.jpg" alt="" loading="lazy" />
+                <span>Tra cứu theo bệnh</span>
+            </a>
+            <a asp-area="" asp-controller="TraCuu" asp-action="CongDung" aria-label="Công dụng dược liệu">
+                <img src="~/images/medicinal-herbs-background.jpg" alt="" loading="lazy" />
+                <span>Công dụng dược liệu</span>
+            </a>
+            <a asp-area="" asp-controller="TraCuu" asp-action="BaiThuoc" aria-label="Bài thuốc và tác dụng phụ">
+                <img src="~/images/tra_cuu_theo_bai_thuoc.jpg" alt="" loading="lazy" />
+                <span>Bài thuốc &amp; tác dụng phụ</span>
+            </a>
+            <a asp-area="" asp-controller="TraCuu" asp-action="VungTrong" aria-label="Vùng trồng dược liệu">
+                <img src="~/images/anh_duoc_lieu.jpg" alt="" loading="lazy" />
+                <span>Vùng trồng dược liệu</span>
+            </a>
+            <a asp-area="" asp-controller="TraCuu" asp-action="QuyTrinh" aria-label="Quy trình canh tác">
+                <img src="~/images/about-hero-bg.jpg" alt="" loading="lazy" />
+                <span>Quy trình canh tác</span>
+            </a>
+        </aside>
+    </div>
+
+    @* Dải số liệu thống kê thực tế truy vấn trực tiếp từ SQL Server (Model: AboutStatsVm) *@
+    <div class="about-stats" aria-label="Thống kê dữ liệu hiện có trong cơ sở dữ liệu">
+        <div class="about-stat">
+            <span class="about-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.5 3.5C13.2 4 8.3 7.7 7.4 14.8c4.8.8 9.5-1.1 12-5.8-3.1.2-5.8 1.5-8.2 3.8" />
+                    <path d="M4 20c2.4-5.2 5.7-8.8 10.1-11.2" />
+                </svg>
+            </span>
+            <p>
+                <strong>@Model.PlantCount</strong>
+                <small>Cây dược liệu (@Model.GroupCount nhóm)</small>
+            </p>
+        </div>
+
+        <div class="about-stat">
+            <span class="about-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 14h16c0 3.3-2.7 6-6 6h-4c-3.3 0-6-2.7-6-6Z" />
+                    <path d="M7 14c1.8-2.2 4.5-3.4 8-3.4M12 10l-2-3M15 10l2-4M7 20v1M17 20v1" />
+                </svg>
+            </span>
+            <p>
+                <strong>@Model.RemedyCount</strong>
+                <small>Bài thuốc trong thư viện</small>
+            </p>
+        </div>
+
+        <div class="about-stat">
+            <span class="about-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="7" width="16" height="14" rx="2" />
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2M12 11v6M9 14h6" />
+                </svg>
+            </span>
+            <p>
+                <strong>@Model.DiseaseCount</strong>
+                <small>Bệnh lý trong danh mục</small>
+            </p>
+        </div>
+
+        <div class="about-stat">
+            <span class="about-stat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
+                    <path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
+                </svg>
+            </span>
+            <p>
+                <strong>@Model.RegionCount / @Model.ProcessCount</strong>
+                <small>Vùng trồng / Quy trình canh tác</small>
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="about-values-section about-container" aria-labelledby="about-values-title">
+    <div class="about-section-heading">
+        <span class="about-section-kicker">ĐỒNG HÀNH CÙNG BẠN</span>
+        <h2 id="about-values-title">Từ tra cứu đến hiểu biết</h2>
+        <p>Những tiện ích giúp bạn khám phá thư viện theo cách của mình.</p>
+    </div>
+    <div class="about-values-grid">
+        <article class="about-value-card"><span aria-hidden="true">01 / KHÁM PHÁ</span><h3>Hiểu về từng loài cây</h3><p>Tìm theo tên và nhóm cây; xem hình ảnh, đặc điểm, bộ phận dùng và thông tin liên quan.</p></article>
+        <article class="about-value-card"><span aria-hidden="true">02 / KẾT NỐI</span><h3>Tra cứu theo nhu cầu</h3><p>Khám phá mối liên hệ giữa bệnh, công dụng và bài thuốc trong các danh mục của thư viện.</p></article>
+        <article class="about-value-card"><span aria-hidden="true">03 / LƯU GIỮ</span><h3>Dễ dàng xem lại</h3><p>Đánh dấu cây yêu thích và xem lại những cây vừa tìm hiểu trong phiên truy cập của bạn.</p></article>
+    </div>
+</section>
+
+<section class="about-experts-section about-container" id="chuyen-gia" aria-labelledby="about-experts-title">
+    <div class="about-section-heading">
+        <span class="about-section-kicker">CON NGƯỜI &amp; TRI THỨC</span>
+        <h2 id="about-experts-title">Các chuyên gia</h2>
+        <p>Tìm hiểu công việc và những đóng góp của các chuyên gia trong nghiên cứu dược liệu, cây thuốc và y học.</p>
+    </div>
+    <div class="about-experts-grid">
+        @foreach (var expert in new (string Name, string Image, string Field, string Bio, string SourceName, string SourceUrl)[]
+        {
+            ("GS.TS. Nguyễn Văn Mùi", "Ng_van_mui.png", "Nghiên cứu viêm gan virus",
+                "Từng giữ chức Phó Giám đốc Bệnh viện Quân y 103. Ông nghiên cứu viêm gan virus và phối hợp với Viện Dược liệu tìm hiểu các cây thuốc như cà gai leo và nhân trần.",
+                "Báo Dân trí", "https://dantri.com.vn/suc-khoe/gs-nguyen-van-mui-va-hanh-trinh-di-tim-cay-thuoc-bao-ve-la-gan-nguoi-viet-20210514065708355.htm"),
+            ("PGS.TS. Nguyễn Thượng Dong", "Ng_thuong_dong.png", "Dược liệu và đông dược",
+                "Nguyên Viện trưởng Viện Dược liệu. Ông chủ biên sách Nghiên cứu phát triển dược liệu và đông dược ở Việt Nam, tập hợp các nghiên cứu về cây thuốc và kỹ thuật trồng dược liệu.",
+                "Thư viện Quốc gia Việt Nam", "https://www.emiclib.com/Item/ItemDetail/1239788"),
+            ("TS. Ngô Đức Phương", "Ngo_duc_phuong.png", "Nhận diện và bảo tồn cây thuốc",
+                "Ông khảo sát cây thuốc tại nhiều vùng của Việt Nam và chia sẻ kinh nghiệm nhận diện, thu hái, chế biến dược liệu theo hướng khai thác bền vững.",
+                "Tra cứu Dược liệu", "https://tracuuduoclieu.vn/ts-ngo-duc-phuong"),
+            ("Ngô Văn Trại", "ngo-van-trai.png", "Danh pháp thực vật",
+                "Từng công tác tại Phòng Tài nguyên của Viện Dược liệu. Ông tham gia biên soạn Danh lục cây thuốc Việt Nam, công trình tổng hợp kết quả điều tra và danh mục cây thuốc trong nước.",
+                "Thư viện Đại học Y Dược Hải Phòng", "https://lib.hpmu.edu.vn/Catalog/BibInfo.aspx?bib_id=5008"),
+            ("PGS.TS. Nguyễn Duy Thuần", "Ng-duy_thuan.png", "Dược học và y học cổ truyền",
+                "Giảng dạy dược học tại Học viện Y – Dược học cổ truyền Việt Nam. Ông từng phụ trách ban giám khảo chuyên ngành dược liệu tại Hội nghị Khoa học và Công nghệ tuổi trẻ.",
+                "Học viện Y – Dược học cổ truyền Việt Nam", "https://vutm.edu.vn/vi/tin-tuc-18.nd/sinh-vien-hoc-vien-ydhct-viet-nam-dat-giai-xuat-sac-tai-hoi-nghi-khoa-hoc-va-cong-nghe-tuoi-tre.html")
+        })
+        {
+            <article class="about-expert-card">
+                <div class="about-expert-portrait"><img src="~/images/@expert.Image" alt="@expert.Name" loading="lazy" width="240" height="280" /></div>
+                <div class="about-expert-copy">
+                    <h3>@expert.Name</h3>
+                    <p class="about-expert-field">@expert.Field</p>
+                    <p class="about-expert-bio">@expert.Bio</p>
+                    <a class="about-expert-source" href="@expert.SourceUrl" aria-label="Nguồn về @expert.Name – @expert.SourceName">@expert.SourceName <span aria-hidden="true">↗</span></a>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="about-reading-note about-container">
+    <div><span class="about-section-kicker">BẮT ĐẦU HÀNH TRÌNH KHÁM PHÁ</span><h2>Mỗi loài cây, một câu chuyện để tìm hiểu.</h2><p>Nội dung phục vụ tham khảo và học tập. Khi sử dụng dược liệu cho sức khỏe, hãy trao đổi với người có chuyên môn.</p></div>
+    <a class="btn btn-green" asp-controller="CayDuocLieu" asp-action="Index">Mở thư viện cây thuốc →</a>
+</section>

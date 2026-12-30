@@ -1,0 +1,11 @@
+**/bin
+**/obj
+.git
+.vscode
+*.db
+*.db-shm
+*.db-wal
+*.zip
+node_modules
+App_Data
+*.user

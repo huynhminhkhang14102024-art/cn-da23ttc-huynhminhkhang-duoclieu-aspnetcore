@@ -1,0 +1,438 @@
+/* 
+   Trang Giới thiệu hệ thống (About Page - Base Styles)
+   Mục đích: Định dạng bố cục nền tảng cho trang Giới thiệu gồm tiêu đề đầu trang,
+             breadcrumb, cột nội dung chính, hộp trích dẫn nhà sáng lập,
+             danh sách chuyên mục, dải số liệu thống kê và các thẻ liên kết nhanh.
+    */
+
+/*  Khung bao & Phần đầu trang Giới thiệu  */
+
+/* Khung căn giữa nội dung trang giới thiệu */
+.about-container {
+    width: min(1180px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+/* Thanh tiêu đề đầu trang */
+.about-page-heading {
+    background: #eee;
+    padding: 5px 0 11px;
+}
+
+/* Tiêu đề chính H1 của trang Giới thiệu */
+.about-page-heading h1 {
+    margin: 0 0 4px;
+    color: #48596a;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+/* Đường dẫn điều hướng (Breadcrumb) */
+.about-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Liên kết quay về trang chủ trong breadcrumb */
+.about-breadcrumbs a {
+    color: #16833c;
+}
+
+/* Biểu tượng tròn ngăn cách trong breadcrumb */
+.about-breadcrumbs > span:first-of-type {
+    display: grid;
+    place-items: center;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #c9e6d2;
+    color: #568f69;
+    font-size: 8px;
+}
+
+/* Nhãn trang hiện tại trong breadcrumb */
+.about-breadcrumbs > span:last-child {
+    color: #34495e;
+}
+
+/*  Bố cục 2 cột & Nội dung văn bản  */
+
+/* Vùng nội dung chính của trang Giới thiệu */
+.about-content {
+    padding-top: 22px;
+    padding-bottom: 38px;
+    color: #252525;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* Lưới 2 cột: nội dung giới thiệu bên trái và thanh liên kết nhanh bên phải */
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(250px, .95fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* Khoảng cách giữa các đoạn văn bản */
+.about-copy p {
+    margin: 0 0 13px;
+}
+
+/* Đoạn mở đầu giới thiệu */
+.about-copy .about-lead {
+    margin-bottom: 13px;
+}
+
+.about-copy .about-lead strong {
+    font-weight: 700;
+}
+
+/*  Khối giới thiệu cố vấn / nhà sáng lập  */
+
+/* Thẻ hình ảnh và lời giới thiệu chuyên gia/người sáng lập */
+.about-founder {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    margin: 18px 0 15px;
+    padding: 8px 14px;
+    border: 1px solid #dce8d7;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #fff 0%, #f7faf3 100%);
+    box-shadow: 0 3px 12px rgba(48, 91, 55, .06);
+}
+
+/* Họa tiết hoa văn lá chìm ở góc dưới phải của thẻ */
+.about-founder::after {
+    position: absolute;
+    right: 8px;
+    bottom: -24px;
+    content: "❧";
+    color: #c6dfaa;
+    font-size: 64px;
+    line-height: 1;
+    transform: rotate(-18deg);
+    pointer-events: none;
+}
+
+/* Ảnh chân dung trong khối giới thiệu */
+.about-founder img {
+    display: block;
+    width: 125px;
+    height: 130px;
+    object-fit: contain;
+    object-position: center bottom;
+    align-self: end;
+}
+
+/* Phần chữ mô tả bên cạnh ảnh chân dung */
+.about-founder figcaption {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    color: #27372b;
+    line-height: 1.55;
+}
+
+/* Tiêu đề tên chuyên gia/người sáng lập */
+.about-founder figcaption strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #18532e;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+/* Phần nhấn màu xanh lá non trong tên */
+.about-founder figcaption strong span {
+    color: #7aa743;
+}
+
+.about-founder figcaption p {
+    margin: 0;
+}
+
+/*  Danh sách hạng mục nội dung  */
+
+/* Khối liệt kê các nhóm dữ liệu và chuyên mục của hệ thống */
+.about-categories {
+    margin-top: 22px;
+    line-height: 1.65;
+}
+
+.about-categories > p {
+    margin: 0 0 10px;
+}
+
+.about-categories ul {
+    margin: 0 0 14px;
+    padding-left: 22px;
+}
+
+.about-categories li {
+    padding-left: 2px;
+    margin: 0 0 5px;
+}
+
+.about-categories li strong,
+.about-categories > p strong {
+    color: #185b34;
+}
+
+/*  Dải số liệu thống kê nổi bật  */
+
+/* Thanh thống kê 4 cột với nền gradient xanh lá dịu */
+.about-stats {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    margin-top: 24px;
+    padding: 10px 12px;
+    border: 1px solid #d6e8cd;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #f0f8e9, #f8fbf2 48%, #eef7e7);
+    box-shadow: 0 3px 12px rgba(48, 91, 55, .07);
+}
+
+/* Hoa văn trang trí đối xứng hai đầu dải thống kê */
+.about-stats::before,
+.about-stats::after {
+    position: absolute;
+    top: 50%;
+    color: #c1dfa0;
+    font-size: 34px;
+    line-height: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.about-stats::before {
+    content: "❧";
+    left: 8px;
+}
+
+.about-stats::after {
+    content: "❧";
+    right: 8px;
+    transform: translateY(-50%) scaleX(-1);
+}
+
+/* Từng ô số liệu thống kê */
+.about-stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 0 12px;
+}
+
+/* Đường kẻ dọc ngăn cách giữa các ô thống kê */
+.about-stat + .about-stat {
+    border-left: 1px solid #cbdcbd;
+}
+
+/* Biểu tượng SVG của mỗi ô thống kê */
+.about-stat-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    color: #4f9a32;
+}
+
+.about-stat-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Cột chữ chứa con số và nhãn mô tả */
+.about-stat p {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.about-stat strong {
+    color: #1f6129;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.about-stat small {
+    margin-top: 3px;
+    color: #364535;
+    font-size: 10px;
+    line-height: 1.25;
+}
+
+/*  Cột thẻ liên kết nhanh bên phải  */
+
+/* Danh sách thẻ ảnh dẫn nhanh tới các mục tra cứu */
+.about-quick-links {
+    display: grid;
+    gap: 12px;
+}
+
+/* Từng thẻ liên kết nhanh có ảnh nền */
+.about-quick-links a {
+    position: relative;
+    display: block;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #e8eee5;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Ảnh nền của thẻ liên kết nhanh kèm hiệu ứng phóng khi hover */
+.about-quick-links img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .25s ease;
+}
+
+/* Lớp phủ tối nhẹ để làm nổi bật nhãn chữ trên ảnh */
+.about-quick-links a::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(90deg, rgba(17, 44, 28, .15), rgba(17, 44, 28, .35));
+}
+
+/* Nhãn tiêu đề căn giữa đè lên ảnh nền */
+.about-quick-links span {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    transform: translate(-50%, -50%);
+    padding: 4px 12px;
+    background: rgba(35, 90, 51, .7);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 1px 2px #333;
+}
+
+/* Phóng nhẹ ảnh nền khi di chuột vào thẻ */
+.about-quick-links a:hover img {
+    transform: scale(1.05);
+}
+
+/* Viền focus khi điều hướng bằng bàn phím */
+.about-quick-links a:focus-visible {
+    outline: 3px solid #19733b;
+    outline-offset: 3px;
+}
+
+/*  Giao diện đáp ứng (Responsive)  */
+
+/* Màn hình máy tính bảng (<= 760px): chuyển về 1 cột và lưới thống kê 2x2 */
+@media (max-width: 760px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-quick-links {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-quick-links a {
+        height: auto;
+        aspect-ratio: 3.6/1;
+    }
+
+    .about-quick-links span {
+        font-size: 13px;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+
+    .about-stat:nth-child(3) {
+        border-left: 0;
+    }
+
+    .about-stat:nth-child(n+3) {
+        border-top: 1px solid #cbdcbd;
+        padding-top: 10px;
+    }
+}
+
+/* Màn hình điện thoại (<= 600px): thu gọn khoảng đệm, cỡ chữ và danh sách liên kết nhanh */
+@media (max-width: 600px) {
+    .about-container {
+        width: calc(100% - 30px);
+    }
+
+    .about-content {
+        font-size: 12px;
+        line-height: 1.7;
+        padding-top: 18px;
+    }
+
+    .about-quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .about-quick-links a {
+        height: 76px;
+        aspect-ratio: auto;
+    }
+
+    .about-stats {
+        padding: 10px 6px;
+    }
+
+    .about-stats::before {
+        left: 3px;
+    }
+
+    .about-stats::after {
+        right: 3px;
+    }
+
+    .about-stat {
+        gap: 6px;
+        padding: 0 6px;
+    }
+
+    .about-stat-icon {
+        flex-basis: 26px;
+        width: 26px;
+        height: 26px;
+    }
+
+    .about-stat-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .about-stat strong {
+        font-size: 16px;
+    }
+
+    .about-stat small {
+        font-size: 9px;
+    }
+}

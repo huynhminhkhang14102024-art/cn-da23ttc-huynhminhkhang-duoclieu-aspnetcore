@@ -1,0 +1,262 @@
+<!-- =========================================================================
+     TRANG XEM TRƯỚC GIAO DIỆN QUẢN TRỊ TĨNH (PREVIEW ADMIN)
+     Dùng để xem nhanh bố cục giao diện quản trị không cần chạy máy chủ MVC
+     ========================================================================= -->
+<!doctype html>
+<html lang="vi">
+<head>
+    <!-- Thiết lập bảng mã UTF-8 để hiển thị đầy đủ dấu tiếng Việt -->
+    <meta charset="utf-8" />
+    <!-- Thiết lập khung nhìn đáp ứng cho máy tính bảng và điện thoại -->
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Tiêu đề hiển thị trên thẻ trình duyệt -->
+    <title>Xem trước quản trị Dược Mộc (giao diện tĩnh)</title>
+    <!-- Nạp tệp CSS giao diện chung của hệ thống -->
+    <link rel="stylesheet" href="../wwwroot/css/site.css" />
+    <!-- Nạp tệp CSS riêng cho khu vực quản trị -->
+    <link rel="stylesheet" href="../wwwroot/css/admin.css" />
+</head>
+<body class="admin-body">
+    <!-- Khung bao tổng thể gồm thanh điều hướng bên trái và vùng nội dung chính bên phải -->
+    <div class="admin-shell">
+
+        <!-- ===================================================================
+             THANH ĐIỀU HƯỚNG BÊN TRÁI (SIDEBAR)
+             =================================================================== -->
+        <aside class="admin-sidebar">
+            <!-- Logo và tên thương hiệu khu vực quản trị -->
+            <a class="brand admin-brand">
+                <span class="brand-icon">✤</span>
+                <span>
+                    Dược<span class="brand-accent">Mộc</span>
+                    <small>ADMIN CONSOLE</small>
+                </span>
+            </a>
+
+            <!-- Nhãn phân nhóm menu chính -->
+            <div class="sidebar-label">MENU CHÍNH</div>
+            <!-- Danh sách liên kết chức năng quản lý chính -->
+            <nav class="admin-navigation">
+                <a class="active"><span>▦</span> Tổng quan</a>
+                <a><span>❖</span> Nhóm cây dược liệu</a>
+                <a><span>♧</span> Quản lý cây thuốc</a>
+            </nav>
+
+            <!-- Nhãn phân nhóm chức năng hệ thống -->
+            <div class="sidebar-label sidebar-second">HỆ THỐNG</div>
+            <!-- Danh sách liên kết tiện ích hệ thống -->
+            <nav class="admin-navigation">
+                <a><span>↗</span> Xem website</a>
+                <a><span>♙</span> Đổi mật khẩu</a>
+            </nav>
+
+            <!-- Thông tin tài khoản quản trị viên ở cuối thanh bên -->
+            <div class="sidebar-bottom">
+                <div class="side-profile-icon">AD</div>
+                <div>
+                    <strong>Quản trị viên</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===================================================================
+             VÙNG NỘI DUNG CHÍNH BÊN PHẢI (MAIN)
+             =================================================================== -->
+        <div class="admin-main">
+            <!-- Thanh tiêu đề trên cùng hiển thị đường dẫn và nút đăng xuất -->
+            <header class="admin-topbar">
+                <div>
+                    <span class="topbar-path">Hệ thống <span>/</span> Tổng quan</span>
+                </div>
+                <div class="admin-top-actions">
+                    <span class="admin-online">● Hệ thống hoạt động</span>
+                    <button class="btn btn-outline btn-small">Đăng xuất ↗</button>
+                </div>
+            </header>
+
+            <!-- Khu vực hiển thị nội dung chính của trang tổng quan -->
+            <div class="admin-content">
+                <!-- Tiêu đề chào mừng và nút thêm cây dược liệu mới -->
+                <div class="admin-page-heading">
+                    <div>
+                        <span class="admin-kicker">DASHBOARD / QUẢN LÝ DƯỢC LIỆU</span>
+                        <h1>Xin chào, quản trị viên 👋</h1>
+                        <p>Đây là tổng quan dữ liệu và hoạt động của thư viện cây dược liệu.</p>
+                    </div>
+                    <a class="btn btn-green">＋ Thêm cây mới</a>
+                </div>
+
+                <!-- ===========================================================
+                     LƯỚI 4 THẺ THỐNG KÊ TỔNG QUAN
+                     =========================================================== -->
+                <div class="stat-grid">
+                    <!-- Thẻ thống kê số lượng nhóm cây dược liệu -->
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <span>Nhóm cây dược liệu</span>
+                            <i>❖</i>
+                        </div>
+                        <strong>4</strong>
+                        <p>Nhóm cây trong cơ sở dữ liệu</p>
+                    </div>
+
+                    <!-- Thẻ thống kê tổng số cây thuốc -->
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <span>Tổng số cây thuốc</span>
+                            <i>♧</i>
+                        </div>
+                        <strong>6</strong>
+                        <p>Cây dược liệu đã được nhập</p>
+                    </div>
+
+                    <!-- Thẻ thống kê số bộ đặc điểm hình thái -->
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <span>Bộ đặc điểm</span>
+                            <i>✳</i>
+                        </div>
+                        <strong>3</strong>
+                        <p>Cây đã có mô tả hình thái</p>
+                    </div>
+
+                    <!-- Thẻ thống kê số cây đang hiển thị công khai -->
+                    <div class="stat-card">
+                        <div class="stat-head">
+                            <span>Đang công khai</span>
+                            <i>◉</i>
+                        </div>
+                        <strong>6</strong>
+                        <p>Hiển thị trên website người dùng</p>
+                    </div>
+                </div>
+
+                <!-- ===========================================================
+                     BỐ CỤC 2 CỘT: BẢNG CÂY MỚI CẬP NHẬT & THAO TÁC NHANH
+                     =========================================================== -->
+                <div class="dashboard-grid">
+                    <!-- Bảng danh sách cây dược liệu mới cập nhật -->
+                    <section class="admin-panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>Cây dược liệu mới cập nhật</h2>
+                                <p>Theo thứ tự nhập mới nhất</p>
+                            </div>
+                            <a>Xem tất cả →</a>
+                        </div>
+
+                        <!-- Vùng cuộn ngang giúp bảng hiển thị gọn trên màn hình nhỏ -->
+                        <div class="admin-table-scroll">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cây dược liệu</th>
+                                        <th>Nhóm</th>
+                                        <th>Hiển thị</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dòng dữ liệu mẫu 1: Cà gai leo -->
+                                    <tr>
+                                        <td>
+                                            <div class="table-plant">
+                                                <img src="../wwwroot/images/plants/ca-gai-leo.svg" />
+                                                <div>
+                                                    <strong>Cà gai leo</strong>
+                                                    <small>Solanum procumbens</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Cây thân bụi</td>
+                                        <td><span class="status-pill published">Công khai</span></td>
+                                        <td><a class="table-link">Sửa ↗</a></td>
+                                    </tr>
+
+                                    <!-- Dòng dữ liệu mẫu 2: Giảo cổ lam -->
+                                    <tr>
+                                        <td>
+                                            <div class="table-plant">
+                                                <img src="../wwwroot/images/plants/giao-co-lam.svg" />
+                                                <div>
+                                                    <strong>Giảo cổ lam</strong>
+                                                    <small>Gynostemma pentaphyllum</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Cây thân leo</td>
+                                        <td><span class="status-pill published">Công khai</span></td>
+                                        <td><a class="table-link">Sửa ↗</a></td>
+                                    </tr>
+
+                                    <!-- Dòng dữ liệu mẫu 3: Sâm cau -->
+                                    <tr>
+                                        <td>
+                                            <div class="table-plant">
+                                                <img src="../wwwroot/images/plants/sam-cau.svg" />
+                                                <div>
+                                                    <strong>Sâm cau</strong>
+                                                    <small>Curculigo orchioides</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>Cây rễ củ</td>
+                                        <td><span class="status-pill published">Công khai</span></td>
+                                        <td><a class="table-link">Sửa ↗</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Khối lối tắt thao tác nhanh và mẹo quản lý -->
+                    <section class="admin-panel quick-panel">
+                        <div class="panel-head">
+                            <div>
+                                <h2>Thao tác nhanh</h2>
+                                <p>Bắt đầu công việc quản lý</p>
+                            </div>
+                        </div>
+
+                        <!-- Danh sách các phím tắt chức năng thường dùng -->
+                        <div class="quick-links">
+                            <a>
+                                <span>❖</span>
+                                <div>
+                                    <strong>Tạo nhóm cây</strong>
+                                    <small>Phân loại danh mục dược liệu</small>
+                                </div>
+                                <span>↗</span>
+                            </a>
+                            <a>
+                                <span>♧</span>
+                                <div>
+                                    <strong>Thêm cây dược liệu</strong>
+                                    <small>Nhập thông tin cây thuốc mới</small>
+                                </div>
+                                <span>↗</span>
+                            </a>
+                            <a>
+                                <span>✳</span>
+                                <div>
+                                    <strong>Quản lý đặc điểm</strong>
+                                    <small>Thân, lá, hoa, quả, rễ, cành</small>
+                                </div>
+                                <span>↗</span>
+                            </a>
+                        </div>
+
+                        <!-- Hộp gợi ý trình tự nhập dữ liệu cho quản trị viên -->
+                        <div class="admin-help">
+                            <span>☘</span>
+                            <strong>Mẹo quản lý</strong>
+                            <p>Hãy tạo nhóm cây trước, sau đó thêm cây và cuối cùng bổ sung đặc điểm hình thái.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

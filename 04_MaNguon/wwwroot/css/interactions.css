@@ -1,0 +1,63 @@
+/* Shared feedback for public pages and administration. */
+:where(a, button, input, select, textarea) {
+    -webkit-tap-highlight-color: transparent;
+}
+:where(button, .btn, .action-chip, .uses-chip, .disease-rel-link, .catalog-tabs a) {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+                box-shadow .18s ease, translate .18s ease, scale .12s ease;
+}
+:where(.disease-card, .uses-card, .featured-card, .knowledge-card, .plant-card,
+       .pd-feature-card, .pd-info-card, .pd-process-card, .stat-card) {
+    transition: translate .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+    :where(.btn, .action-chip, .uses-chip, .catalog-tabs a):not(:disabled):hover {
+        translate: 0 -2px;
+        box-shadow: 0 5px 14px rgb(30 75 43 / 14%);
+    }
+    :where(.disease-card, .uses-card, .featured-card, .knowledge-card, .plant-card,
+           .pd-feature-card, .pd-info-card, .pd-process-card, .stat-card):hover {
+        translate: 0 -4px;
+        box-shadow: 0 12px 30px rgb(30 75 43 / 11%);
+        border-color: #a9c59b;
+    }
+    :where(.main-nav a, .admin-sidebar a, .botanical-footer a):hover {
+        color: #4d873e;
+        text-decoration-color: currentColor;
+    }
+    :where(.disease-rel-link, .uses-card-footer a, .disease-card-action a):hover {
+        translate: 2px 0;
+    }
+}
+:where(button, .btn, .action-chip, .uses-chip, .disease-rel-link, .catalog-tabs a):not(:disabled):active {
+    scale: .96;
+}
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #80aa69;
+    outline-offset: 4px;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+:where(input, textarea, select):focus-visible {
+    box-shadow: 0 0 0 4px rgb(91 138 68 / 12%);
+}
+.interaction-ripple {
+    position: fixed;
+    z-index: 10000;
+    width: 32px;
+    height: 32px;
+    border: 2px solid rgb(112 157 85 / 65%);
+    border-radius: 50%;
+    background: rgb(129 171 103 / 12%);
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    :where(a, button, input, select, textarea, .disease-card, .uses-card, .featured-card,
+           .knowledge-card, .plant-card, .pd-feature-card, .pd-info-card, .pd-process-card, .stat-card) {
+        transition: none !important;
+        translate: none !important;
+        scale: none !important;
+    }
+    .interaction-ripple { display: none; }
+}
